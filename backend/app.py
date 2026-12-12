@@ -40,6 +40,9 @@ TTS_OUTPUT_DIR.mkdir(exist_ok=True)
 SECRET_KEY = os.getenv("JWT_SECRET_KEY", "panchayat-sahayika-karnataka-secret-key")
 ALGORITHM = "HS256"
 
+from dotenv import load_dotenv
+load_dotenv()
+
 # AI Chatbot Configuration (Set via environment variables or .env)
 AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini")  # "gemini" or "openai_compatible"
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
