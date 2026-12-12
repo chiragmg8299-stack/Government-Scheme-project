@@ -16,7 +16,7 @@ const STORAGE_KEY_BASE = "ps_chats_v1";
 const WELCOME_MESSAGE = {
   from: "bot",
   type: "text",
-  text: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಪಂಚಾಯತ್ ಸಹಾಯಕಿ. ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕೇಳಬಹುದು.",
+  text: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಯೋಜನಾ ಮಿತ್ರ. ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕೇಳಬಹುದು.",
 };
 
 function createNewChat() {
@@ -587,7 +587,7 @@ export default function ChatScreen() {
             <div className="flex size-9 items-center justify-center rounded-full bg-primary text-white font-bold text-lg">
               S
             </div>
-            <h1 className="text-lg font-bold">Panchayat Sahayika (Demo)</h1>
+            <h1 className="text-lg font-bold">Yojana Mithra</h1>
           </div> */}
         {/* <div className="flex items-center gap-4"> */}
         {/* App language pill (from global context) */}
@@ -723,7 +723,7 @@ export default function ChatScreen() {
             {/* Chat Header (conversation title + bot language toggle) */}
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-black/10 dark:border-white/10 px-4">
               <h2 className="font-semibold truncate">
-                {activeChat?.title || "Panchayat Sahayika"}
+                {activeChat?.title || "Yojana Mithra"}
               </h2>
               <div className="flex items-center gap-2 text-xs">
                 <button
@@ -792,7 +792,7 @@ export default function ChatScreen() {
 
                       <div className="flex w-full flex-col items-start gap-1">
                         <p className="text-xs text-text-subtle-light dark:text-text-subtle-dark">
-                          Sahayika Bot
+                          Yojana Mithra
                         </p>
 
                         {/* Little text bubble if any intro text */}
@@ -902,7 +902,7 @@ export default function ChatScreen() {
 
                       <div className="flex w-full flex-col items-start gap-1">
                         <p className="text-xs text-text-subtle-light dark:text-text-subtle-dark">
-                          Sahayika Bot
+                          Yojana Mithra
                         </p>
 
                         <AnswerCard>
@@ -976,7 +976,7 @@ export default function ChatScreen() {
                     </div>
                     <div className="flex w-full flex-col items-start gap-1">
                       <p className="text-xs text-text-subtle-light dark:text-text-subtle-dark">
-                        Sahayika Bot
+                        Yojana Mithra
                       </p>
                       <p className="rounded-2xl rounded-bl-lg bg-bot-bubble-light dark:bg-bot-bubble-dark px-4 py-2.5 text-base text-text-light dark:text-text-dark">
                         {msg.text}

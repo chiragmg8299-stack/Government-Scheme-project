@@ -29,7 +29,7 @@ export default function ChatBubble() {
       >
         💬
       </div>
-      <span className="hidden sm:inline">Ask Panchayat Sahayika</span>
+      <span className="hidden sm:inline">Ask Yojana Mithra</span>
     </Link>
   );
 }

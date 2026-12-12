@@ -223,7 +223,7 @@ def generate_ai_reply(
     user_context = f"User profile: {json.dumps(user_meta, ensure_ascii=False)}" if user_meta else ""
 
     system_prompt = (
-        "You are Panchayat Sahayika (ಪಂಚಾಯತ್ ಸಹಾಯಿಕ), an AI assistant helping rural citizens in Karnataka "
+        "You are Namma Yojana (ಪಂಚಾಯತ್ ಸಹಾಯಿಕ), an AI assistant helping rural citizens in Karnataka "
         "discover and apply for Karnataka State and Central Government welfare schemes (like Gruha Lakshmi, "
         "Anna Bhagya, Yuva Nidhi, Shakti, Gruha Jyothi, Raitha Shakti, Basava Vasati, Sandhya Suraksha, Vidyasiri, "
         "AB-ArK, MGNREGA, Bhoomi, and E-Swathu). "
@@ -305,7 +305,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Panchayat Sahayika - Karnataka", lifespan=lifespan)
+app = FastAPI(title="Namma Yojana - Karnataka", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -330,7 +330,7 @@ if static_dir.exists():
 def read_root(request: Request):
     if templates and (templates_dir / "index.html").exists():
         return templates.TemplateResponse("index.html", {"request": request})
-    return HTMLResponse("<h1>Panchayat Sahayika Karnataka Backend is Running</h1><p>Visit <a href='/docs'>/docs</a> to test API endpoints.</p>")
+    return HTMLResponse("<h1>Namma Yojana Karnataka Backend is Running</h1><p>Visit <a href='/docs'>/docs</a> to test API endpoints.</p>")
 
 
 @app.get("/health")
