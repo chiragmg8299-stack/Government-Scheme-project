@@ -16,7 +16,7 @@ const STORAGE_KEY_BASE = "ps_chats_v1";
 const WELCOME_MESSAGE = {
   from: "bot",
   type: "text",
-  text: "नमस्ते! मैं आपकी पंचायत सहायिका हूं। Aap apna sawal bolkar ya likhkar pooch sakte hain – हिन्दी ya English mein.",
+  text: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಪಂಚಾಯತ್ ಸಹಾಯಕಿ. ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕೇಳಬಹುದು.",
 };
 
 function createNewChat() {
@@ -29,7 +29,7 @@ function createNewChat() {
 }
 
 /* --------------------- Scheme Details Modal --------------------- */
-function SchemeDetailsModal({ scheme, onClose }) {
+function SchemeDetailsModal({ scheme, onClose, lang }) {
   if (!scheme) return null;
 
   return (
@@ -43,26 +43,26 @@ function SchemeDetailsModal({ scheme, onClose }) {
         </button>
 
         <h2 className="text-xl font-bold mb-1">
-          {scheme.name_hi || scheme.name_en}
+          {lang === "kn" ? scheme.name_kn || scheme.name_en : scheme.name_en || scheme.name_hi}
         </h2>
         {scheme.name_en && (
           <p className="text-sm text-gray-600 mb-2">{scheme.name_en}</p>
         )}
 
         <p className="text-xs text-gray-500 mb-4">
-          {scheme.category ? scheme.category + " • " : ""}
-          {scheme.department || ""}
+          {scheme.category ? (lang === "kn" ? scheme.category_kn : scheme.category_en) + " • " : ""}
+          {lang === "kn" ? scheme.department_kn || "" : scheme.department_en || ""}
         </p>
 
-        {scheme.description_hi && (
+        {lang === "kn" && scheme.description_kn && (
           <div className="mb-3">
-            <h3 className="font-semibold text-sm mb-1">विवरण (Hindi)</h3>
+            <h3 className="font-semibold text-sm mb-1">ವಿವರಣೆ</h3>
             <p className="text-sm whitespace-pre-line">
-              {scheme.description_hi}
+              {scheme.description_kn}
             </p>
           </div>
         )}
-        {scheme.description_en && (
+        {lang === "en" && scheme.description_en && (
           <div>
             <h3 className="font-semibold text-sm mb-1">
               Description (English)
@@ -70,6 +70,24 @@ function SchemeDetailsModal({ scheme, onClose }) {
             <p className="text-sm whitespace-pre-line">
               {scheme.description_en}
             </p>
+          </div>
+        )}
+        {(lang === "kn" ? scheme.eligibility_kn : scheme.eligibility_en) && (
+          <div className="mb-3">
+            <h3 className="font-semibold text-sm mb-1">{lang === "kn" ? "ಅರ್ಹತೆ" : "Eligibility"}</h3>
+            <p className="text-sm whitespace-pre-line">{lang === "kn" ? scheme.eligibility_kn : scheme.eligibility_en}</p>
+          </div>
+        )}
+        {(lang === "kn" ? scheme.benefit_kn : scheme.benefit_en) && (
+          <div className="mb-3">
+            <h3 className="font-semibold text-sm mb-1">{lang === "kn" ? "ಲಾಭ" : "Benefit"}</h3>
+            <p className="text-sm whitespace-pre-line">{lang === "kn" ? scheme.benefit_kn : scheme.benefit_en}</p>
+          </div>
+        )}
+        {(lang === "kn" ? scheme.apply_process_kn : scheme.apply_process_en) && (
+          <div>
+            <h3 className="font-semibold text-sm mb-1">{lang === "kn" ? "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ" : "How to apply"}</h3>
+            <p className="text-sm whitespace-pre-line">{lang === "kn" ? scheme.apply_process_kn : scheme.apply_process_en}</p>
           </div>
         )}
       </div>
@@ -82,7 +100,7 @@ export default function ChatScreen() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const storageKey = user?.username
     ? `${STORAGE_KEY_BASE}_${user.username}`
@@ -95,7 +113,7 @@ export default function ChatScreen() {
   const [loading, setLoading] = useState(false);
 
   // Chatbot answer language
-  const [uiLang, setUiLang] = useState("hi");
+  const [uiLang, setUiLang] = useState(lang);
 
   // Voice features
   const [listening, setListening] = useState(false);
@@ -106,6 +124,8 @@ export default function ChatScreen() {
 
   // UI state
   const [selectedScheme, setSelectedScheme] = useState(null);
+
+  useEffect(() => setUiLang(lang), [lang]);
 
   const activeChat =
     chats.find((c) => c.id === activeChatId) || chats[0] || null;
@@ -149,8 +169,9 @@ export default function ChatScreen() {
       SCHEMES.find((s) => {
         const hi = String(s.name_hi || "").toLowerCase();
         const en = String(s.name_en || "").toLowerCase();
+        const kn = String(s.name_kn || "").toLowerCase();
         return (
-          hi === norm || en === norm || hi.includes(norm) || en.includes(norm)
+          hi === norm || en === norm || kn === norm || hi.includes(norm) || en.includes(norm) || kn.includes(norm)
         );
       }) || null
     );
@@ -164,7 +185,8 @@ export default function ChatScreen() {
       SCHEMES.find(
         (s) =>
           (s.name_hi || "").toLowerCase().includes(l) ||
-          (s.name_en || "").toLowerCase().includes(l)
+          (s.name_en || "").toLowerCase().includes(l) ||
+          (s.name_kn || "").toLowerCase().includes(l)
       ) || null
     );
   }
@@ -242,8 +264,8 @@ export default function ChatScreen() {
       // 2) Browser TTS fallback
       if (typeof window === "undefined" || !window.speechSynthesis) {
         alert(
-          isHi
-            ? "आपका ब्राउज़र वॉइस सपोर्ट नहीं करता।"
+          isKannada
+            ? "ನಿಮ್ಮ ಬ್ರೌಸರ್ ಧ್ವನಿ ಸೌಲಭ್ಯವನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ."
             : "Your browser doesn't support TTS."
         );
         return;
@@ -259,22 +281,22 @@ export default function ChatScreen() {
       if (!plainText.trim()) return;
 
       const utterance = new SpeechSynthesisUtterance(plainText);
-      const hasDevanagari = /[ऀ-ॿ]/.test(plainText);
+      const hasKannada = /[\u0c80-\u0cff]/.test(plainText);
       const synth = window.speechSynthesis;
 
       let selectedVoice = null;
 
-      if (msg.lang === "en" && !hasDevanagari) {
+      if (msg.lang === "en" && !hasKannada) {
         utterance.lang = "en-IN";
         selectedVoice =
           voices.find((v) => v.lang?.toLowerCase().startsWith("en-in")) ||
           voices.find((v) => v.lang?.toLowerCase().startsWith("en")) ||
           null;
       } else {
-        utterance.lang = "hi-IN";
+        utterance.lang = "kn-IN";
         selectedVoice =
-          voices.find((v) => v.lang?.toLowerCase().startsWith("hi")) ||
-          voices.find((v) => v.lang?.toLowerCase().includes("hi-in")) ||
+          voices.find((v) => v.lang?.toLowerCase().startsWith("kn")) ||
+          voices.find((v) => v.lang?.toLowerCase().includes("kn-in")) ||
           null;
       }
 
@@ -313,7 +335,7 @@ export default function ChatScreen() {
       }, 1500);
     } catch (err) {
       console.error("Copy failed:", err);
-      alert(isHi ? "कॉपी विफल हुआ।" : "Copy failed.");
+      alert(isKannada ? "ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ." : "Copy failed.");
     }
   }
 
@@ -325,15 +347,15 @@ export default function ChatScreen() {
 
       if (!SpeechRecognition) {
         alert(
-          isHi
-            ? "आपका ब्राउज़र वॉइस इनपुट सपोर्ट नहीं करता।"
+          isKannada
+            ? "ನಿಮ್ಮ ಬ್ರೌಸರ್ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಅನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ."
             : "Your browser does not support voice input."
         );
         return;
       }
 
       const recognition = new SpeechRecognition();
-      recognition.lang = "hi-IN";
+      recognition.lang = "kn-IN";
       recognition.interimResults = false;
 
       recognition.onstart = () => setListening(true);
@@ -351,7 +373,7 @@ export default function ChatScreen() {
         console.error("Speech recognition error:", err);
         setListening(false);
         alert(
-          (isHi ? "माइक त्रुटि: " : "Mic error: ") + (err?.error ?? "unknown")
+          (isKannada ? "ಮೈಕ್ ದೋಷ: " : "Mic error: ") + (err?.error ?? "unknown")
         );
       };
 
@@ -504,8 +526,8 @@ export default function ChatScreen() {
       const errorMsg = {
         from: "bot",
         type: "text",
-        text: isHi
-          ? "माफ़ कीजिए, सर्वर से कनेक्शन नहीं हो पाया। कृपया थोड़ी देर बाद पुनः प्रयास करें।"
+        text: isKannada
+          ? "ಕ್ಷಮಿಸಿ, ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
           : "Sorry, couldn't connect to the server. Please try again later.",
       };
       setChats((prev) =>
@@ -570,7 +592,7 @@ export default function ChatScreen() {
         {/* <div className="flex items-center gap-4"> */}
         {/* App language pill (from global context) */}
         {/* <button className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary/10 dark:bg-primary/20 text-primary dark:text-green-300 text-sm font-bold">
-              <span>{isHi ? "हिन्दी" : "English"}</span>
+              <span>{isKannada ? "ಕನ್ನಡ" : "English"}</span>
             </button> */}
         {/* Simple avatar from username initial */}
         {/* <div className="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
@@ -705,14 +727,14 @@ export default function ChatScreen() {
               </h2>
               <div className="flex items-center gap-2 text-xs">
                 <button
-                  onClick={() => setUiLang("hi")}
+                  onClick={() => setUiLang("kn")}
                   className={`rounded-full h-8 px-3 font-bold border text-xs ${
-                    uiLang === "hi"
+                    uiLang === "kn"
                       ? "bg-primary text-white border-primary"
                       : "bg-black/5 dark:bg-white/5 text-text-subtle-light dark:text-text-subtle-dark border-transparent"
                   }`}
                 >
-                  हिन्दी
+                  ಕನ್ನಡ
                 </button>
                 <button
                   onClick={() => setUiLang("en")}
@@ -744,7 +766,7 @@ export default function ChatScreen() {
                     >
                       <div className="flex w-full max-w-3xl flex-col items-end gap-1">
                         <p className="text-xs text-text-subtle-light dark:text-text-subtle-dark">
-                          {isHi ? "आप" : "You"}
+                          {isKannada ? "ನೀವು" : "You"}
                         </p>
                         <p className="rounded-2xl rounded-br-lg bg-primary px-4 py-2.5 text-base text-white">
                           {msg.text}
@@ -811,7 +833,7 @@ export default function ChatScreen() {
                               </button>
                               {copiedKey === msgKey && (
                                 <span className="text-[10px] text-gray-500">
-                                  {isHi ? "कॉपी हुआ" : "Copied"}
+                                  {isKannada ? "ನಕಲಿಸಲಾಗಿದೆ" : "Copied"}
                                 </span>
                               )}
                             </div>
@@ -849,7 +871,7 @@ export default function ChatScreen() {
                       {msg.sources?.length > 0 && (
                         <div className="mt-2 flex flex-wrap gap-2">
                           {msg.sources.map((s, i) => {
-                            const label = s.name_hi || s.name_en;
+                            const label = lang === "kn" ? s.name_kn || s.name_en : s.name_en || s.name_hi;
                             const hasData = findScheme(label);
                             if (!hasData) return null;
                             return (
@@ -910,7 +932,7 @@ export default function ChatScreen() {
                             </button>
                             {copiedKey === msgKey && (
                               <span className="text-[10px] text-gray-500">
-                                {isHi ? "कॉपी हुआ" : "Copied"}
+                                {isKannada ? "ನಕಲಿಸಲಾಗಿದೆ" : "Copied"}
                               </span>
                             )}
                           </div>
@@ -923,7 +945,7 @@ export default function ChatScreen() {
                           {msg.sources?.length > 0 && (
                             <div className="border-t border-black/10 dark:border-white/10 px-4 py-3 flex flex-wrap gap-2">
                               {msg.sources.map((s, i) => {
-                                const label = s.name_hi || s.name_en;
+                                const label = lang === "kn" ? s.name_kn || s.name_en : s.name_en || s.name_hi;
                                 const hasData = findScheme(label);
                                 if (!hasData) return null;
                                 return (
@@ -967,7 +989,7 @@ export default function ChatScreen() {
               {loading && (
                 <div className="flex items-center gap-2 text-xs text-gray-600">
                   <div className="size-6 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-                  <span>{isHi ? "सोच रही हूँ..." : "Thinking…"}</span>
+                  <span>{isKannada ? "ಯೋಚಿಸುತ್ತಿದೆ..." : "Thinking…"}</span>
                 </div>
               )}
             </div>
@@ -995,9 +1017,9 @@ export default function ChatScreen() {
                   rows={1}
                   className="w-full resize-none rounded-xl border-0 bg-black/5 dark:bg-white/5 py-2.5 pl-12 pr-12 text-base focus:ring-2 focus:ring-primary"
                   placeholder={
-                    isHi
-                      ? "अपना प्रश्न पूछें... / Ask your question..."
-                      : "Ask your question... / अपना प्रश्न पूछें..."
+                    isKannada
+                      ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."
+                      : "Ask your question..."
                   }
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -1019,7 +1041,7 @@ export default function ChatScreen() {
               </div>
               {listening && (
                 <div className="mt-1 text-[11px] text-green-700">
-                  🎙️ {isHi ? "मैं आपकी बात सुन रही हूँ..." : "I'm listening..."}
+                  🎙️ {isKannada ? "ನಿಮ್ಮ ಮಾತನ್ನು ಕೇಳುತ್ತಿದ್ದೇನೆ..." : "I'm listening..."}
                 </div>
               )}
             </div>
@@ -1038,6 +1060,7 @@ export default function ChatScreen() {
       {selectedScheme && (
         <SchemeDetailsModal
           scheme={selectedScheme}
+          lang={lang}
           onClose={() => setSelectedScheme(null)}
         />
       )}

@@ -11,7 +11,7 @@ import RightSidebar from "../components/layout/RightSidebar.jsx";
 export default function LoginScreen() {
   const { login, loadingUser } = useAuth();
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -29,8 +29,8 @@ export default function LoginScreen() {
 
     if (!username || !password) {
       setError(
-        isHi
-          ? "कृपया उपयोगकर्ता नाम और पासवर्ड दर्ज करें।"
+        isKannada
+          ? "ದಯವಿಟ್ಟು ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ."
           : "Please enter username and password."
       );
       return;
@@ -42,8 +42,8 @@ export default function LoginScreen() {
       navigate(from, { replace: true });
     } catch (err) {
       setError(
-        isHi
-          ? "लॉगिन असफल रहा, कृपया फिर से प्रयास करें।"
+        isKannada
+          ? "ಲಾಗಿನ್ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
           : err.message || "Login failed"
       );
     } finally {
@@ -61,19 +61,19 @@ export default function LoginScreen() {
         <div className="w-full max-w-2xl bg-white dark:bg-[#2d2d2d] rounded-2xl shadow-soft border border-gray-200 dark:border-gray-700 p-8 md:p-12 text-center">
           {/* Title */}
           <h2 className="text-3xl font-extrabold text-textMain dark:text-white">
-            {isHi ? "अपने खाते में लॉग इन करें" : "Log In to Your Account"}
+            {isKannada ? "ನಿಮ್ಮ ಖಾತೆಗೆ ಲಾಗಿನ್ ಆಗಿ" : "Log In to Your Account"}
           </h2>
 
           <p className="mt-2 text-textSubtle dark:text-gray-300 text-sm">
-            {isHi ? "अपना पर्सनलाइज़्ड डैशबोर्ड देखें" : "Access your personalised dashboard"}
+            {isKannada ? "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ವೀಕ್ಷಿಸಿ" : "Access your personalised dashboard"}
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-6 text-left">
             {/* Username / Email */}
             <div className="space-y-2">
               <label className="font-medium text-sm text-textMain dark:text-gray-200">
-                {isHi
-                  ? "उपयोगकर्ता नाम"
+                {isKannada
+                  ? "ಬಳಕೆದಾರ ಹೆಸರು"
                   : "Username"}{" "}
               </label>
 
@@ -82,8 +82,8 @@ export default function LoginScreen() {
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full h-14 px-4 rounded-xl bg-[#FEF6EF] dark:bg-[#1a1a1a] border border-gray-300 dark:border-gray-700 focus:ring-2 focus:ring-primary/50 focus:outline-none placeholder:text-gray-400"
                 placeholder={
-                  isHi
-                    ? "अपना उपयोगकर्ता नाम दर्ज करें"
+                  isKannada
+                    ? "ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ"
                     : "Enter username"
                 }
               />
@@ -92,7 +92,7 @@ export default function LoginScreen() {
             {/* Password */}
             <div className="space-y-2">
               <label className="font-medium text-sm text-textMain dark:text-gray-200">
-                {isHi ? "पासवर्ड" : "Password"}
+                {isKannada ? "ಪಾಸ್‌ವರ್ಡ್" : "Password"}
               </label>
 
               <div className="flex items-center border border-gray-300 dark:border-gray-700 rounded-xl bg-[#FEF6EF] dark:bg-[#1a1a1a] focus-within:ring-2 focus-within:ring-primary/50">
@@ -102,7 +102,7 @@ export default function LoginScreen() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={
-                    isHi ? "अपना पासवर्ड दर्ज करें" : "Enter password"
+                    isKannada ? "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" : "Enter password"
                   }
                 />
                 <button
@@ -129,11 +129,11 @@ export default function LoginScreen() {
               className="flex w-full items-center justify-center h-14 bg-primary text-white rounded-xl font-bold text-lg hover:bg-primary/90 disabled:opacity-60 transition"
             >
               {submitting || loadingUser
-                ? isHi
-                  ? "लॉगिन हो रहा है..."
+                ? isKannada
+                  ? "ಲಾಗಿನ್ ಆಗುತ್ತಿದೆ..."
                   : "Logging in..."
-                : isHi
-                ? "लॉगिन करें"
+                : isKannada
+                ? "ಲಾಗಿನ್ ಮಾಡಿ"
                 : "Log In"}
             </button>
           </form>
@@ -141,18 +141,18 @@ export default function LoginScreen() {
           {/* Forgot Password */}
           <div className="mt-6">
             <button className="text-primary font-medium hover:underline text-sm">
-              {isHi ? "पासवर्ड भूल गए?" : "Forgot Password?"}
+              {isKannada ? "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?" : "Forgot Password?"}
             </button>
           </div>
 
           {/* Register Link */}
           <div className="mt-4 text-sm text-gray-600 dark:text-gray-300">
-            {isHi ? "नए हैं?" : "New here?"}{" "}
+            {isKannada ? "ಹೊಸ ಬಳಕೆದಾರರೇ?" : "New here?"}{" "}
             <button
               onClick={() => navigate("/register")}
               className="text-primary font-semibold hover:underline"
             >
-              {isHi ? "खाता बनाएं" : "Create an account"}
+              {isKannada ? "ಖಾತೆ ರಚಿಸಿ" : "Create an account"}
             </button>
           </div>
         </div>

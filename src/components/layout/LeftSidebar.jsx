@@ -11,7 +11,7 @@
 //   setCollapsed,
 // }) {
 //   const { lang } = useLanguage();
-//   const isHi = lang === "hi";
+//   const isKannada = lang === "kn";
 
 //   return (
 //     <aside
@@ -24,10 +24,10 @@
 //           <div className="flex items-center justify-between mb-4">
 //             <div>
 //               <h2 className="text-sm font-bold">
-//                 {isHi ? "चैट इतिहास" : "Chat History"}
+//                 {isKannada ? "ಚಾಟ್ ಇತಿಹಾಸ" : "Chat History"}
 //               </h2>
 //               <p className="text-[11px] text-gray-500">
-//                 {isHi ? "आपकी पिछली बातचीत" : "Your past conversations"}
+//                 {isKannada ? "ನಿಮ್ಮ ಹಿಂದಿನ ಸಂಭಾಷಣೆಗಳು" : "Your past conversations"}
 //               </p>
 //             </div>
 
@@ -35,7 +35,7 @@
 //             <button
 //               onClick={() => setCollapsed(true)}
 //               className="p-1 w-7 h-7 rounded-full hover:bg-gray-100 flex items-center justify-center"
-//               title={isHi ? "छुपाएँ" : "Collapse"}
+//               title={isKannada ? "ಮರೆಮಾಡಿ" : "Collapse"}
 //             >
 //               <span className="material-symbols-outlined text-gray-500 text-sm">
 //                 chevron_left
@@ -85,7 +85,7 @@
 //                     onDeleteChat(chat.id);
 //                   }}
 //                   className="opacity-0 group-hover:opacity-100 transition text-red-500 text-xs"
-//                   title={isHi ? "हटाएँ" : "Delete"}
+//                   title={isKannada ? "ಅಳಿಸಿ" : "Delete"}
 //                 >
 //                   🗑
 //                 </button>
@@ -98,7 +98,7 @@
 //             onClick={onNewChat}
 //             className="mt-4 w-full rounded-full bg-[#166534] text-white py-2 text-sm font-bold hover:bg-[#14532d] transition"
 //           >
-//             {isHi ? "नई चैट" : "New Chat"}
+//             {isKannada ? "ಹೊಸ ಚಾಟ್" : "New Chat"}
 //           </button>
 //         </>
 //       )}
@@ -115,7 +115,7 @@ import { useAuth } from "../../auth/useAuth";
 export default function LeftSidebar() {
   const navigate = useNavigate();
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const [collapsed, setCollapsed] = useState(false);
   const [chats, setChats] = useState([]);
@@ -172,13 +172,13 @@ export default function LeftSidebar() {
   const createNewChat = () => {
     const newChat = {
       id: "chat_" + Date.now(),
-      title: isHi ? "नई चैट" : "New Chat",
+      title: isKannada ? "ಹೊಸ ಚಾಟ್" : "New Chat",
       createdAt: Date.now(),
       messages: [
         {
           from: "bot",
           type: "text",
-          text: "नमस्ते! मैं आपकी पंचायत सहायिका हूं…",
+          text: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಪಂಚಾಯತ್ ಸಹಾಯಕಿ…",
         },
       ],
     };
@@ -234,10 +234,10 @@ export default function LeftSidebar() {
                 </span>
                 <div>
                   <h2 className="font-bold text-text-main dark:text-white">
-                    {isHi ? "चैट इतिहास" : "Chat History"}
+                    {isKannada ? "ಚಾಟ್ ಇತಿಹಾಸ" : "Chat History"}
                   </h2>
                   <p className="text-sm text-text-subtle dark:text-neutral-400">
-                    {isHi ? "आपकी हाल की बातचीत" : "Your recent conversations"}
+                    {isKannada ? "ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಸಂಭಾಷಣೆಗಳು" : "Your recent conversations"}
                   </p>
                 </div>
               </div>
@@ -261,7 +261,7 @@ export default function LeftSidebar() {
               className="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-white hover:bg-primary/90 transition"
             >
               <span className="material-symbols-outlined">add_comment</span>
-              {isHi ? "नई चैट" : "New Chat"}
+              {isKannada ? "ಹೊಸ ಚಾಟ್" : "New Chat"}
             </button>
           )}
 
@@ -269,7 +269,7 @@ export default function LeftSidebar() {
           <div className="mt-4 space-y-1">
             {chats.length === 0 && !collapsed && (
               <p className="text-xs text-center text-neutral-500 dark:text-neutral-400 py-4">
-                {isHi ? "कोई चैट नहीं मिली" : "No chats found"}
+                {isKannada ? "ಯಾವುದೇ ಚಾಟ್ ಸಿಗಲಿಲ್ಲ" : "No chats found"}
               </p>
             )}
 

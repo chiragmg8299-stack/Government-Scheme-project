@@ -17,9 +17,12 @@ function normalizeType(item) {
   const blob = [
     item?.name_en,
     item?.name_hi,
+    item?.name_kn,
     item?.description_en,
     item?.description_hi,
+    item?.description_kn,
     item?.category,
+    item?.category_kn,
   ]
     .filter(Boolean)
     .join(" ")
@@ -33,11 +36,11 @@ function normalizeType(item) {
     "awareness",
     "workshop",
     "skill",
-    "कार्यक्रम",
-    "प्रशिक्षण",
-    "अभियान",
-    "जागरूकता",
-    "कौशल",
+    "ಕಾರ್ಯಕ್ರಮ",
+    "ತರಬೇತಿ",
+    "ಅಭಿಯಾನ",
+    "ಜಾಗೃತಿ",
+    "ಕೌಶಲ್ಯ",
   ];
 
   const schemeHints = [
@@ -52,9 +55,9 @@ function normalizeType(item) {
     "housing",
     "loan",
     "employment",
-    "योजना",
-    "अनुदान",
-    "कल्याण",
+    "ಯೋಜನೆ",
+    "ಅನುದಾನ",
+    "ಕಲ್ಯಾಣ",
   ];
 
   if (programmeHints.some((k) => blob.includes(k))) return "programme";
@@ -79,7 +82,7 @@ function countByType(list) {
 --------------------------------------------------- */
 export default function FinderScreen() {
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -112,7 +115,11 @@ export default function FinderScreen() {
     return SCHEMES.filter((s) => {
       const matchQuery = !q
         ? true
-        : [s.name_hi, s.name_en, s.description_hi, s.description_en]
+        : [s.name_hi, s.name_en, s.name_kn, s.description_hi, s.description_en,
+            s.description_kn, s.eligibility_kn, s.benefit_kn,
+            s.apply_process_kn, s.category_kn, s.department_kn,
+            s.category_en, s.department_en, s.eligibility_en,
+            s.benefit_en, s.apply_process_en]
             .filter(Boolean)
             .some((t) => t.toLowerCase().includes(q));
 
@@ -150,15 +157,15 @@ export default function FinderScreen() {
     const t_en =
       scheme.name_en || scheme.scheme_name_en || scheme.title_en || "";
 
-    const title = isHi
-      ? t_hi || t_en || "अनाम योजना"
+    const title = isKannada
+      ? scheme.name_kn || t_en || "ಹೆಸರಿಲ್ಲದ ಯೋಜನೆ"
       : t_en || t_hi || "Unnamed Scheme";
-    const sub = isHi ? t_en : t_hi;
+    const sub = isKannada ? t_en : "";
 
-    const desc_hi =
-      scheme.long_description_hi ||
-      scheme.description_hi ||
-      scheme.short_desc_hi ||
+    const desc_kn =
+      scheme.long_description_kn ||
+      scheme.description_kn ||
+      scheme.short_desc_kn ||
       "";
     const desc_en =
       scheme.long_description_en ||
@@ -187,14 +194,14 @@ export default function FinderScreen() {
             <p className="text-xs text-gray-500 mt-2">
               {[
                 normalizeType(scheme) === "programme"
-                  ? isHi
-                    ? "प्रोग्राम"
+                  ? isKannada
+                    ? "ಕಾರ್ಯಕ್ರಮ"
                     : "Programme"
-                  : isHi
-                  ? "योजना"
+                  : isKannada
+                  ? "ಯೋಜನೆ"
                   : "Scheme",
-                scheme.category,
-                scheme.department,
+                isKannada ? scheme.category_kn : scheme.category_en,
+                isKannada ? scheme.department_kn : scheme.department_en,
               ]
                 .filter(Boolean)
                 .join(" • ")}
@@ -210,19 +217,19 @@ export default function FinderScreen() {
         </div>
 
         {/* HI Description */}
-        {desc_hi && (
+        {isKannada && desc_kn && (
           <div>
             <h3 className="text-xs text-gray-600 dark:text-gray-300 font-semibold">
-              विवरण (Hindi)
+              ವಿವರಣೆ
             </h3>
             <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {desc_hi}
+              {desc_kn}
             </p>
           </div>
         )}
 
         {/* EN Description */}
-        {desc_en && (
+        {!isKannada && desc_en && (
           <div>
             <h3 className="text-xs text-gray-600 dark:text-gray-300 font-semibold">
               Description (English)
@@ -233,35 +240,35 @@ export default function FinderScreen() {
           </div>
         )}
 
-        {scheme.eligibility && (
+        {(isKannada ? scheme.eligibility_kn : scheme.eligibility_en) && (
           <div>
             <h3 className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-              {isHi ? "पात्रता" : "Eligibility"}
+              {isKannada ? "ಅರ್ಹತೆ" : "Eligibility"}
             </h3>
             <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {scheme.eligibility}
+              {isKannada ? scheme.eligibility_kn : scheme.eligibility_en}
             </p>
           </div>
         )}
 
-        {scheme.benefit && (
+        {(isKannada ? scheme.benefit_kn : scheme.benefit_en) && (
           <div>
             <h3 className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-              {isHi ? "लाभ" : "Benefit"}
+              {isKannada ? "ಲಾಭ" : "Benefit"}
             </h3>
             <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {scheme.benefit}
+              {isKannada ? scheme.benefit_kn : scheme.benefit_en}
             </p>
           </div>
         )}
 
-        {scheme.apply_process && (
+        {(isKannada ? scheme.apply_process_kn : scheme.apply_process_en) && (
           <div>
             <h3 className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-              {isHi ? "आवेदन प्रक्रिया" : "Apply Process"}
+              {isKannada ? "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ" : "Apply Process"}
             </h3>
             <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {scheme.apply_process}
+              {isKannada ? scheme.apply_process_kn : scheme.apply_process_en}
             </p>
           </div>
         )}
@@ -269,15 +276,28 @@ export default function FinderScreen() {
         {/* All JSON fields */}
         <div className="border-t border-gray-300 dark:border-gray-700 pt-3">
           <h3 className="text-xs font-semibold text-gray-600 mb-2">
-            {isHi ? "सभी JSON फ़ील्ड" : "All JSON Fields"}
+            {isKannada ? "ಎಲ್ಲಾ ಮಾಹಿತಿ" : "All JSON Fields"}
           </h3>
 
           <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            {Object.entries(scheme)
-              .filter(([_, v]) => v !== null && v !== "")
+            {[
+              ["name", isKannada ? scheme.name_kn : scheme.name_en],
+              ["description", isKannada ? scheme.description_kn : scheme.description_en],
+              ["category", isKannada ? scheme.category_kn : scheme.category_en],
+              ["department", isKannada ? scheme.department_kn : scheme.department_en],
+              ["eligibility", isKannada ? scheme.eligibility_kn : scheme.eligibility_en],
+              ["benefit", isKannada ? scheme.benefit_kn : scheme.benefit_en],
+              ["apply_process", isKannada ? scheme.apply_process_kn : scheme.apply_process_en],
+              ["source", isKannada ? scheme.source_kn : scheme.source_en],
+              ["apply_link", scheme.apply_link],
+            ].filter(([, value]) => value)
               .map(([k, v]) => (
                 <div key={k}>
-                  <dt className="uppercase text-[10px] text-gray-400">{k}</dt>
+                  <dt className="uppercase text-[10px] text-gray-400">
+                    {isKannada
+                      ? ({ name: "ಹೆಸರು", description: "ವಿವರಣೆ", category: "ವರ್ಗ", department: "ಇಲಾಖೆ", eligibility: "ಅರ್ಹತೆ", benefit: "ಲಾಭ", apply_process: "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ", source: "ಮೂಲ", apply_link: "ಅರ್ಜಿ ಲಿಂಕ್" }[k] || k)
+                      : k}
+                  </dt>
                   <dd className="text-[11px] text-gray-700 dark:text-gray-300 whitespace-pre-line">
                     {String(v)}
                   </dd>
@@ -299,11 +319,11 @@ export default function FinderScreen() {
         {/* PAGE TITLE */}
         <div className="mb-8">
           <h1 className="text-4xl font-black text-gray-900 dark:text-white">
-            {isHi ? "योजना एवं कार्यक्रम खोजक" : "Schemes & Programmes Finder"}
+            {isKannada ? "ಯೋಜನೆ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳ ಹುಡುಕಾಟ" : "Schemes & Programmes Finder"}
           </h1>
           <p className="text-primary dark:text-primary/90 text-base mt-4">
-            {isHi
-              ? "सरकारी योजनाएँ और कार्यक्रम खोजें।"
+            {isKannada
+              ? "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಹುಡುಕಿ."
               : "Search for government schemes and programmes."}
           </p>
         </div>
@@ -324,7 +344,7 @@ export default function FinderScreen() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={isHi ? "योजनाएँ खोजें…" : "Search schemes…"}
+                placeholder={isKannada ? "ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ…" : "Search schemes…"}
                 className="
                   w-full h-10 px-3 pr-10
                   rounded-2xl border
@@ -340,30 +360,40 @@ export default function FinderScreen() {
             </div>
 
             <SelectPill
-              label={isHi ? "प्रकार" : "Type"}
+              label={isKannada ? "ಪ್ರಕಾರ" : "Type"}
               value={serviceType}
               onChange={setServiceType}
               options={[
-                { label: isHi ? "योजनाएँ" : "Schemes", value: "scheme" },
+                { label: isKannada ? "ಯೋಜನೆಗಳು" : "Schemes", value: "scheme" },
                 {
-                  label: isHi ? "प्रोग्राम" : "Programmes",
+                  label: isKannada ? "ಕಾರ್ಯಕ್ರಮ" : "Programmes",
                   value: "programme",
                 },
               ]}
             />
 
             <SelectPill
-              label={isHi ? "श्रेणी" : "Category"}
+              label={isKannada ? "ವರ್ಗ" : "Category"}
               value={category}
               onChange={setCategory}
-              options={categories}
+              options={categories.map((value) => ({
+                value,
+                label: isKannada
+                  ? SCHEMES.find((s) => s.category === value)?.category_kn || value
+                  : SCHEMES.find((s) => s.category === value)?.category_en || value,
+              }))}
             />
 
             <SelectPill
-              label={isHi ? "विभाग" : "Department"}
+              label={isKannada ? "ಇಲಾಖೆ" : "Department"}
               value={department}
               onChange={setDepartment}
-              options={departments}
+              options={departments.map((value) => ({
+                value,
+                label: isKannada
+                  ? SCHEMES.find((s) => s.department === value)?.department_kn || value
+                  : SCHEMES.find((s) => s.department === value)?.department_en || value,
+              }))}
             />
 
             {hasActive && (
@@ -374,7 +404,7 @@ export default function FinderScreen() {
                 "
                 onClick={clearAll}
               >
-                {isHi ? "साफ़ करें" : "Clear"}
+                {isKannada ? "ಅಳಿಸಿ" : "Clear"}
               </button>
             )}
           </div>
@@ -382,9 +412,9 @@ export default function FinderScreen() {
 
         {/* SUMMARY */}
         <div className="text-xs text-gray-600 dark:text-gray-400 mb-4">
-          {isHi ? "कुल" : "Total"}: {SCHEMES.length} •{" "}
-          {isHi ? "योजनाएँ" : "Schemes"}: {typeCounts.scheme} •{" "}
-          {isHi ? "प्रोग्राम" : "Programmes"}: {typeCounts.programme}
+          {isKannada ? "ಒಟ್ಟು" : "Total"}: {SCHEMES.length} •{" "}
+          {isKannada ? "ಯೋಜನೆಗಳು" : "Schemes"}: {typeCounts.scheme} •{" "}
+          {isKannada ? "ಕಾರ್ಯಕ್ರಮ" : "Programmes"}: {typeCounts.programme}
         </div>
 
         {/* ACTIVE FILTER CHIPS */}
@@ -392,29 +422,29 @@ export default function FinderScreen() {
           <div className="flex flex-wrap gap-2 mb-4">
             {query && (
               <Chip>
-                {isHi ? "खोज" : "Search"}: “{query}”
+                {isKannada ? "ಹುಡುಕಾಟ" : "Search"}: “{query}”
               </Chip>
             )}
             {serviceType && (
               <Chip>
-                {isHi ? "प्रकार" : "Type"}:{" "}
+                {isKannada ? "ಪ್ರಕಾರ" : "Type"}:{" "}
                 {serviceType === "scheme"
-                  ? isHi
-                    ? "योजना"
+                  ? isKannada
+                    ? "ಯೋಜನೆ"
                     : "Scheme"
-                  : isHi
-                  ? "प्रोग्राम"
+                  : isKannada
+                  ? "ಕಾರ್ಯಕ್ರಮ"
                   : "Programme"}
               </Chip>
             )}
             {category && (
               <Chip>
-                {isHi ? "श्रेणी" : "Category"}: {category}
+                {isKannada ? "ವರ್ಗ" : "Category"}: {isKannada ? SCHEMES.find((s) => s.category === category)?.category_kn : SCHEMES.find((s) => s.category === category)?.category_en}
               </Chip>
             )}
             {department && (
               <Chip>
-                {isHi ? "विभाग" : "Department"}: {department}
+                {isKannada ? "ಇಲಾಖೆ" : "Department"}: {isKannada ? SCHEMES.find((s) => s.department === department)?.department_kn : SCHEMES.find((s) => s.department === department)?.department_en}
               </Chip>
             )}
           </div>
@@ -434,8 +464,8 @@ export default function FinderScreen() {
               search
             </span>
             <p className="text-gray-600 dark:text-gray-400 text-sm max-w-md mx-auto">
-              {isHi
-                ? "कोई परिणाम नहीं मिला। फ़िल्टर बदलकर देखें।"
+              {isKannada
+                ? "ಯಾವುದೇ ಫಲಿತಾಂಶ ಸಿಗಲಿಲ್ಲ. ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಬದಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
                 : "No matching results. Try different filters."}
             </p>
           </div>
@@ -445,9 +475,9 @@ export default function FinderScreen() {
               const t_hi = s.name_hi || s.scheme_name_hi || s.title_hi || "";
               const t_en = s.name_en || s.scheme_name_en || s.title_en || "";
 
-              const title = isHi ? t_hi || t_en : t_en || t_hi;
-              const desc = isHi
-                ? s.description_hi || "—"
+              const title = isKannada ? s.name_kn || t_en : t_en || t_hi;
+              const desc = isKannada
+                ? s.description_kn || "—"
                 : s.description_en || "—";
 
               return (
@@ -467,10 +497,10 @@ export default function FinderScreen() {
                     <div className="flex-1">
                       <p className="font-semibold text-sm text-gray-900 dark:text-white">
                         {title}
-                        {t_hi && t_en && (
+                        {isKannada && t_en && (
                           <span className="text-xs text-gray-500">
                             {" "}
-                            / {isHi ? t_en : t_hi}
+                            / {isKannada ? t_en : t_hi}
                           </span>
                         )}
                       </p>
@@ -481,7 +511,7 @@ export default function FinderScreen() {
 
                       <p className="mt-1 text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                        {isHi
+                        {isKannada
                           ? "Verified by Panchayat Portal"
                           : "Verified by Panchayat Portal"}
                       </p>

@@ -10,7 +10,7 @@ import img from '../assets/panchayati-raj.png';
 export default function HomeScreen() {
   const navigate = useNavigate();
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   return (
     <div className="font-display text-text-light dark:text-text-dark flex flex-col items-center transition-colors duration-300">
@@ -26,9 +26,9 @@ export default function HomeScreen() {
             <div className="flex flex-col gap-2 text-left">
 
               <h1 className="text-4xl md:text-5xl font-black leading-tight tracking-tight">
-                {isHi ? (
+                {isKannada ? (
                   <>
-                    नमस्ते! मैं आपकी पंचायत सहायिका हूं। <br />
+                    ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಪಂಚಾಯತ್ ಸಹಾಯಕಿ. <br />
                     {/* <span className="text-primary dark:text-primary/80">
                       Namaste! I am your Panchayat Sahayika.
                     </span> */}
@@ -44,8 +44,8 @@ export default function HomeScreen() {
               </h1>
 
               <h2 className="mt-5 text-base font-normal leading-normal text-gray-700 dark:text-gray-300">
-                {isHi
-                  ? "अपने गाँव, योजनाओं, सेवाओं और सुविधाओं से जुड़ी जानकारी समझने के लिए सरल और भरोसेमंद डिजिटल साथी — बिना जटिल भाषा, सीधे आधिकारिक सरकारी स्रोतों से।"
+                {isKannada
+                  ? "ಗ್ರಾಮದ ಯೋಜನೆಗಳು, ಸೇವೆಗಳು ಮತ್ತು ಸೌಲಭ್ಯಗಳ ಮಾಹಿತಿಯನ್ನು ಸುಲಭವಾಗಿ ತಿಳಿಯಲು — ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮೂಲಗಳಿಂದ ನೇರವಾಗಿ ಮಾಹಿತಿ ನೀಡುವ ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ಡಿಜಿಟಲ್ ಸಹಾಯಕಿ."
                   : "Your simple and trustworthy digital companion to understand village schemes, services, and facilities—direct from official government sources."}
               </h2>
 
@@ -65,7 +65,7 @@ export default function HomeScreen() {
                   transition-all duration-300
                 "
               >
-                {isHi ? "शुरू करें" : "Get Started"}
+                {isKannada ? "ಪ್ರಾರಂಭಿಸಿ" : "Get Started"}
               </button>
 
               <button
@@ -79,7 +79,7 @@ export default function HomeScreen() {
                   transition-all duration-300
                 "
               >
-                {isHi ? "रेजिस्टर करें" : "Register Now"}
+                {isKannada ? "ನೋಂದಣಿ ಮಾಡಿ" : "Register Now"}
               </button>
             </div>
           </div>
@@ -103,11 +103,11 @@ export default function HomeScreen() {
         --------------------------------------------------- */}
         <div>
           <h2 className="text-2xl font-bold tracking-tight pb-3 pt-10">
-            {isHi ? "मुख्य सेवाएँ" : "Our Services"}
+            {isKannada ? "ಮುಖ್ಯ ಸೇವೆಗಳು" : "Our Services"}
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services(isHi).map((s, i) => (
+            {services(isKannada).map((s, i) => (
               <div
                 key={i}
                 onClick={() => navigate(s.route)}
@@ -138,17 +138,17 @@ export default function HomeScreen() {
         --------------------------------------------------- */}
         <div className="pt-16 pb-10">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-            {isHi ? "हमारी प्रतिबद्धता" : "Our Mission"}
+            {isKannada ? "ನಮ್ಮ ಬದ್ಧತೆ" : "Our Mission"}
           </h1>
 
           <p className="max-w-3xl text-base leading-relaxed text-gray-700 dark:text-gray-300">
-            {isHi
-              ? "हमारा लक्ष्य है कि गाँव के हर नागरिक तक तकनीक के माध्यम से सही और सरल जानकारी पहुँचे।"
+            {isKannada
+              ? "ತಂತ್ರಜ್ಞಾನದ ಮೂಲಕ ಗ್ರಾಮದ ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಸರಿಯಾದ ಮತ್ತು ಸರಳ ಮಾಹಿತಿ ತಲುಪಿಸುವುದು ನಮ್ಮ ಗುರಿ."
               : "Our mission is to bridge the information gap between citizens and their panchayat using technology."}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            {mission(isHi).map((m, index) => (
+            {mission(isKannada).map((m, index) => (
               <div
                 key={index}
                 className="
@@ -178,56 +178,56 @@ export default function HomeScreen() {
 
 /* ---------------- DATA (Dynamic based on language) ---------------- */
 
-const services = (isHi) => [
+const services = (isKannada) => [
   {
     icon: "💬",
-    label: isHi ? "सवाल पूछें (Chat)" : "Ask a Question",
-    title: isHi ? "अपनी समस्या लिखें" : "Type your query",
-    desc: isHi
-      ? "हम आपको सही योजना या सेवा तक पहुँचाएँगे।"
+    label: isKannada ? "ಪ್ರಶ್ನೆ ಕೇಳಿ (ಚಾಟ್)" : "Ask a Question",
+    title: isKannada ? "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ" : "Type your query",
+    desc: isKannada
+      ? "ಸರಿಯಾದ ಯೋಜನೆ ಅಥವಾ ಸೇವೆಯನ್ನು ಹುಡುಕಲು ನಾವು ನಿಮಗೆ ಸಹಾಯ ಮಾಡುತ್ತೇವೆ."
       : "We help you reach the right scheme or service.",
     route: "/chat",
   },
   {
     icon: "🔍",
-    label: isHi ? "योजनाएँ / सेवाएँ / प्रोग्राम" : "Schemes & Services",
-    title: isHi ? "सरकारी योजनाएँ देखें" : "Browse government schemes",
-    desc: isHi
-      ? "श्रेणी, स्थान और पात्रता के आधार पर खोजें।"
+    label: isKannada ? "ಯೋಜನೆಗಳು / ಸೇವೆಗಳು / ಕಾರ್ಯಕ್ರಮಗಳು" : "Schemes & Services",
+    title: isKannada ? "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ" : "Browse government schemes",
+    desc: isKannada
+      ? "ವರ್ಗ, ಸ್ಥಳ ಮತ್ತು ಅರ್ಹತೆಯ ಆಧಾರದ ಮೇಲೆ ಹುಡುಕಿ."
       : "Filter by category, location, and eligibility.",
     route: "/finder",
   },
   {
     icon: "🏠",
-    label: isHi ? "मेरी पंचायत" : "My Panchayat",
-    title: isHi ? "ग्राम पंचायत प्रोफ़ाइल" : "Village Panchayat Profile",
-    desc: isHi
-      ? "आपके गाँव के लिंक और विवरण।"
+    label: isKannada ? "ನನ್ನ ಪಂಚಾಯತ್" : "My Panchayat",
+    title: isKannada ? "ಗ್ರಾಮ ಪಂಚಾಯತ್ ಪ್ರೊಫೈಲ್" : "Village Panchayat Profile",
+    desc: isKannada
+      ? "ನಿಮ್ಮ ಗ್ರಾಮದ ಸಂಪರ್ಕಗಳು ಮತ್ತು ವಿವರಗಳು."
       : "Quick access to your village details.",
     route: "/my-panchayat",
   },
 ];
 
-const mission = (isHi) => [
+const mission = (isKannada) => [
   {
     icon: "visibility",
-    title: isHi ? "पारदर्शिता" : "Transparency",
-    body: isHi
-      ? "सारी जानकारी स्पष्ट और सरल रूप में।"
+    title: isKannada ? "ಪಾರದರ್ಶಕತೆ" : "Transparency",
+    body: isKannada
+      ? "ಎಲ್ಲ ಮಾಹಿತಿಯೂ ಸ್ಪಷ್ಟವಾಗಿ ಮತ್ತು ಸರಳವಾಗಿ."
       : "Making information clear and simple.",
   },
   {
     icon: "language",
-    title: isHi ? "सुलभता" : "Accessibility",
-    body: isHi
-      ? "हर नागरिक के लिए आसान उपकरण।"
+    title: isKannada ? "ಸುಲಭ ಲಭ್ಯತೆ" : "Accessibility",
+    body: isKannada
+      ? "ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಬಳಸಲು ಸುಲಭವಾದ ಸಾಧನಗಳು."
       : "Tools that everyone can use.",
   },
   {
     icon: "groups",
-    title: isHi ? "सशक्तिकरण" : "Empowerment",
-    body: isHi
-      ? "नागरिकों को शासन में भागीदारी के लिए प्रेरित करना।"
+    title: isKannada ? "ಸಬಲೀಕರಣ" : "Empowerment",
+    body: isKannada
+      ? "ಆಡಳಿತದಲ್ಲಿ ಭಾಗವಹಿಸಲು ನಾಗರಿಕರನ್ನು ಪ್ರೋತ್ಸಾಹಿಸುವುದು."
       : "Helping citizens participate in governance.",
   },
 ];

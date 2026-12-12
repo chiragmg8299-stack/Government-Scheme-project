@@ -52,8 +52,10 @@
 import HeaderMain from "./HeaderMain.jsx";
 import ChatBubble from "../ui/ChatBubble.jsx";
 import { Outlet } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 
 export default function AppShell({ children }) {
+  const { isKannada } = useLanguage();
   return (
     <div className="min-h-screen flex flex-col">
 
@@ -91,7 +93,9 @@ export default function AppShell({ children }) {
 
             {/* COPYRIGHT */}
             <p className="text-sm text-text-light/70 dark:text-text-dark/70">
-              © 2025 Panchayat Sahayika. All rights reserved.
+              {isKannada
+                ? "© 2025 ಪಂಚಾಯತ್ ಸಹಾಯಿಕೆ. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
+                : "© 2025 Panchayat Sahayika. All rights reserved."}
             </p>
 
             {/* FOOTER LINKS */}
@@ -100,14 +104,14 @@ export default function AppShell({ children }) {
                 className="text-sm font-medium hover:text-primary dark:hover:text-primary"
                 href="#"
               >
-                गोपनीयता नीति / Privacy Policy
+                {isKannada ? "ಗೌಪ್ಯತಾ ನೀತಿ" : "Privacy Policy"}
               </a>
 
               <a
                 className="text-sm font-medium hover:text-primary dark:hover:text-primary"
                 href="#"
               >
-                संपर्क करें / Contact Us
+                {isKannada ? "ಸಂಪರ್ಕಿಸಿ" : "Contact Us"}
               </a>
             </div>
 
