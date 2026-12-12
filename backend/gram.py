@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 BASE_DIR = Path(__file__).resolve().parent
 # CSV_PATH = BASE_DIR / "uttarakhand_infra_deficits.csv"
 
-CSV_PATH = BASE_DIR / "uttarakhand_infra_deficits_pdi_karnataka.csv"
+CSV_PATH = BASE_DIR / "karnataka_infra_deficits_pdi_.csv"
 
 # village_code ko string rakhte hain
 df = pd.read_csv(CSV_PATH, dtype={"village_code": str})
