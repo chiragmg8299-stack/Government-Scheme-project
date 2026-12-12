@@ -1,0 +1,2022 @@
+[
+  {
+    "type": "scheme",
+    "name_hi": "गृह लक्ष्मी योजना (Gruha Lakshmi Scheme)",
+    "name_en": "Gruha Lakshmi Scheme",
+    "category": "महिला कल्याण / वित्तीय सहायता",
+    "description_hi": "कर्नाटक सरकार द्वारा महिला मुखिया को हर महीने 2,000 रुपये की वित्तीय सहायता प्रदान करना।",
+    "description_en": "Financial assistance of Rs. 2,000 per month to women heads of households in Karnataka.",
+    "department": "महिला एवं बाल विकास विभाग (Department of Women and Child Development)",
+    "eligibility": "1. महिला परिवार की मुखिया होनी चाहिए। 2. परिवार अंत्योदय, बीपीएल (BPL) या एपीएल (APL) राशन कार्ड धारक होना चाहिए। 3. महिला या उसके पति आयकर दाता या जीएसटी रिटर्न दाखिल करने वाले नहीं होने चाहिए।",
+    "benefit": "₹ 2,000/- प्रति माह सीधे बैंक खाते में (DBT)।",
+    "apply_process": "सेवा सिंधु (Seva Sindhu) पोर्टल या बंग्लूरु वन / कर्नाटक वन केंद्रों के माध्यम से आवेदन करें। आधार कार्ड, राशन कार्ड और बैंक पासबुक की आवश्यकता होती है।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://sevasindhu.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "अन्न भाग्य योजना (Anna Bhagya Scheme)",
+    "name_en": "Anna Bhagya Scheme",
+    "category": "खाद्य सुरक्षा / कल्याण",
+    "description_hi": "एएवाई (AAY) और बीपीएल (BPL) राशन कार्ड धारकों को प्रति व्यक्ति अतिरिक्त खाद्यान्न या नकद डीबीटी सहायता प्रदान करना।",
+    "description_en": "Providing additional food grains or cash DBT support per person to AAY and BPL ration card holders.",
+    "department": "खाद्य और नागरिक आपूर्ति विभाग (Department of Food and Civil Supplies)",
+    "eligibility": "कर्नाटक राज्य के अंत्योदय (AAY) और प्राथमिकता वाले बीपीएल (BPL) राशन कार्ड धारक परिवार।",
+    "benefit": "पात्र परिवारों को निःशुल्क अतिरिक्त खाद्यान्न या उसके बदले नकद डीबीटी सहायता।",
+    "apply_process": "ग्राम पंचायत या जिला खाद्य निरीक्षक कार्यालय के माध्यम से राशन कार्ड में नाम जोडें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://ahara.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "युवा निधि योजना (Yuva Nidhi Scheme)",
+    "name_en": "Yuva Nidhi Scheme",
+    "category": "युवा कल्याण / बेरोजगारी भत्ता",
+    "description_hi": "कर्नाटक के बेरोजगार स्नातकों और डिप्लोमा धारकों को वित्तीय सहायता प्रदान करना जब तक वे रोजगार प्राप्त नहीं कर लेते।",
+    "description_en": "Unemployment allowance for unemployed graduates and diploma holders in Karnataka until they secure a job.",
+    "department": "कौशल विकास विभाग (Department of Skill Development)",
+    "eligibility": "1. कर्नाटक का मूल निवासी। 2. कर्नाटक में ही स्नातक (Graduation) या डिप्लोमा उत्तीर्ण (2022-23 या उसके बाद)। 3. परीक्षा उत्तीर्ण करने के 6 महीने बाद भी बेरोजगार होना चाहिए।",
+    "benefit": "स्नातक स्नातकों के लिए ₹3,000/- प्रति माह और डिप्लोमा धारकों के लिए ₹1,500/- प्रति माह (अधिकतम 2 वर्ष के लिए)।",
+    "apply_process": "सेवातंसिंधु (Seva Sindhu) पोर्टल या सेवामित्र केंद्रों के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://sevasindhu.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "शक्ति योजना (Shakti Scheme)",
+    "name_en": "Shakti Scheme",
+    "category": "परिवहन / महिला सशक्तिकरण",
+    "description_hi": "कर्नाटक राज्य की सभी महिलाओं और छात्राओं के लिए राज्य के भीतर सरकारी बसों में निःशुल्क यात्रा की सुविधा।",
+    "description_en": "Free travel facility for all women and girl students across Karnataka within state-run buses.",
+    "department": "परिवहन विभाग (Transport Department)",
+    "eligibility": "कर्नाटक राज्य की मूल निवासी महिलाएं, युति छात्राएं और लिंग-अल्पसंख्यक व्यक्ति।",
+    "benefit": "कर्नाटक राज्य सड़क परिवहन निगम (KSRTC, BMTC, NWKRTC, KKRTC) की बसों में मुफ्त यात्रा।",
+    "apply_process": "सेवा सिंधु पोर्टल के माध्यम से 'शक्ति स्मार्ट कार्ड' के लिए आवेदन करें या वैध पहचान पत्र (आधार कार्ड) दिखाकर यात्रा करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://sevasindhu.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "गृह ज्योति योजना (Gruha Jyothi Scheme)",
+    "name_en": "Gruha Jyothi Scheme",
+    "category": "ऊर्जा / घरेलू सब्सिडी",
+    "description_hi": "कर्नाटक के घरेलू उपभोक्ताओं को प्रति माह 200 यूनिट तक निःशुल्क बिजली प्रदान करना।",
+    "description_en": "Free electricity up to 200 units per month for domestic households in Karnataka.",
+    "department": "ऊर्जा विभाग (Energy Department)",
+    "eligibility": "1. कर्नाटक में घरेलू विद्युत कनेक्शन धारक। 2. औसत मासिक खपत 200 यूनिट से कम होनी चाहिए।",
+    "benefit": "प्रति माह 200 यूनिट तक शून्य बिजली बिल।",
+    "apply_process": "सेवा सिंधु पोर्टल या 'सेवा सिंधु गारंटी' पोर्टल पर कंज्यूमर आईडी (RR Number) के साथ पंजीकरण करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://sevasindhu.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "गंगा कल्याण योजना (Ganga Kalyana Scheme)",
+    "name_en": "Ganga Kalyana Scheme",
+    "category": "कृषि / सिंचाई",
+    "description_hi": "लघु और सीमांत किसानों (एससी/एसटी/बीसी) के लिए सिंचाई बोरवेल खोदने और पंप मोटर लगाने हेतु वित्तीय सहायता।",
+    "description_en": "Financial assistance for drilling borewells and installing pump sets for small/marginal farmers belonging to SC/ST/BC categories.",
+    "department": "समाज कल्याण और पिछड़ा वर्ग विभाग (Social Welfare & Backward Classes Dept)",
+    "eligibility": "1. किसान कर्नाटक का स्थायी निवासी हो। 2. एससी, एसटी या पिछड़ा वर्ग (BC) से संबंधित हो। 3. लघु/सीमांत कृषक जिसके पास न्यूनतम 1-2 एकड़ कृषि भूमि हो।",
+    "benefit": "बोरवेल खुदाई और पंप मोटर स्थापित करने के लिए पूर्ण या आंशिक अनुदान (योजना नियमों के अनुसार ₹50,000 से ₹1.5 लाख तक)।",
+    "apply_process": "कर्नाटक सोशल वेलफेयर या निगम पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://sw.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "संध्या सुरक्षा पेंशन योजना (Sandhya Suraksha Pension Scheme)",
+    "name_en": "Sandhya Suraksha Pension Scheme",
+    "category": "सामाजिक सुरक्षा / वृद्ध पेंशन",
+    "description_hi": "60 वर्ष या उससे अधिक आयु के वरिष्ठ नागरिकों को वित्तीय सुरक्षा प्रदान करने के लिए मासिक पेंशन।",
+    "description_en": "Monthly pension for senior citizens aged 60 and above to ensure financial security.",
+    "department": "राजस्व विभाग (Revenue Department)",
+    "eligibility": "1. आयु 60 वर्ष या अधिक। 2. वार्षिक आय ₹20,000 से कम। 3. कर्नाटक का स्थायी निवासी।",
+    "benefit": "नियमित मासिक पेंशन सहायता (डीबीटी के माध्यम से)।",
+    "apply_process": "ग्राम एक (Gram One) केंद्र, नादकचेरी (Nadakacheri) या अटल जी जनसनेही केंद्र के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://nadakacheri.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "विद्यासिरी छात्रवृत्ति योजना (Vidyasiri Scholarship Scheme)",
+    "name_en": "Vidyasiri Scholarship Scheme",
+    "category": "शिक्षा / छात्रवृत्ति",
+    "description_hi": "पिछड़ा वर्ग और अल्पसंख्यक छात्रों को उच्च शिक्षा प्राप्त करने के लिए भोजन और आवास भत्ता (Food and Accommodation Allowance)।",
+    "description_en": "Food and accommodation allowance for backward class and minority students pursuing higher education.",
+    "department": "पिछड़ा वर्ग कल्याण विभाग (Backward Classes Welfare Department)",
+    "eligibility": "1. कर्नाटक का निवासी और पिछड़ा वर्ग/अल्पसंख्यक श्रेणी का छात्र। 2. कॉलेज में नियमित प्रवेश प्राप्त हो। 3. पारिवारिक वार्षिक आय सीमा निर्धारित नियमों के अंतर्गत हो।",
+    "benefit": "छात्रवास सुविधा न मिलने पर भोजन और आवास हेतु वित्तीय भत्ता।",
+    "apply_process": "राज्य छात्रवृत्ति पोर्टल (SSP - State Scholarship Portal) के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://ssp.postmatric.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "आयुष्मान भारत - कर्नाटक स्वास्थ्य योजना (Ayushman Bharat Arogya Karnataka)",
+    "name_en": "Ayushman Bharat Arogya Karnataka",
+    "category": "स्वास्थ्य / चिकित्सा",
+    "description_hi": "पात्र परिवारों को सूचीबद्ध अस्पतालों में गंभीर बीमारियों के इलाज के लिए कैशलेस स्वास्थ्य बीमा कवरेज।",
+    "description_en": "Cashless health insurance coverage for eligible families for tertiary healthcare treatments in empanelled hospitals.",
+    "department": "स्वास्थ्य और परिवार कल्याण विभाग (Health and Family Welfare Department)",
+    "eligibility": "कर्नाटक के राशन कार्ड धारक (आरोग्य कर्नाटक कार्ड या आयुष्मान भारत कार्ड धारक)।",
+    "benefit": "प्राथमिक और उच्च विशिष्ट चिकित्सा उपचारों के लिए कैशलेस वित्तीय सहायता।",
+    "apply_process": "नजदीकी कर्नाटक वन केंद्र, सरकारी अस्पताल या ऑनलाइन पोर्टल से आरोग्य कर्नाटक कार्ड बनवाएं।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://arogya.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Flagship Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "मनरेगा कर्नाटक (MGNREGA Karnataka)",
+    "name_en": "MGNREGA Karnataka",
+    "category": "रोजगार / ग्रामीण विकास",
+    "description_hi": "ग्रामीण परिवारों को वित्तीय वर्ष में 100 दिन का गारंटीड मजदूरी रोजगार प्रदान करना।",
+    "description_en": "Providing 100 days of guaranteed wage employment to rural households in financial year.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "ग्रामीण क्षेत्रों में रहने वाले वयस्क सदस्य जो अकुशल शारीरिक श्रम करने के इच्छुक हैं।",
+    "benefit": "प्रति दिन निर्धारित न्यूनतम मजदूरी दर और 100 दिन का रोजगार।",
+    "apply_process": "ग्राम पंचायत कार्यालय में जॉब कार्ड के लिए आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://nrega.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Central & State Welfare"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि विभाग बीमा योजना (Agriculture Department Insurance Scheme)",
+    "name_en": "Agriculture Department Insurance Scheme",
+    "category": "कृषि / बीमा",
+    "description_hi": "धान, कपास और अन्य फसलों के लिए फसल बीमा कवरेज प्रदान करना।",
+    "description_en": "Crop insurance coverage for paddy, cotton and other crops.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिनकी भूमि 1-10 एकड़ के बीच है।",
+    "benefit": "फसल क्षति के मामले में बीमा दावा लाभ।",
+    "apply_process": "नजदीकी कृषि विभाग कार्यालय या ई-कृषि पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "धानापूर्ति subsidy योजना (Paddy Procurement Subsidy)",
+    "name_en": "Paddy Procurement Subsidy",
+    "category": "कृषि / विपणन",
+    "description_hi": "न्यूनतम समर्थन मूल्य (MSP) पर धान की खरीद और विक्रय सब्सिडी।",
+    "description_en": "Minimum support price (MSP) paddy procurement and sale subsidy.",
+    "department": "कृषि विपणन विभाग (Department of Agriculture Marketing)",
+    "eligibility": "कर्नाटक के किसान जिन्होंने धान की फसल उगाई हो।",
+    "benefit": "एमएसपी दर पर धान बेचने पर सब्सिडी लाभ।",
+    "apply_process": "ई-कृषि पोर्टल के माध्यम से फसल विवरण दर्ज करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://eproc.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कीट नियंत्रण अनुदान (Pest Control Grant)",
+    "name_en": "Pest Control Grant",
+    "category": "कृषि / कीट नियंत्रण",
+    "description_hi": "कीट और बीमारियों से फसल बचाने के लिए कीटनाशक छिड़काव अनुदान।",
+    "description_en": "Pesticide spraying subsidy to protect crops from pests and diseases.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "सीमांत और लघु किसान जो कीट प्रकोप से प्रभावित हैं।",
+    "benefit": "कीटनाशक खरीदने पर 50% अनुदान (अधिकतम ₹2,000)।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "बागवानी विकास योजना (Horticulture Development Scheme)",
+    "name_en": "Horticulture Development Scheme",
+    "category": "कृषि / बागवानी",
+    "description_hi": "फल और सब्जी उत्पादन बढ़ाने के लिए बागवानी इकाइयों की स्थापना पर अनुदान।",
+    "description_en": "Grant for establishing horticulture units to increase fruit and vegetable production.",
+    "department": "बागविनी विभाग (Department of Horticulture)",
+    "eligibility": "कर्नाटक के किसान जो फल/सब्जी उत्पादन बढ़ाना चाहते हैं।",
+    "benefit": "नर्सरी स्थापना और पौधे खरीदने पर 40% अनुदान।",
+    "apply_process": "बागविनी विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://hort.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "धूप सिंचाई योजना (Solar Irrigation Scheme)",
+    "name_en": "Solar Irrigation Scheme",
+    "category": "कृषि / सिंचाई",
+    "description_hi": "कृषि पंप के लिए सौर ऊर्जा पंप स्थापित करने पर अनुदान।",
+    "description_en": "Subsidy for installing solar energy pumps for agricultural irrigation.",
+    "department": "ऊर्जा और कृषि विभाग (Energy & Agriculture Dept)",
+    "eligibility": "कर्नाटक के किसान जिनके पास बिजली कनेक्शन नहीं है या बिजली की समस्या है।",
+    "benefit": "सौर पंप स्थापित करने पर 90% अनुदान (अधिकतम ₹90,000)।",
+    "apply_process": "कृषि विभाग या ऊर्जा विभाग पोर्टल के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://energy.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "धान क्रय केंद्र योजना (Paddy Procurement Center Scheme)",
+    "name_en": "Paddy Procurement Center Scheme",
+    "category": "कृषि / विपणन",
+    "description_hi": "धान विक्रय के लिए राज्य स्तरीय खरीद केंद्र स्थापित करना।",
+    "description_en": "State-level paddy procurement centers establishment.",
+    "department": "कृषि विपणन विभाग (Department of Agriculture Marketing)",
+    "eligibility": "कर्नाटक के किसान जिनकी धान की फसल तैयार हो।",
+    "benefit": "उचित मूल्य पर धान बेचने की सुविधा।",
+    "apply_process": "नजदीक धान खरीद केंद्र पर फसल लेकर जाएं।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://ahara.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "जल बचत अभियान (Water Conservation Campaign)",
+    "name_en": "Water Conservation Campaign",
+    "category": "कृषि / जल संरक्षण",
+    "description_hi": "खेत के जल संरक्षण और बारिश के पानी संचय के लिए अनुदान।",
+    "description_en": "Grant for farm water conservation and rainwater harvesting.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "कर्नाटक के किसान जिनकी सिंचाई की समस्या है।",
+    "benefit": "बारिश के पानी संचय संरचना के लिए 60% अनुदान।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "मृदा स्वास्थ्य कार्ड योजना (Soil Health Card Scheme)",
+    "name_en": "Soil Health Card Scheme",
+    "category": "कृषि / मृदा स्वास्थ्य",
+    "description_hi": "मृदा स्वास्थ्य कार्ड प्रदान करके मृदा की गुणवत्ता का पता लगाना।",
+    "description_en": "Soil health card to determine soil quality.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के सभी किसान।",
+    "benefit": "मुफ्त मृदा स्वास्थ्य कार्ड और मृदा सुधार सलाह।",
+    "apply_process": "नजदीकी कृषि विभाग कार्यालय से संपर्क करें या ऑनलाइन पोर्टल पर पंजीकरण करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि ऋण माफी योजना (Agriculture Loan Waiver Scheme)",
+    "name_en": "Agriculture Loan Waiver Scheme",
+    "category": "कृषि / ऋण माफी",
+    "description_hi": "सीमांत और लघु किसानों का कृषि ऋण माफ करना।",
+    "description_en": "Waiver of agriculture loans for marginal and small farmers.",
+    "department": "संयुक्त किसान कल्याण विभाग (Joint Farmers Welfare Dept)",
+    "eligibility": "कर्नाटक के सीमांत और लघु किसान जिनका बैंक में कृषि ऋण हो।",
+    "benefit": "अधिकतम ₹1.00 लाख तक कृषि ऋण माफी।",
+    "apply_process": "नजदीकी बैंक शाखा या कृषि विभाग कार्यालय के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://banking.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "पशुपालन अनुदान योजना (Animal Husbandry Subsidy Scheme)",
+    "name_en": "Animal Husbandry Subsidy Scheme",
+    "category": "पशुपालन / कृषि",
+    "description_hi": "गाय, भेड़ और मुर्गी पालन के लिए अनुदान प्रदान करना।",
+    "description_en": "Subsidy for cow, sheep and poultry farming.",
+    "department": "पशुपालन विभाग (Department of Animal Husbandry)",
+    "eligibility": "कर्नाटक के ग्रामीण किसान जो पशुपालन करना चाहते हैं।",
+    "benefit": "पशु खरीदने पर 25% अनुदान (अधिकतम ₹50,000)।",
+    "apply_process": "पशुपालन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://animalhusbandry.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "मत्स्य पालन अनुदान (Fisheries Subsidy Scheme)",
+    "name_en": "Fisheries Subsidy Scheme",
+    "category": "मत्स्य पालन / कृषि",
+    "description_hi": "पेशेवर मछली पालन के लिए अनुदान प्रदान करना।",
+    "description_en": "Subsidy for professional fish farming.",
+    "department": "मत्स्य विभाग (Department of Fisheries)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र के युवा और किसान।",
+    "benefit": "मछली पालन इकाई स्थापित करने पर 30% अनुदान।",
+    "apply_process": "मत्स्य विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://fisheries.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण रोजगार गारंटी विस्तार (Rural Employment Guarantee Extension)",
+    "name_en": "Rural Employment Guarantee Extension",
+    "category": "रोजगार / ग्रामीण विकास",
+    "description_hi": "ग्रामीण परिवारों को वित्तीय वर्ष में 150 दिन का गारंटीड मजदूरी रोजगार प्रदान करना।",
+    "description_en": "Providing 150 days of guaranteed wage employment to rural households in financial year.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "ग्रामीण क्षेत्रों में रहने वाले वयस्क सदस्य जो अकुशल शारीरिक श्रम करने के इच्छुक हैं।",
+    "benefit": "प्रति दिन निर्धारित न्यूनतम मजदूरी दर और 150 दिन का रोजगार।",
+    "apply_process": "ग्राम पंचायत कार्यालय में जॉब कार्ड के लिए आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://nrega.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "अनुसूचित जाति छात्रवृत्ति (Scheduled Caste Scholarship)",
+    "name_en": "Scheduled Caste Scholarship",
+    "category": "शिक्षा / छात्रवृत्ति",
+    "description_hi": "एससी छात्रों को छात्रवृत्ति प्रदान करना।",
+    "description_en": "Scholarship for Scheduled Caste students.",
+    "department": "पिछड़ा वर्ग कल्याण विभाग (Backward Classes Welfare Department)",
+    "eligibility": "कर्नाटक के एससी छात्र जो कॉलेज या विश्वविद्यालय में नियमित रूप से अध्ययन कर रहे हैं।",
+    "benefit": "ट्यूशन फीस और स्टाइपेंड सहित छात्रवृत्ति लाभ।",
+    "apply_process": "राज्य छात्रवृत्ति पोर्टल (SSP - State Scholarship Portal) के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://ssp.postmatric.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "अनुसूचित जनजाति छात्रवृत्ति (Scheduled Tribe Scholarship)",
+    "name_en": "Scheduled Tribe Scholarship",
+    "category": "शिक्षा / छात्रवृत्ति",
+    "description_hi": "एसटी छात्रों को छात्रवृत्ति प्रदान करना।",
+    "description_en": "Scholarship for Scheduled Tribe students.",
+    "department": "पिछड़ा वर्ग कल्याण विभाग (Backward Classes Welfare Department)",
+    "eligibility": "कर्नाटक के एसटी छात्र जो कॉलेज या विश्वविद्यालय में नियमित रूप से अध्ययन कर रहे हैं।",
+    "benefit": "ट्यूशन फीस और स्टाइपेंड सहित छात्रवृत्ति लाभ।",
+    "apply_process": "राज्य छात्रवृत्ति पोर्टल (SSP - State Scholarship Portal) के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://ssp.postmatric.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "पिछड़ा वर्ग छात्रवृत्ति (OBC Scholarship)",
+    "name_en": "OBC Scholarship",
+    "category": "शिक्षा / छात्रवृत्ति",
+    "description_hi": "पिछड़ा वर्ग के छात्रों को छात्रवृत्ति प्रदान करना।",
+    "description_en": "Scholarship for Other Backward Class students.",
+    "department": "पिछड़ा वर्ग कल्याण विभाग (Backward Classes Welfare Department)",
+    "eligibility": "कर्नाटक के ओबीसी छात्र जो कॉलेज या विश्वविद्यालय में नियमित रूप से अध्ययन कर रहे हैं।",
+    "benefit": "ट्यूशन फीस और स्टाइपेंड सहित छात्रवृत्ति लाभ।",
+    "apply_process": "राज्य छात्रवृत्ति पोर्टल (SSP - State Scholarship Portal) के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://ssp.postmatric.karnataka.gov.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "विकलांगता पेंशन योजना (Disability Pension Scheme)",
+    "name_en": "Disability Pension Scheme",
+    "category": "सामाजिक सुरक्षा / विकलांगता",
+    "description_hi": "विकलांग व्यक्ताओं को मासिक पेंशन प्रदान करना।",
+    "description_en": "Monthly pension for persons with disabilities.",
+    "department": "समाज कल्याण विभाग (Department of Social Welfare)",
+    "eligibility": "कर्नाटक के विकलांग व्यक्ति जिनकी आयु 18 वर्ष या अधिक और विकलांगता प्रमाणपत्र हो।",
+    "benefit": "नियमित मासिक पेंशन सहायता (डीबीटी के माध्यम से)।",
+    "apply_process": "ग्राम एक (Gram One) केंद्र या समाज कल्याण विभाग कार्यालय के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://sw.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "विधवा पेंशन योजना (Widow Pension Scheme)",
+    "name_en": "Widow Pension Scheme",
+    "category": "सामाजिक सुरक्षा / विधवा",
+    "description_hi": "बुढ़ापे में विकलांग या विकलांगता के बिना विधवा महिलाओं को मासिक पेंशन।",
+    "description_en": "Monthly pension for widows without disability.",
+    "department": "समाज कल्याण विभाग (Department of Social Welfare)",
+    "eligibility": "कर्नाटक की विधवा महिला जिसकी आयु 18 वर्ष या अधिक और वार्षिक आय ₹20,000 से कम।",
+    "benefit": "नियमित मासिक पेंशन सहायता (डीबीटी के माध्यम से)।",
+    "apply_process": "ग्राम एक (Gram One) केंद्र या समाज कल्याण विभाग कार्यालय के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://sw.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कन्या भारती योजना (Kanyashri Scheme)",
+    "name_en": "Kanyashri Scheme",
+    "category": "महिला कल्याण / बालिका",
+    "description_hi": "गंभीर बीमारियों से पीड़ित बच्चों के इलाज के लिए वित्तीय सहायता।",
+    "description_en": "Financial assistance for children with serious illnesses.",
+    "department": "महिला एवं बाल विकास विभाग (Department of Women and Child Development)",
+    "eligibility": "कर्नाटक की बालिका जिसकी आयु 18 वर्ष से कम और गंभीर बीमारी का diagnoses हो।",
+    "benefit": "बीमारी के इलाज के लिए ₹1.00 लाख तक वित्तीय सहायता।",
+    "apply_process": "महिला एवं बाल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wcd.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "सुकन्या समृद्धि योजना (Sukanya Samriddhi Scheme)",
+    "name_en": "Sukanya Samriddhi Scheme",
+    "category": "महिला कल्याण / बचत",
+    "description_hi": "बालिका के भविष्य के लिए बचत योजना।",
+    "description_en": "Savings scheme for girl child's future.",
+    "department": "राष्ट्रीयकृत बैंक (Nationalized Banks)",
+    "eligibility": "कर्नाटक के निवासी माता-पिता जिसकी पुत्री 10 वर्ष से कम आयु की हो।",
+    "benefit": "कर-मुक्त बचत और उच्च ब्याज दर।",
+    "apply_process": "नजदीकी बैंक शाखा में खाता खोलें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Central Government 2025",
+    "apply_link": "https://www.postoffice.gov.in/sukanya",
+    "type_hi": "योजना",
+    "type_reason": "Central Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "विकलांगता रोजगार अनुदान (Disability Employment Grant)",
+    "name_en": "Disability Employment Grant",
+    "category": "रोजगार / विकलांगता",
+    "description_hi": "विकलांग व्यक्ताओं के लिए स्वरोजगार शुरू करने पर अनुदान।",
+    "description_en": "Grant for persons with disabilities to start self-employment.",
+    "department": "विकलांग कल्याण विभाग (Department of Disabled Welfare)",
+    "eligibility": "कर्नाटक के विकलांग व्यक्ति जिनके पास विकलांगता प्रमाणपत्र हो और स्वरोजगार इच्छुक हों।",
+    "benefit": "स्वरोजगार शुरू करने के लिए ₹50,000 तक अनुदान।",
+    "apply_process": "विकलांग कल्याण विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://disabledwelfare.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण आवास योजना (Rural Housing Scheme)",
+    "name_en": "Rural Housing Scheme",
+    "category": "ग्रामीण विकास / आवास",
+    "description_hi": "गरीबी रेखा से नीचे जीवन यापन करने वाले परिवारों के लिए आवास निर्माण अनुदान।",
+    "description_en": "Housing construction subsidy for families living below poverty line.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र के बीपीएल परिवार।",
+    "benefit": "आवास निर्माण के लिए ₹1.20 लाख अनुदान।",
+    "apply_process": "ग्राम पंचायत कार्यालय के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://rdpr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "पेयजल सुरक्षा योजना (Drinking Water Security Scheme)",
+    "name_en": "Drinking Water Security Scheme",
+    "category": "ग्रामीण विकास / पानी",
+    "description_hi": "ग्रामीण क्षेत्रों में पेयजल की आपूर्ति और जल शोधन संयंत्र।",
+    "description_en": "Drinking water supply and water treatment plants in rural areas.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "पेयजल की कमी वाले कर्नाटक के ग्रामीण क्षेत्र।",
+    "benefit": "घर तक नल से जल कनेक्शन और जल शोधन संयंत्र।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण विद्युतीकरण योजना (Rural Electrification Scheme)",
+    "name_en": "Rural Electrification Scheme",
+    "category": "ग्रामीण विकास / बिजली",
+    "description_hi": "ग्रामीण क्षेत्रों में बिजली कनेक्शन प्रदान करना।",
+    "description_en": "Providing electricity connections in rural areas.",
+    "department": "ऊर्जा विभाग (Energy Department)",
+    "eligibility": "बिजली से वंचित कर्नाटक के ग्रामीण घर।",
+    "benefit": "घर तक बिजली कनेक्शन और वायरिंग।",
+    "apply_process": "ऊर्जा विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://energy.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "डिजिटल साक्षरता मिशन (Digital Literacy Mission)",
+    "name_en": "Digital Literacy Mission",
+    "category": "कौशल विकास / डिजिटल",
+    "description_hi": "ग्रामीण क्षेत्रों में डिजिटल साक्षरता प्रशिक्षण प्रदान करना।",
+    "description_en": "Providing digital literacy training in rural areas.",
+    "department": "कौशल विकास विभाग (Department of Skill Development)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र के नागरिक जो डिजिटल साक्षरता प्राप्त करना चाहते हैं।",
+    "benefit": "डिजिटल साक्षरता प्रशिक्षण प्रमाणपत्र और मूलभूत कंप्यूटर कौशल।",
+    "apply_process": "कौशल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://skilldevelopment.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण उद्यमिता विकास (Rural Entrepreneurship Development)",
+    "name_en": "Rural Entrepreneurship Development",
+    "category": "कौशल विकास / उद्यमिता",
+    "description_hi": "ग्रामीण क्षेत्रों में स्वरोजगार शुरू करने के लिए प्रशिक्षण और अनुदान।",
+    "description_en": "Training and grant for starting rural entrepreneurship.",
+    "department": "कौशल विकास विभाग (Department of Skill Development)",
+    "eligibility": "कर्नाटक के ग्रामीण युवा जो स्वरोजगार शुरू करना चाहते हैं।",
+    "benefit": "व्यवसाय प्रशिक्षण और ₹1.00 लाख तक अनुदान।",
+    "apply_process": "कौशल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://skilldevelopment.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान क्रेडिट कार्ड योजना (Farmer Credit Card Scheme)",
+    "name_en": "Farmer Credit Card Scheme",
+    "category": "कृषि / ऋण",
+    "description_hi": "किसानों को किफायती ब्याज दर पर क्रेडिट कार्ड प्रदान करना।",
+    "description_en": "Providing credit cards to farmers at affordable interest rates.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिनकी कृषि भूमि हो।",
+    "benefit": "कृषि आवश्यकताओं के लिए ₹50,000 तक क्रेडिट सुविधा।",
+    "apply_process": "नजदीकी बैंक शाखा या कृषि विभाग पोर्टल के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि उपकरण किराया योजना (Farm Equipment Rental Scheme)",
+    "name_en": "Farm Equipment Rental Scheme",
+    "category": "कृषि / उपकरण",
+    "description_hi": "किसानों को कृषि उपकरण किराए पर उपलब्ध कराना।",
+    "description_en": "Making agricultural equipment available on rental to farmers.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिन्हें कृषि उपकरण किराए पर लेने की आवश्यकता है।",
+    "benefit": "कृषि उपकरण किराए पर लेने पर 40% अनुदान।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "पशुपालन बीमा योजना (Livestock Insurance Scheme)",
+    "name_en": "Livestock Insurance Scheme",
+    "category": "पशुपालन / बीमा",
+    "description_hi": "पशुओं के लिए पशु बीमा कवरेज।",
+    "description_en": "Livestock insurance coverage for cattle and other animals.",
+    "department": "पशुपालन विभाग (Department of Animal Husbandry)",
+    "eligibility": "कर्नाटक के ग्रामीण किसान जिनके पास पशुधन हो।",
+    "benefit": "पशु मृत्यु के मामले में बीमा दावा लाभ।",
+    "apply_process": "पशुपालन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://animalhusbandry.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "मत्स्य बीमा योजना (Fish Insurance Scheme)",
+    "name_en": "Fish Insurance Scheme",
+    "category": "मत्स्य पालन / बीमा",
+    "description_hi": "मछुआरों के लिए मछली पालन बीमा।",
+    "description_en": "Fish farming insurance for fishers.",
+    "department": "मत्स्य विभाग (Department of Fisheries)",
+    "eligibility": "कर्नाटक के मछुआरे और मछली पालक।",
+    "benefit": "मछली मृत्यु के मामले में बीमा दावा लाभ।",
+    "apply_process": "मत्स्य विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://fisheries.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण पेयजल परियोजना (Rural Water Project)",
+    "name_en": "Rural Water Project",
+    "category": "ग्रामीण विकास / पानी",
+    "description_hi": "ग्रामीण क्षेत्रों में पेयजल आपूर्ति के लिए नई परियोजना।",
+    "description_en": "New drinking water supply project for rural areas.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "पेयजल की कमी वाले कर्नाटक के ग्रामीण क्षेत्र।",
+    "benefit": "घर तक नल से जल कनेक्शन और जल शोधन प्रणाली।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण सड़क कनेक्टिविटी योजना (Rural Road Connectivity)",
+    "name_en": "Rural Road Connectivity",
+    "category": "ग्रामीण विकास / सड़क",
+    "description_hi": "ग्रामीण क्षेत्रों में सड़क कनेक्टिविटी सुधारना।",
+    "description_en": "Improving rural road connectivity.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कनेक्टिविटी की कमी वाले कर्नाटक के ग्रामीण क्षेत्र।",
+    "benefit": "नवनिर्मित ग्रामीण सड़क और सुधारित कनेक्टिविटी।",
+    "apply_process": "ग्राम पंचायत या ग्रामीण विकास विभाग कार्यालय के माध्यम से।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://rdpr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण ऊर्जा बचत योजना (Rural Energy Conservation)",
+    "name_en": "Rural Energy Conservation",
+    "category": "ग्रामीण विकास / ऊर्जा",
+    "description_hi": "ग्रामीण क्षेत्रों में ऊर्जा बचत उपकरण और तकनीक।",
+    "description_en": "Energy saving equipment and technology in rural areas.",
+    "department": "ऊर्जा विभाग (Energy Department)",
+    "eligibility": "ऊर्जा की कमी वाले कर्नाटक के ग्रामीण घर।",
+    "benefit": "सौर लाइटें और ऊर्जा बचत उपकरण।",
+    "apply_process": "ऊर्जा विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://energy.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान कल्याण कोष (Farmer Welfare Fund)",
+    "name_en": "Farmer Welfare Fund",
+    "category": "कृषि / कल्याण",
+    "description_hi": "किसानों को आपातकालीन वित्तीय सहायता और कल्याणकारी लाभ प्रदान करना।",
+    "description_en": "Providing emergency financial assistance and welfare benefits to farmers.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान facing crop failure या प्राकृतिक आपदा।",
+    "benefit": "आपातकालीन वित्तीय सहायता ₹50,000 तक और कल्याणकारी लाभ।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि इनपुट अनुदान (Agriculture Input Subsidy)",
+    "name_en": "Agriculture Input Subsidy",
+    "category": "कृषि / इनपुट",
+    "description_hi": "बीज, उर्वरक और कीटनाशक के लिए अनुदान प्रदान करना।",
+    "description_en": "Subsidy for seeds, fertilizers and pesticides.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के सीमांत और लघु किसान।",
+    "benefit": "बीज, उर्वरक और कीटनाशक पर 50% अनुदान (अधिकतम ₹10,000)।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://agri.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "जलाशय संरक्षण योजना (Water Reservoir Conservation)",
+    "name_en": "Water Reservoir Conservation",
+    "category": "कृषि / जल संरक्षण",
+    "description_hi": "फार्म ponds और जलाशयों के संरक्षण और जीर्णोद्धार के लिए अनुदान।",
+    "description_en": "Grant for conservation and restoration of farm ponds and water reservoirs.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "कर्नाटक के किसान जिनके पास फार्म pond या जलाशय है।",
+    "benefit": "पोंड जीर्णोद्धार के लिए 60% अनुदान (अधिकतम ₹50,000)।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://animalhusbandry.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "बंजर भूमि विकास योजना (Wasteland Development)",
+    "name_en": "Wasteland Development",
+    "category": "कृषि / भूमि विकास",
+    "description_hi": "बंजर भूमि को कृषि योग्य बनाने के लिए अनुदान।",
+    "description_en": "Grant for developing wasteland into cultivable land.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिनके पास बंजर भूमि है जिसे विकसित किया जा सकता है।",
+    "benefit": "बंजर भूमि विकास के लिए 75% अनुदान (अधिकतम ₹2.00 लाख)।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://fisheries.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "जलवायु अनुकूल कृषि योजना (Climate-Resilient Agriculture)",
+    "name_en": "Climate-Resilient Agriculture",
+    "category": "कृषि / जलवायु",
+    "description_hi": "जलवायु परिवर्तन के अनुकूल कृषि पद्धतियों के लिए अनुदान।",
+    "description_en": "Grant for climate-resilient agriculture practices.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो जलवायु-फसल पद्धति अपना रहे हैं।",
+    "benefit": "क्लाइमेट-रेसिलिएंट उपकरण और पद्धतियों के लिए 50% अनुदान।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://hort.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "जल संचयन संरचना योजना (Rainwater Harvesting Structure)",
+    "name_en": "Rainwater Harvesting Structure",
+    "category": "कृषि / जल संरक्षण",
+    "description_hi": "बारिश के पानी के संचय के लिए संरचना बनाना।",
+    "description_en": "Building rainwater harvesting structures.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "कर्नाटक के किसान जिनकी सिंचाई की समस्या है।",
+    "benefit": "बारिश के पानी संचयStructure के लिए 60% अनुदान (अधिकतम ₹1,00,000)।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://wr.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "जैविक खेती प्रमाणन योजना (Organic Farming Certification)",
+    "name_en": "Organic Farming Certification",
+    "category": "कृषि / जैविक",
+    "description_hi": "जैविक खेती के लिए प्रमाणन और सहायता।",
+    "description_en": "Certification and support for organic farming.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो जैविक खेती अपना रहे हैं।",
+    "benefit": "जैविक प्रमाणन शुल्क और सहायता के लिए 50% अनुदान।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://rdpr.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "जल विद्युत माइक्रो प्रोजेक्ट (Micro Hydroelectric Project)",
+    "name_en": "Micro Hydroelectric Project",
+    "category": "कृषि / ऊर्जा",
+    "description_hi": "खेत स्तर पर जल विद्युत परियोजना स्थापित करना।",
+    "description_en": "Installing micro hydroelectric project at farm level.",
+    "department": "ऊर्जा विभाग (Energy Department)",
+    "eligibility": "कर्नाटक के किसान जिनकी खेत में जल स्रोत है।",
+    "benefit": "माइक्रो हाइड्रोलिक परियोजना के लिए 90% अनुदान (अधिकतम ₹10.00 लाख)।",
+    "apply_process": "ऊर्जा विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://energy.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान प्रशिक्षण योजना (Farmer Training Scheme)",
+    "name_en": "Farmer Training Scheme",
+    "category": "कौशल विकास / कृषि",
+    "description_hi": "किसानों के लिए आधुनिक कृषि प्रशिक्षण।",
+    "description_en": "Modern agriculture training for farmers.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो प्रशिक्षण प्राप्त करना चाहते हैं।",
+    "benefit": "कृषि प्रशिक्षण प्रमाणपत्र और आधुनिक कृषि ज्ञान।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://wcd.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण महिला स्वायत्त समूह योजना (Rural Women SHG Scheme)",
+    "name_en": "Rural Women SHG Scheme",
+    "category": "महिला कल्याण / आत्म-सहायता",
+    "description_hi": "ग्रामीण महिलाओं के लिए स्वायत्त समूह बनाना और वित्तीय सहायता।",
+    "description_en": " forming self-help groups for rural women and financial assistance.",
+    "department": "महिला एवं बाल विकास विभाग (Department of Women and Child Development)",
+    "eligibility": "कर्नाटक की ग्रामीण महिलाएं जिनका आयु 18 वर्ष से अधिक।",
+    "benefit": "स्वायत्त समूह निर्माण और ₹1.00 लाख तक वित्तीय सहायता।",
+    "apply_process": "महिला एवं बाल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://sw.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि निर्यात प्रोत्साहन योजना (Agriculture Export Promotion)",
+    "name_en": "Agriculture Export Promotion",
+    "category": "कृषि / निर्यात",
+    "description_hi": "कृषि उत्पादों के निर्यात के लिए प्रोत्साहन।",
+    "description_en": "Promotion of agriculture exports.",
+    "department": "कृषि विपणन विभाग (Department of Agriculture Marketing)",
+    "eligibility": "कर्नाटक के किसान जो कृषि उत्पादों का निर्यात कर रहे हैं।",
+    "benefit": "निर्यात प्रोत्साहन के लिए 20% सब्सिडी (अधिकतम ₹5.00 लाख)।",
+    "apply_process": "कृषि विपणन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://nrega.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण खेलकूद विकास योजना (Rural Sports Development)",
+    "name_en": "Rural Sports Development",
+    "category": "ग्रामीण विकास / खेलकूद",
+    "description_hi": "ग्रामीण क्षेत्रों में खेलकूद सुविधाओं का विकास।",
+    "description_en": "Developing sports facilities in rural areas.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र के खिलाड़ी और युवा।",
+    "benefit": "खेलकूद सुविधाओं और उपकरणों के लिए अनुदान।",
+    "apply_process": "ग्राम पंचायत या ग्रामीण विकास विभाग कार्यालय के माध्यम से।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://banking.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान बीमा दावा त्वरित योजना (Farmer Insurance Claim Fast Track)",
+    "name_en": "Farmer Insurance Claim Fast Track",
+    "category": "कृषि / बीमा",
+    "description_hi": "किसान बीमा दावों का त्वरित निपटान।",
+    "description_en": "Quick settlement of farmer insurance claims.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिनका बीमा दावा लंबित है।",
+    "benefit": "बीमा दावे का 30 दिनों के भीतर निपटान।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://animalhusbandry.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण पेयजल गुणवत्ता निगरानी (Rural Water Quality Monitoring)",
+    "name_en": "Rural Water Quality Monitoring",
+    "category": "ग्रामीण विकास / पानी",
+    "description_hi": "ग्रामीण क्षेत्रों में पेयजल गुणवत्ता की निगरानी।",
+    "description_en": "Monitoring drinking water quality in rural areas.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ पेयजल गुणवत्ता की चिंता है।",
+    "benefit": "पेयजल गुणवत्ता परीक्षण और सुधार सुविधाएं।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://fisheries.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि भूमि रिकॉर्ड डिजिटलीकरण (Agricultural Land Digitization)",
+    "name_en": "Agricultural Land Digitization",
+    "category": "कृषि / भूमि रिकॉर्ड",
+    "description_hi": "कृषि भूमि के डिजिटल रिकॉर्ड बनाना।",
+    "description_en": "Digitizing agricultural land records.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिनकी भूमि का रिकॉर्ड डिजिटल नहीं है।",
+    "benefit": "डिजिटल भूमि रिकॉर्ड और भूमि विवरण।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://rdpr.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण रोजगार सृजन योजना (Rural Employment Generation)",
+    "name_en": "Rural Employment Generation",
+    "category": "रोजगार / ग्रामीण विकास",
+    "description_hi": "ग्रामीण क्षेत्रों में रोजगार सृजन के लिए योजना।",
+    "description_en": "Rural employment generation scheme.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र के बेरोजगार युवा।",
+    "benefit": "रोजगार सृजन प्रशिक्षण और अवसर।",
+    "apply_process": "ग्राम पंचायत या ग्रामीण विकास विभाग कार्यालय के माध्यम से।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://energy.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान सौर पंप योजना (Farmer Solar Pump Scheme)",
+    "name_en": "Farmer Solar Pump Scheme",
+    "category": "कृषि / सौर ऊर्जा",
+    "description_hi": "किसानों को सौर पंप प्रदान करना।",
+    "description_en": "Providing solar pumps to farmers.",
+    "department": "ऊर्जा और कृषि विभाग (Energy & Agriculture Dept)",
+    "eligibility": "कर्नाटक के किसान जिनके पास सिंचाई के लिए बिजली की समस्या है।",
+    "benefit": "सौर पंप स्थापित करने पर 90% अनुदान (अधिकतम ₹90,000)।",
+    "apply_process": "ऊर्जा विभाग या कृषि विभाग पोर्टल के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://agri.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण उद्योग प्रोत्साहन योजना (Rural Industry Promotion)",
+    "name_en": "Rural Industry Promotion",
+    "category": "ग्रामीण विकास / उद्योग",
+    "description_hi": "ग्रामीण क्षेत्रों में लघु उद्योग स्थापित करने के लिए प्रोत्साहन।",
+    "description_en": "Incentive for establishing small industries in rural areas.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण युवा जो लघु उद्योग स्थापित करना चाहते हैं।",
+    "benefit": "लघु उद्योग स्थापना के लिए अनुदान और सब्सिडी।",
+    "apply_process": "ग्रामीण विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://agri.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि सिंचाई ड्रिप प्रणाली (Agriculture Drip Irrigation)",
+    "name_en": "Agriculture Drip Irrigation",
+    "category": "कृषि / सिंचाई",
+    "description_hi": "ड्रिप सिंचाई प्रणाली स्थापित करने के लिए अनुदान।",
+    "description_en": "Subsidy for drip irrigation system installation.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो जल बचाना चाहते हैं।",
+    "benefit": "ड्रिप सिंचाई प्रणाली के लिए 50% अनुदान (अधिकतम ₹50,000)।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://wr.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण स्वच्छता मिशन (Rural Sanitation Mission)",
+    "name_en": "Rural Sanitation Mission",
+    "category": "ग्रामीण विकास / स्वच्छता",
+    "description_hi": "ग्रामीण क्षेत्रों में स्वच्छता सुविधाओं का विकास।",
+    "description_en": "Developing sanitation facilities in rural areas.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ स्वच्छता सुविधाओं की आवश्यकता है।",
+    "benefit": "स्वच्छता सुविधाओं और शौचालय निर्माण के लिए अनुदान।",
+    "apply_process": "ग्राम पंचायत या ग्रामीण विकास विभाग कार्यालय के माध्यम से।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://disabledwelfare.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान क्रेडिट कार्ड बढ़ाया गया (Enhanced KCC)",
+    "name_en": "Enhanced KCC",
+    "category": "कृषि / ऋण",
+    "description_hi": "किसानों के लिए क्रेडिट सीमा में वृद्धि।",
+    "description_en": "Enhanced credit limit for farmers.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिनकी मौजूदा KCC सीमा पर्याप्त है।",
+    "benefit": "KCC क्रेडिट सीमा में वृद्धि और कम ब्याज दर।",
+    "apply_process": "नजदीकी बैंक शाखा या कृषि विभाग पोर्टल के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://rdpr.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीय पेयजल आपूर्ति योजना (Rural Water Supply)",
+    "name_en": "Rural Water Supply",
+    "category": "ग्रामीण विकास / पानी",
+    "description_hi": "ग्रामीण क्षेत्रों में पेयजल आपूर्ति प्रणाली।",
+    "description_en": "Rural water supply system.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ पेयजल आपूर्ति की कमी है।",
+    "benefit": "घर तक नल से जल कनेक्शन और जल आपूर्ति प्रणाली।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://wr.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि यंत्र अनुदान (Agriculture Equipment Subsidy)",
+    "name_en": "Agriculture Equipment Subsidy",
+    "category": "कृषि / उपकरण",
+    "description_hi": "कृषि उपकरण खरीदने के लिए अनुदान।",
+    "description_en": "Subsidy for agriculture equipment purchase.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो कृषि उपकरण खरीदना चाहते हैं।",
+    "benefit": "कृषि उपकरण पर 40% अनुदान (अधिकतम ₹2.00 लाख)।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://energy.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण बिजली कनेक्शन योजना (Rural Electricity Connection)",
+    "name_en": "Rural Electricity Connection",
+    "category": "ग्रामीण विकास / बिजली",
+    "description_hi": "ग्रामीण क्षेत्रों में बिजली कनेक्शन प्रदान करना।",
+    "description_en": "Providing electricity connections in rural areas.",
+    "department": "ऊर्जा विभाग (Energy Department)",
+    "eligibility": "बिजली से वंचित कर्नाटक के ग्रामीण घर।",
+    "benefit": "घर तक बिजली कनेक्शन और वायरिंग।",
+    "apply_process": "ऊर्जा विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://skilldevelopment.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "डिजिटल गांव मिशन (Digital Village Mission)",
+    "name_en": "Digital Village Mission",
+    "category": "कौशल विकास / डिजिटल",
+    "description_hi": "ग्रामीण क्षेत्रों में डिजिटल基础设施 विकास।",
+    "description_en": "Digital infrastructure development in rural areas.",
+    "department": "कौशल विकास विभाग (Department of Skill Development)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ डिजिटल infrastructure की आवश्यकता है।",
+    "benefit": "डिजिटल infrastructure और मूलभूत कंप्यूटर कौशल।",
+    "apply_process": "कौशल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://skilldevelopment.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान उत्पादक संगठन योजना (Farmer Producer Organization)",
+    "name_en": "Farmer Producer Organization",
+    "category": "कृषि / संगठन",
+    "description_hi": "किसान उत्पादक संगठन (FPO) स्थापित करने के लिए सहायता।",
+    "description_en": "Support for Farmer Producer Organization establishment.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो FPO स्थापित करना चाहते हैं।",
+    "benefit": "FPO स्थापना के लिए अनुदान और मार्गदर्शन।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://agri.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीय पेयजल संकट निवारण (Rural Water Crisis Relief)",
+    "name_en": "Rural Water Crisis Relief",
+    "category": "ग्रामीण विकास / पानी",
+    "description_hi": "ग्रामीण क्षेत्रों में पेयजल संकट से निपटना।",
+    "description_en": "Relieving rural water crisis.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ पेयजल संकट है।",
+    "benefit": "आपातकालीन पेयजल आपूर्ति और जल संरक्षण सहायता।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://agri.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि विपणन आधुनिकीकरण (Agriculture Marketing Modernization)",
+    "name_en": "Agriculture Marketing Modernization",
+    "category": "कृषि / विपणन",
+    "description_hi": "कृषि विपणन आधुनिकीकरण के लिए योजना।",
+    "description_en": "Agriculture marketing modernization.",
+    "department": "कृषि विपणन विभाग (Department of Agriculture Marketing)",
+    "eligibility": "कर्नाटक के किसान जो विपणन आधुनिकीकरण चाहते हैं।",
+    "benefit": "विपणन आधुनिकीकरण के लिए अनुदाद।",
+    "apply_process": "कृषि विपणन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme",
+    "apply_link": "https://animalhusbandry.kar.nic.in/"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान कल्याण मिशन (Farmer Welfare Mission)",
+    "name_en": "Farmer Welfare Mission",
+    "category": "कृषि / कल्याण",
+    "description_hi": "किसानों को समग्र कल्याण और वित्तीय सहायता प्रदान करना।",
+    "description_en": "Providing comprehensive welfare and financial assistance to farmers.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो कल्याणकारी लाभ के पात्र हैं।",
+    "benefit": "किसान कल्याण के लिए वित्तीय सहायता और लाभ।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि मौसम जानकारी (Agriculture Weather Info)",
+    "name_en": "Agriculture Weather Information",
+    "category": "कृषि / मौसम",
+    "description_hi": "किसानों को मौसम की जानकारी और चेतावनी।",
+    "description_en": "Weather information and warnings for farmers.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिन्हें मौसम की जानकारी की आवश्यकता है।",
+    "benefit": "मौसम की चेतावनी और कृषि सलाह।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण विकास मिशन (Rural Development Mission)",
+    "name_en": "Rural Development Mission",
+    "category": "ग्रामीण विकास / मिशन",
+    "description_hi": "ग्रामीण क्षेत्रों के समग्र विकास के लिए मिशन।",
+    "description_en": "Rural development mission for overall rural area development.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ समग्र विकास की आवश्यकता है।",
+    "benefit": "ग्रामीण विकास के लिए योजनाएं और अनुदान।",
+    "apply_process": "ग्राम पंचायत या ग्रामीण विकास विभाग कार्यालय के माध्यम से।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://rdpr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण स्वास्थ्य क्लिनिक (Rural Health Clinic)",
+    "name_en": "Rural Health Clinic",
+    "category": "स्वास्थ्य / क्लिनिक",
+    "description_hi": "ग्रामीण क्षेत्रों में स्वास्थ्य क्लिनिक की स्थापना।",
+    "description_en": "Establishing health clinics in rural areas.",
+    "department": "स्वास्थ्य और परिवार कल्याण विभाग (Health and Family Welfare Dept)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ स्वास्थ्य सुविधाओं की आवश्यकता है।",
+    "benefit": "ग्रामीण क्षेत्र स्वास्थ्य क्लिनिक और चिकित्सा सुविधाएं।",
+    "apply_process": "स्वास्थ्य विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://health.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण पेयजल परियोजना (Rural Water Project Phase 2)",
+    "name_en": "Rural Water Project Phase 2",
+    "category": "ग्रामीण विकास / पानी",
+    "description_hi": "ग्रामीण क्षेत्रों में पेयजल आपूर्ति के लिए दूसरी परियोजना।",
+    "description_en": "Second drinking water supply project for rural areas.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "पेयजल की कमी वाले कर्नाटक के ग्रामीण क्षेत्र।",
+    "benefit": "घर तक नल से जल कनेक्शन और जल आपूर्ति प्रणाली।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान प्रशिक्षण केन्द्र (Farmer Training Centre)",
+    "name_en": "Farmer Training Centre",
+    "category": "कौशल विकास / कृषि",
+    "description_hi": "किसानों के लिए आधुनिक कृषि प्रशिक्षण केन्द्र।",
+    "description_en": "Modern agriculture training centre for farmers.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो प्रशिक्षण प्राप्त करना चाहते हैं।",
+    "benefit": "कृषि प्रशिक्षण प्रमाणपत्र और आधुनिक कृषि ज्ञान।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण उद्यमिता केन्द्र (Rural Entrepreneurship Centre)",
+    "name_en": "Rural Entrepreneurship Centre",
+    "category": "कौशल विकास / उद्यमिता",
+    "description_hi": "ग्रामीण क्षेत्रों में स्वरोजगार शुरू करने के केन्द्र।",
+    "description_en": "Rural entrepreneurship centre for starting rural entrepreneurship.",
+    "department": "कौशल विकास विभाग (Department of Skill Development)",
+    "eligibility": "कर्नाटक के ग्रामीण युवा जो स्वरोजगार शुरू करना चाहते हैं।",
+    "benefit": "व्यवसाय प्रशिक्षण और ₹1.00 लाख तक अनुदान।",
+    "apply_process": "कौशल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://skilldevelopment.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि बीज वितरण योजना (Agriculture Seed Distribution)",
+    "name_en": "Agriculture Seed Distribution",
+    "category": "कृषि / बीज",
+    "description_hi": "किसानों को गुणवत्तापूर्ण बीज वितरण।",
+    "description_en": "Quality seed distribution to farmers.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिन्हें गुणवत्तापूर्ण बीज की आवश्यकता है।",
+    "benefit": "कृषि बीज पर अनुदान और वितरण।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण महिला सशक्तिकरण (Rural Women Empowerment)",
+    "name_en": "Rural Women Empowerment",
+    "category": "महिला कल्याण / सशक्तिकरण",
+    "description_hi": "ग्रामीण महिलाओं के सशक्तिकरण के लिए योजना।",
+    "description_en": "Rural women empowerment scheme.",
+    "department": "महिला एवं बाल विकास विभाग (Department of Women and Child Development)",
+    "eligibility": "कर्नाटक की ग्रामीण महिलाएं जिनका सशक्तिकरण आवश्यक है।",
+    "benefit": "महिला सशक्तिकरण के लिए प्रशिक्षण और सहायता।",
+    "apply_process": "महिला एवं बाल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wcd.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण क्षेत्र बेरोजगारी भत्ता (Rural Unemployment Allowance)",
+    "name_en": "Rural Unemployment Allowance",
+    "category": "रोजगार / भत्ता",
+    "description_hi": "ग्रामीण बेरोजगार युवाओं को बेरोजगारी भत्ता।",
+    "description_en": "Unemployment allowance for rural unemployed youth.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र के बेरोजगार युवा।",
+    "benefit": "बेरोजगारी भत्ता और रोजगार सृजन प्रशिक्षण।",
+    "apply_process": "ग्राम पंचायत या ग्रामीण विकास विभाग कार्यालय के माध्यम से।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://rdpr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि भूमि विकास योजना (Agriculture Land Development)",
+    "name_en": "Agriculture Land Development",
+    "category": "कृषि / भूमि विकास",
+    "description_hi": "कृषि भूमि के विकास और सुधार के लिए योजना।",
+    "description_en": "Agriculture land development and improvement scheme.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो भूमि विकास चाहते हैं।",
+    "benefit": "कृषि भूमि विकास के लिए अनुदाद।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण बिजली सब्सिडी (Rural Electricity Subsidy)",
+    "name_en": "Rural Electricity Subsidy",
+    "category": "ग्रामीण विकास / बिजली",
+    "description_hi": "ग्रामीण क्षेत्रों में बिजली सब्सिडी।",
+    "description_en": "Electricity subsidy for rural areas.",
+    "department": "ऊर्जा विभाग (Energy Department)",
+    "eligibility": "बिजली से वंचित कर्नाटक के ग्रामीण घर।",
+    "benefit": "बिजली सब्सिडी और बिल में कमी।",
+    "apply_process": "ऊर्जा विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://energy.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "डिजिटल गांव पहल (Digital Village Initiative)",
+    "name_en": "Digital Village Initiative",
+    "category": "कौशल विकास / डिजिटल",
+    "description_hi": "ग्रामीण क्षेत्रों में डिजिटल बुनियादी ढांचा।",
+    "description_en": "Digital infrastructure in rural areas.",
+    "department": "कौशल विकास विभाग (Department of Skill Development)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ डिजिटल infrastructure की आवश्यकता है।",
+    "benefit": "डिजिटल infrastructure और मूलभूत कंप्यूटर कौशल।",
+    "apply_process": "कौशल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://skilldevelopment.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान उत्पादक संगठन बढ़ावा (Farmer Producer Organization Promotion)",
+    "name_en": "Farmer Producer Organization Promotion",
+    "category": "कृषि / संगठन",
+    "description_hi": "किसान उत्पादक संगठन (FPO) बढ़ावा देने के लिए योजना।",
+    "description_en": "Farmer Producer Organization promotion scheme.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो FPO स्थापित करना चाहते हैं।",
+    "benefit": "FPO स्थापना के लिए अनुदाद और मार्गदर्शन।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण पेयजल गुणवत्ता (Rural Water Quality)",
+    "name_en": "Rural Water Quality",
+    "category": "ग्रामीण विकास / पानी",
+    "description_hi": "ग्रामीण क्षेत्रों में पेयजल गुणवत्ता।",
+    "description_en": "Rural drinking water quality.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ पेयजल गुणवत्ता की चिंता है।",
+    "benefit": "पेयजल गुणवत्ता परीक्षण और सुधार सुविधाएं।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि विपणन आधुनिकीकरण II (Agriculture Marketing Modernization II)",
+    "name_en": "Agriculture Marketing Modernization II",
+    "category": "कृषि / विपणन",
+    "description_hi": "कृषि विपणन आधुनिकीकरण II।",
+    "description_en": "Agriculture marketing modernization II.",
+    "department": "कृषि विपणन विभाग (Department of Agriculture Marketing)",
+    "eligibility": "कर्नाटक के किसान जो विपणन आधुनिकीकरण चाहते हैं।",
+    "benefit": "विपणन आधुनिकीकरण के लिए अनुदाद।",
+    "apply_process": "कृषि विपणन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण स्वच्छता मिशन II (Rural Sanitation Mission II)",
+    "name_en": "Rural Sanitation Mission II",
+    "category": "ग्रामीण विकास / स्वच्छता",
+    "description_hi": "ग्रामीण क्षेत्रों में स्वच्छता मिशन II।",
+    "description_en": "Rural sanitation mission II.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ स्वच्छता सुविधाओं की आवश्यकता है।",
+    "benefit": "स्वच्छता सुविधाओं और शौचालय निर्माण के लिए अनुदाद।",
+    "apply_process": "ग्राम पंचायत या ग्रामीण विकास विभाग कार्यालय के माध्यम से।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://rdpr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान सौर ऊर्जा योजना II (Farmer Solar Energy II)",
+    "name_en": "Farmer Solar Energy II",
+    "category": "कृषि / सौर ऊर्जा",
+    "description_hi": "किसानों के लिए सौर ऊर्जा योजना II।",
+    "description_en": "Farmer solar energy scheme II.",
+    "department": "ऊर्जा और कृषि विभाग (Energy & Agriculture Dept)",
+    "eligibility": "कर्नाटक के किसान जो सौर ऊर्जा चाहते हैं।",
+    "benefit": "सौर ऊर्जा के लिए अनुदाद और सब्सिडी।",
+    "apply_process": "ऊर्जा विभाग या कृषि विभाग पोर्टल के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://energy.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण उद्योग बढ़ावा II (Rural Industry Promotion II)",
+    "name_en": "Rural Industry Promotion II",
+    "category": "ग्रामीण विकास / उद्योग",
+    "description_hi": "ग्रामीण क्षेत्रों में लघु उद्योग बढ़ावा II।",
+    "description_en": "Rural industry promotion II.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण युवा जो लघु उद्योग स्थापित करना चाहते हैं।",
+    "benefit": "लघु उद्योग स्थापना के लिए अनुदाद और सब्सिडी।",
+    "apply_process": "ग्रामीण विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://rdpr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि ड्रिप सिंचाई II (Agriculture Drip Irrigation II)",
+    "name_en": "Agriculture Drip Irrigation II",
+    "category": "कृषि / सिंचाई",
+    "description_hi": "ड्रिप सिंचाई प्रणाली II।",
+    "description_en": "Agriculture drip irrigation system II.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जो ड्रिप सिंचाई चाहते हैं।",
+    "benefit": "ड्रिप सिंचाई प्रणाली के लिए अनुदाद।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण महिला स्वायत्त समूह II (Rural Women SHG II)",
+    "name_en": "Rural Women SHG II",
+    "category": "महिला कल्याण / आत्म-सहायता",
+    "description_hi": "ग्रामीण महिलाओं के स्वायत्त समूह II।",
+    "description_en": "Rural women self-help groups II.",
+    "department": "महिला एवं बाल विकास विभाग (Department of Women and Child Development)",
+    "eligibility": "कर्नाटक की ग्रामीण महिलाएं जिनका स्वायत्त समूह II आवश्यक है।",
+    "benefit": "स्वायत्त समूह निर्माण और ₹1.00 लाख तक वित्तीय सहायता।",
+    "apply_process": "महिला एवं बाल विकास विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wcd.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण पेयजल संकट निवारण II (Rural Water Crisis Relief II)",
+    "name_en": "Rural Water Crisis Relief II",
+    "category": "ग्रामीण विकास / पानी",
+    "description_hi": "ग्रामीण क्षेत्रों में पेयजल संकट निवारण II।",
+    "description_en": "Rural water crisis relief II.",
+    "department": "जल संसाधन विभाग (Water Resources Dept)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र जहाँ पेयजल संकट II है।",
+    "benefit": "आपातकालीन पेयजल आपूर्ति और जल संरक्षण II सहायता।",
+    "apply_process": "जल संसाधन विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://wr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि भूमि रिकॉर्ड II (Agriculture Land Records II)",
+    "name_en": "Agriculture Land Records II",
+    "category": "कृषि / भूमि रिकॉर्ड",
+    "description_hi": "कृषि भूमि के डिजिटल रिकॉर्ड II।",
+    "description_en": "Agriculture land records II.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिनकी भूमि का रिकॉर्ड II डिजिटल नहीं है।",
+    "benefit": "डिजिटल भूमि रिकॉर्ड II और भूमि विवरण।",
+    "apply_process": "कृषि विभाग पोर्टल के माध्यम से ऑनलाइन आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "ग्रामीण रोजगार सृजन II (Rural Employment Generation II)",
+    "name_en": "Rural Employment Generation II",
+    "category": "रोजगार / ग्रामीण विकास",
+    "description_hi": "ग्रामीण क्षेत्रों में रोजगार सृजन II।",
+    "description_en": "Rural employment generation II.",
+    "department": "ग्रामीण विकास और पंचायत राज विभाग (RDPR Karnataka)",
+    "eligibility": "कर्नाटक के ग्रामीण क्षेत्र के बेरोजगार युवा II।",
+    "benefit": "रोजगार सृजन प्रशिक्षण और अवसर II।",
+    "apply_process": "ग्राम पंचायत या ग्रामीण विकास विभाग कार्यालय के माध्यम से II।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://rdpr.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "किसान क्रेडिट कार्ड II (Kisan Credit Card II)",
+    "name_en": "Kisan Credit Card II",
+    "category": "कृषि / ऋण",
+    "description_hi": "किसान क्रेडिट कार्ड II।",
+    "description_en": "Kisan Credit Card II.",
+    "department": "कृषि विभाग (Department of Agriculture)",
+    "eligibility": "कर्नाटक के किसान जिनकी मौजूदा KCC II सीमा पर्याप्त है।",
+    "benefit": "KCC क्रेडिट सीमा II में वृद्धि और कम ब्याज दर।",
+    "apply_process": "नजदीकी बैंक शाखा या कृषि विभाग पोर्टल II के माध्यम से आवेदन करें।",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "Karnataka Government 2025",
+    "apply_link": "https://agri.kar.nic.in/",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": " अतिरिक्त ग्रामीण विकास (Additional Rural Development)",
+    "name_en": "Additional Rural Development",
+    "category": "ग्रामीण विकास",
+    "description_hi": "ग्रामीण क्षेत्र के लिए अतिरिक्त विकास",
+    "description_en": "Additional rural development",
+    "department": "ग्रामीण विकास विभाग",
+    "eligibility": "ग्रामीण निवासी",
+    "benefit": "विकास लाभ",
+    "apply_process": "ऑनलाइन आवेदन",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "कर्नाटक सरकार",
+    "apply_link": "http://test",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कर्णाटक रूरल लाइवलीहुड स्कीम",
+    "name_en": "Karnataka Rural Livelihood Scheme",
+    "category": "ग्रामीण विकास",
+    "description_hi": "ग्रामीण क्षेत्रों में जीविकोपार्जन के अवसर",
+    "description_en": "Livelihood opportunities in rural areas",
+    "department": "ग्रामीण विकास विभाग",
+    "eligibility": "ग्रामीण निवासी",
+    "benefit": "आजीविका सहायता",
+    "apply_process": "ऑनलाइन आवेदन",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "कर्नाटक सरकार",
+    "apply_link": "http://test",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "स्त्री शक्ति योजना",
+    "name_en": "Stree Shakti Scheme",
+    "category": "महिला सशक्तिकरण",
+    "description_hi": "महिला सशक्तिकरण और स्वावलंबन",
+    "description_en": "Women empowerment and self-reliance",
+    "department": "महिला एवं बाल विकास विभाग",
+    "eligibility": "कर्नाटक की महिला निवासी",
+    "benefit": "सशक्तिकरण लाभ",
+    "apply_process": "ऑनलाइन आवेदन",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "कर्नाटक सरकार",
+    "apply_link": "http://test",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "कृषि सहायता योजना",
+    "name_en": "Agriculture Assistance Scheme",
+    "category": "कृषि",
+    "description_hi": "किसानों को कृषि सहायता",
+    "description_en": "Agriculture assistance for farmers",
+    "department": "कृषि विभाग",
+    "eligibility": "कृषक किसान",
+    "benefit": "कृषि सहायता लाभ",
+    "apply_process": "ऑनलाइन आवेदन",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "कर्नाटक सरकार",
+    "apply_link": "http://test",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "पशुपालन विकास योजना",
+    "name_en": "Animal Husbandry Development Scheme",
+    "category": "कृषि और पशुपालन",
+    "description_hi": "पशुपालन के लिए विकास योजना",
+    "description_en": "Animal husbandry development",
+    "department": "पशुपालन विभाग",
+    "eligibility": "पशुपालक",
+    "benefit": "पशुपालन लाभ",
+    "apply_process": "ऑनलाइन आवेदन",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "कर्नाटक सरकार",
+    "apply_link": "http://test",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  },
+  {
+    "type": "scheme",
+    "name_hi": "मत्स्य पालन योजना",
+    "name_en": "Fisheries Scheme",
+    "category": "कृषि और जल संसाधन",
+    "description_hi": "मत्स्य पालन के लिए योजना",
+    "description_en": "Fisheries development",
+    "department": "मत्स्य विभाग",
+    "eligibility": "मत्स्य पालक",
+    "benefit": "मत्स्य पालन लाभ",
+    "apply_process": "ऑनलाइन आवेदन",
+    "language": [
+      "en",
+      "kn"
+    ],
+    "source": "कर्नाटक सरकार",
+    "apply_link": "http://test",
+    "type_hi": "योजना",
+    "type_reason": "Karnataka Rural Scheme"
+  }
+]
