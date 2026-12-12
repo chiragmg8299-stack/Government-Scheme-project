@@ -9,7 +9,7 @@ import RightSidebar from "../components/layout/RightSidebar.jsx";
 export default function MyPanchayatScreen() {
   const navigate = useNavigate();
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   return (
     <SidebarContainer
@@ -26,14 +26,14 @@ export default function MyPanchayatScreen() {
             text-primary dark:text-white
             text-4xl font-black leading-tight tracking-[-0.03em]
           ">
-            {isHi ? "मेरे पंचायत उपकरण" : "My Panchayat Tools"}
+            {isKannada ? "ನನ್ನ ಪಂಚಾಯತ್ ಸಾಧನಗಳು" : "My Panchayat Tools"}
           </h1>
 
           {/* <p className="
             text-text-subtle-light dark:text-text-subtle-dark
             text-base mt-1
           ">
-            {isHi ? "मेरे पंचायत उपकरण" : "My village tools & resources"}
+            {isKannada ? "ನನ್ನ ಪಂಚಾಯತ್ ಸಾಧನಗಳು" : "My village tools & resources"}
           </p> */}
         </div>
 
@@ -72,7 +72,7 @@ export default function MyPanchayatScreen() {
 
             {/* Titles */}
             <p className="text-primary dark:text-white text-xl font-bold">
-              {isHi ? "पंचायत प्रशिक्षण खोजक" : "Panchayat Trainings Finder"}
+              {isKannada ? "ಪಂಚಾಯತ್ ತರಬೇತಿ ಹುಡುಕಾಟ" : "Panchayat Trainings Finder"}
             </p>
 
             {/* Description + Button */}
@@ -81,8 +81,8 @@ export default function MyPanchayatScreen() {
                 text-sm max-w-xs
                 text-text-subtle-light dark:text-gray-300
               ">
-                {isHi
-            ? "जिला और ब्लॉक के हिसाब से सभी पंचायत प्रशिक्षण एक ही जगह पर देखें।"
+                {isKannada
+            ? "ಜಿಲ್ಲೆ ಮತ್ತು ತಾಲ್ಲೂಕಿನ ಪ್ರಕಾರ ಪಂಚಾಯತ್ ತರಬೇತಿಗಳನ್ನು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ವೀಕ್ಷಿಸಿ."
             : "View all Panchayat trainings by District and Block in one place."}
               </p>
 
@@ -92,7 +92,7 @@ export default function MyPanchayatScreen() {
                   text-sm font-medium hover:bg-primary/90 transition
                 "
               >
-                {isHi ? "खोलें" : "Open"}
+                {isKannada ? "ತೆರೆಯಿರಿ" : "Open"}
               </button> */}
             </div>
           </div>
@@ -128,7 +128,7 @@ export default function MyPanchayatScreen() {
 
             {/* Titles */}
             <p className="text-primary dark:text-white text-xl font-bold">
-              {isHi ? "स्मार्ट ग्राम योजना उपकरण" : "Smart Gram Planning Tool"}
+              {isKannada ? "ಸ್ಮಾರ್ಟ್ ಗ್ರಾಮ ಯೋಜನಾ ಸಾಧನ" : "Smart Gram Planning Tool"}
             </p>
 
             {/* Description + Button */}
@@ -137,8 +137,8 @@ export default function MyPanchayatScreen() {
                 text-sm max-w-xs
                 text-text-subtle-light dark:text-gray-300
               ">
-                {isHi
-            ? "ग्राम इन्फ्रा डेफिसिट इंडेक्स के आधार पर विकास प्राथमिकताएँ और सुझाए गए परियोजनाएं देखें।"
+                {isKannada
+            ? "ಗ್ರಾಮದ ಮೂಲಸೌಕರ್ಯ ಕೊರತೆ ಸೂಚ್ಯಂಕದ ಆಧಾರದ ಮೇಲೆ ಅಭಿವೃದ್ಧಿ ಆದ್ಯತೆಗಳು ಮತ್ತು ಶಿಫಾರಸು ಮಾಡಿದ ಯೋಜನೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ."
             : "See development priorities and suggested projects based on village infra deficit index."}
               </p>
 
@@ -148,7 +148,7 @@ export default function MyPanchayatScreen() {
                   text-sm font-medium hover:bg-primary/90 transition
                 "
               >
-                {isHi ? "खोलें" : "Open"}
+                {isKannada ? "ತೆರೆಯಿರಿ" : "Open"}
               </button> */}
             </div>
           </div>

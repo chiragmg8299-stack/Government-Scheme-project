@@ -10,7 +10,7 @@ export default function HeaderMain() {
   const isHome = pathname === "/";
 
   const { user, logout } = useAuth();
-  const { isHindi, isEnglish, setLang } = useLanguage();
+  const { isKannada, isEnglish, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
 
   /* Dropdown State */
@@ -91,12 +91,12 @@ export default function HeaderMain() {
 
           <div>
             <h2 className="text-lg font-bold tracking-tight group-hover:text-primary transition-colors">
-              {isHindi ? "पंचायत सहायिका" : "Panchayat Sahayika"}
+              {isKannada ? "ಪಂಚಾಯತ್ ಸಹಾಯಿಕೆ" : "Panchayat Sahayika"}
             </h2>
 
             <p className="text-xs text-text-light/70 dark:text-text-dark/60">
-              {isHindi
-                ? "विश्वसनीय जानकारी • सरकारी प्रेरित डेमो"
+              {isKannada
+                ? "ವಿಶ್ವಾಸಾರ್ಹ ಮಾಹಿತಿ • ಸರ್ಕಾರದ ಪ್ರೇರಣೆಯೊಂದಿಗೆ ರೂಪಿಸಿದ ಮಾದರಿ"
                 : "Trusted information • Government-inspired demo"}
             </p>
           </div>
@@ -107,15 +107,15 @@ export default function HeaderMain() {
           {/* Language Toggle - Pill Style */}
            <div className="flex items-center bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-full px-1 py-1 shadow-sm">
             <button
-              onClick={() => setLang("hi")}
+              onClick={() => setLang("kn")}
               className={`
                 px-3 py-1 text-sm rounded-full transition-all
-                ${isHindi
+                ${isKannada
                   ? "bg-primary text-white shadow-md"
                   : "text-text-light dark:text-text-dark hover:bg-black/10 dark:hover:bg-white/10"}
               `}
             >
-              हि
+              ಕನ್ನಡ
             </button>
             <button
               onClick={() => setLang("en")}
@@ -154,7 +154,7 @@ export default function HeaderMain() {
       transition-all
     "
            >
-              {isHindi ? "लॉगिन / रजिस्टर" : "Login / Register"}
+              {isKannada ? "ಲಾಗಿನ್ / ನೋಂದಣಿ" : "Login / Register"}
             </button>
           )}
 
@@ -192,7 +192,7 @@ export default function HeaderMain() {
                     }}
                     className="w-full text-left px-3 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-white/10"
                   >
-                    📊 {isHindi ? "डैशबोर्ड" : "Dashboard"}
+                    📊 {isKannada ? "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್" : "Dashboard"}
                   </button>
 
                   <button
@@ -202,7 +202,7 @@ export default function HeaderMain() {
                     }}
                     className="w-full text-left px-3 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-white/10"
                   >
-                    ✏️ {isHindi ? "प्रोफ़ाइल संपादित करें" : "Edit Profile"}
+                    ✏️ {isKannada ? "ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ" : "Edit Profile"}
                   </button>
 
                   <button
@@ -213,7 +213,7 @@ export default function HeaderMain() {
                     }}
                     className="w-full text-left px-3 py-2 rounded-lg hover:bg-red-500/10 text-red-600 dark:text-red-400"
                   >
-                    🚪 {isHindi ? "लॉगआउट" : "Logout"}
+                    🚪 {isKannada ? "ಲಾಗ್‌ಔಟ್" : "Logout"}
                   </button>
                 </div>
               )}

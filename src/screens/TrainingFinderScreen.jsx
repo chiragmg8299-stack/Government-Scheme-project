@@ -7,7 +7,7 @@ const API_BASE = "http://127.0.0.1:8000";
 
 export default function TrainingFinderScreen() {
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const [districts, setDistricts] = useState([]);
   const [blocksByDistrict, setBlocksByDistrict] = useState({});
@@ -34,14 +34,14 @@ export default function TrainingFinderScreen() {
           setSelectedDistrict(data.districts[0]);
         }
       } catch (err) {
-        setError(isHi ? "फ़िल्टर लोड नहीं हो पाए।" : "Unable to load filters.");
+        setError(isKannada ? "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ." : "Unable to load filters.");
       } finally {
         setLoadingFilters(false);
       }
     };
 
     loadFilters();
-  }, [isHi]);
+  }, [isKannada]);
 
   const currentBlocks = useMemo(() => {
     return blocksByDistrict[selectedDistrict] || [];
@@ -66,7 +66,7 @@ export default function TrainingFinderScreen() {
       setTrainings(data.items || []);
     } catch (err) {
       setError(
-        isHi ? "ट्रेनिंग लोड नहीं हो पाई।" : "Unable to load trainings."
+        isKannada ? "ತರಬೇತಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ." : "Unable to load trainings."
       );
     } finally {
       setLoadingTrainings(false);
@@ -85,8 +85,8 @@ export default function TrainingFinderScreen() {
             text-gray-900 dark:text-white
           "
           >
-            {isHi
-              ? "कर्नाटक पंचायत प्रशिक्षण खोजक"
+            {isKannada
+              ? "ಕರ್ನಾಟಕ ಪಂಚಾಯತ್ ತರಬೇತಿ ಹುಡುಕಾಟ"
               : "Karnataka Panchayat Training Finder"}
           </h1>
           <p
@@ -95,8 +95,8 @@ export default function TrainingFinderScreen() {
             text-base mt-4 mb-10
           "
           >
-            {isHi
-              ? "अपने क्षेत्र में प्रासंगिक सरकारी प्रशिक्षण कार्यक्रम खोजें।"
+            {isKannada
+              ? "ನಿಮ್ಮ ಪ್ರದೇಶಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಸರ್ಕಾರಿ ತರಬೇತಿ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಹುಡುಕಿ."
               : "Search for relevant government training programs in your area."}
           </p>
         </div>
@@ -124,7 +124,7 @@ export default function TrainingFinderScreen() {
                   push_pin
                 </span>
                 <p className="bg-green-50 text-primary font-medium text-sm px-5 py-4 rounded-2xl">
-                  {isHi ? "राज्य: कर्नाटक" : "State: Karnataka"}
+                  {isKannada ? "ರಾಜ್ಯ: ಕರ್ನಾಟಕ" : "State: Karnataka"}
                 </p>
               </div>
             </div>
@@ -132,7 +132,7 @@ export default function TrainingFinderScreen() {
             {/* DISTRICT */}
             <label className="flex flex-col flex-1 min-w-40">
               <p className="text-sm font-medium text-gray-700 dark:text-gray-300 pb-1">
-                {isHi ? "जिला" : "District"}
+                {isKannada ? "ಜಿಲ್ಲೆ" : "District"}
               </p>
               <select
                 value={selectedDistrict}
@@ -145,7 +145,7 @@ export default function TrainingFinderScreen() {
                   focus:ring-2 focus:ring-primary/50
                 "
               >
-                <option>{isHi ? "जिला चुनें" : "Select District"}</option>
+                <option>{isKannada ? "ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ" : "Select District"}</option>
                 {districts.map((d) => (
                   <option key={d}>{d}</option>
                 ))}
@@ -155,7 +155,7 @@ export default function TrainingFinderScreen() {
             {/* BLOCK */}
             <label className="flex flex-col flex-1 min-w-40">
               <p className="text-sm font-medium text-gray-700 dark:text-gray-300 pb-1">
-                {isHi ? "तालुक" : "Taluk"}
+                {isKannada ? "ತಾಲೂಕು" : "Taluk"}
               </p>
               <select
                 disabled={!selectedDistrict}
@@ -171,11 +171,11 @@ export default function TrainingFinderScreen() {
               >
                 <option>
                   {!selectedDistrict
-                    ? isHi
-                      ? "पहले जिला चुनें"
+                    ? isKannada
+                      ? "ಮೊದಲು ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ"
                       : "Select district first"
-                    : isHi
-                    ? "तालुक चुनें"
+                    : isKannada
+                    ? "ತಾಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ"
                     : "Select Taluk"}
                 </option>
                 {currentBlocks.map((b) => (
@@ -197,11 +197,11 @@ export default function TrainingFinderScreen() {
               "
             >
               {loadingTrainings
-                ? isHi
-                  ? "लोड हो रहा है..."
+                ? isKannada
+                  ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
                   : "Loading..."
-                : isHi
-                ? "ट्रेनिंग दिखाएं"
+                : isKannada
+                ? "ತರಬೇತಿಗಳನ್ನು ತೋರಿಸಿ"
                 : "Show Trainings"}
             </button>
           </div>
@@ -226,8 +226,8 @@ export default function TrainingFinderScreen() {
               </span>
 
               <p className="text-gray-600 dark:text-gray-400 text-sm max-w-md leading-relaxed">
-                {isHi
-                  ? "चयनित मानदंडों के लिए कोई प्रशिक्षण नहीं मिला। कृपया अलग फ़िल्टर आज़माएँ।"
+                {isKannada
+                  ? "ಆಯ್ಕೆ ಮಾಡಿದ ಮಾನದಂಡಗಳಿಗೆ ಯಾವುದೇ ತರಬೇತಿ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ."
                   : "No trainings found for the selected criteria. Please try different filters."}
               </p>
             </div>
@@ -246,15 +246,15 @@ export default function TrainingFinderScreen() {
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                 <div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                    {t.training_name || (isHi ? "प्रशिक्षण" : "Training")}
+                    {t.training_name || (isKannada ? "ತರಬೇತಿ" : "Training")}
                   </h3>
                   {t.batch_no && (
                     <p className="text-sm text-gray-700 dark:text-gray-300 font-semibold mt-1">
-                      {isHi ? "बैच: " : "Batch: "} {t.batch_no}
+                      {isKannada ? "ಬ್ಯಾಚ್: " : "Batch: "} {t.batch_no}
                     </p>
                   )}
                   <p className="text-sm text-gray-600 dark:text-gray-400 mt-3">
-                    <strong>{isHi ? "आयोजक:" : "Organized by:"}</strong>{" "}
+                    <strong>{isKannada ? "ಆಯೋಜಕರು:" : "Organized by:"}</strong>{" "}
                     {t.org_institute}
                   </p>
                 </div>
@@ -267,7 +267,7 @@ export default function TrainingFinderScreen() {
                   "
                   >
                     <span className="font-semibold">
-                      {isHi ? "श्रेणी: " : "Category: "}{" "}
+                      {isKannada ? "ವರ್ಗ: " : "Category: "}{" "}
                     </span>
 
                     {t.training_category}
@@ -306,7 +306,7 @@ export default function TrainingFinderScreen() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                 <div>
                   <p className="font-semibold text-gray-700 dark:text-gray-300">
-                    {isHi ? "🗓️ तारीखें:" : "🗓️ Dates:"}
+                    {isKannada ? "🗓️ ದಿನಾಂಕಗಳು:" : "🗓️ Dates:"}
                   </p>
                   <p className="text-gray-600 dark:text-gray-400">
                     {t.start_date} – {t.end_date}
@@ -316,7 +316,7 @@ export default function TrainingFinderScreen() {
                 {t.targeted_participants && (
                   <div>
                     <p className="font-semibold text-gray-700 dark:text-gray-300">
-                      {isHi ? "👥 लक्ष्य: " : "👥 Target: "}
+                      {isKannada ? "👥 ಗುರಿ ಸಮೂಹ: " : "👥 Target: "}
                     </p>
                     <p className="text-gray-600 dark:text-gray-400">
                       {t.targeted_participants}
@@ -327,7 +327,7 @@ export default function TrainingFinderScreen() {
                 {t.agenda && (
                   <div>
                     <p className="font-semibold text-gray-700 dark:text-gray-300">
-                      {isHi ? "एजेंडा:" : "Agenda Highlight:"}
+                      {isKannada ? "ಕಾರ್ಯಸೂಚಿ:" : "Agenda Highlight:"}
                     </p>
                     <p className="text-gray-600 dark:text-gray-400">
                       {t.agenda}
@@ -337,7 +337,7 @@ export default function TrainingFinderScreen() {
               </div>
 
               <p className="text-right text-xs text-gray-400 dark:text-gray-500 mt-3">
-                {isHi ? "स्रोत: " : "Source: "} {t.source}
+                {isKannada ? "ಮೂಲ: " : "Source: "} {t.source}
               </p>
             </div>
           ))}

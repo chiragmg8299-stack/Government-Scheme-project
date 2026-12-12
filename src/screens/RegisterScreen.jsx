@@ -9,7 +9,7 @@
 // export default function RegisterScreen() {
 //   const { register } = useAuth();
 //   const { lang } = useLanguage();
-//   const isHi = lang === "hi";
+//   const isKannada = lang === "kn";
 
 //   const navigate = useNavigate();
 
@@ -45,8 +45,8 @@
 
 //     if (!form.username || !form.password) {
 //       setError(
-//         isHi
-//           ? "उपयोगकर्ता नाम और पासवर्ड आवश्यक हैं।"
+//         isKannada
+//           ? "ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ."
 //           : "Username and password are required."
 //       );
 //       return;
@@ -60,16 +60,16 @@
 //       };
 //       await register(payload);
 //       setSuccessMsg(
-//         isHi
-//           ? "पंजीकरण सफल रहा। अब आप लॉगिन कर सकते हैं।"
+//         isKannada
+//           ? "ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ. ಈಗ ನೀವು ಲಾಗಿನ್ ಮಾಡಬಹುದು."
 //           : "Registration successful. You can now login."
 //       );
 //       setTimeout(() => navigate("/login"), 800);
 //     } catch (err) {
 //       console.error(err);
 //       setError(
-//         isHi
-//           ? "पंजीकरण असफल रहा, कृपया फिर से प्रयास करें।"
+//         isKannada
+//           ? "ನೋಂದಣಿ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 //           : err.message || "Registration failed, please try again."
 //       );
 //     } finally {
@@ -88,12 +88,12 @@
 
 //           {/* Title */}
 //           <h1 className="text-2xl font-semibold text-[#166534] dark:text-green-300">
-//             {isHi ? "अपना खाता बनाएँ" : "Create Your Account"}
+//             {isKannada ? "ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಿ" : "Create Your Account"}
 //           </h1>
 
 //           <p className="text-[13px] text-gray-600 dark:text-gray-400">
-//             {isHi
-//               ? "कुछ मूल जानकारी भरें ताकि हम आपके लिए सही योजनाएँ और प्रशिक्षण सुझा सकें।"
+//             {isKannada
+//               ? "ನಿಮಗೆ ಸೂಕ್ತವಾದ ಯೋಜನೆಗಳು ಮತ್ತು ತರಬೇತಿಗಳನ್ನು ಶಿಫಾರಸು ಮಾಡಲು ಕೆಲವು ಮೂಲಭೂತ ಮಾಹಿತಿಯನ್ನು ಭರ್ತಿ ಮಾಡಿ."
 //               : "Fill in basic details so we can recommend schemes & trainings for you."}
 //           </p>
 
@@ -106,7 +106,7 @@
 //             {/* Username */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "उपयोगकर्ता नाम *" : "Username *"}
+//                 {isKannada ? "ಬಳಕೆದಾರ ಹೆಸರು *" : "Username *"}
 //               </label>
 //               <input
 //                 name="username"
@@ -121,7 +121,7 @@
 //             {/* District */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "ज़िला" : "District"}
+//                 {isKannada ? "ಜಿಲ್ಲೆ" : "District"}
 //               </label>
 //               <input
 //                 name="district"
@@ -136,7 +136,7 @@
 //             {/* Password */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "पासवर्ड *" : "Password *"}
+//                 {isKannada ? "ಪಾಸ್‌ವರ್ಡ್ *" : "Password *"}
 //               </label>
 //               <input
 //                 type="password"
@@ -152,7 +152,7 @@
 //             {/* Block */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "ब्लॉक" : "Block"}
+//                 {isKannada ? "ತಾಲೂಕು" : "Block"}
 //               </label>
 //               <input
 //                 name="block"
@@ -167,7 +167,7 @@
 //             {/* Full Name */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "पूरा नाम" : "Full Name"}
+//                 {isKannada ? "ಪೂರ್ಣ ಹೆಸರು" : "Full Name"}
 //               </label>
 //               <input
 //                 name="full_name"
@@ -182,7 +182,7 @@
 //             {/* Village Code */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "गाँव कोड" : "Village Code"}
+//                 {isKannada ? "ಗ್ರಾಮ ಕೋಡ್" : "Village Code"}
 //               </label>
 //               <input
 //                 name="village_code"
@@ -197,7 +197,7 @@
 //             {/* Age */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "आयु" : "Age"}
+//                 {isKannada ? "ವಯಸ್ಸು" : "Age"}
 //               </label>
 //               <input
 //                 type="number"
@@ -213,7 +213,7 @@
 //             {/* Gender */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "लिंग" : "Gender"}
+//                 {isKannada ? "ಲಿಂಗ" : "Gender"}
 //               </label>
 //               <select
 //                 name="gender"
@@ -223,17 +223,17 @@
 //                            dark:border-gray-700 dark:bg-gray-800 text-sm 
 //                            outline-none focus:border-[#166534]"
 //               >
-//                 <option value="">{isHi ? "चुनें" : "Select"}</option>
-//                 <option value="Female">{isHi ? "महिला" : "Female"}</option>
-//                 <option value="Male">{isHi ? "पुरुष" : "Male"}</option>
-//                 <option value="Other">{isHi ? "अन्य" : "Other"}</option>
+//                 <option value="">{isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}</option>
+//                 <option value="Female">{isKannada ? "ಮಹಿಳೆ" : "Female"}</option>
+//                 <option value="Male">{isKannada ? "ಪುರುಷ" : "Male"}</option>
+//                 <option value="Other">{isKannada ? "ಇತರೆ" : "Other"}</option>
 //               </select>
 //             </div>
 
 //             {/* Disability */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "विकलांगता" : "Disability"}
+//                 {isKannada ? "ಅಂಗವೈಕಲ್ಯ" : "Disability"}
 //               </label>
 //               <select
 //                 name="disability"
@@ -243,19 +243,19 @@
 //                            dark:border-gray-700 dark:bg-gray-800 text-sm 
 //                            outline-none focus:border-[#166534]"
 //               >
-//                 <option value="">{isHi ? "नहीं / नहीं बताना चाहते" : "None"}</option>
-//                 <option value="locomotor">{isHi ? "चलने-फिरने में समस्या" : "Locomotor"}</option>
-//                 <option value="visual">{isHi ? "दृष्टि बाधित" : "Visual"}</option>
-//                 <option value="hearing">{isHi ? "श्रवण बाधित" : "Hearing"}</option>
-//                 <option value="intellectual">{isHi ? "बौद्धिक विकलांगता" : "Intellectual"}</option>
-//                 <option value="multiple">{isHi ? "एक से अधिक" : "Multiple"}</option>
+//                 <option value="">{isKannada ? "ಇಲ್ಲ / ತಿಳಿಸಲು ಇಚ್ಛಿಸುವುದಿಲ್ಲ" : "None"}</option>
+//                 <option value="locomotor">{isKannada ? "ಚಲನೆಗೆ ಸಂಬಂಧಿಸಿದ ಅಂಗವೈಕಲ್ಯ" : "Locomotor"}</option>
+//                 <option value="visual">{isKannada ? "ದೃಷ್ಟಿ ದೋಷ" : "Visual"}</option>
+//                 <option value="hearing">{isKannada ? "ಶ್ರವಣ ದೋಷ" : "Hearing"}</option>
+//                 <option value="intellectual">{isKannada ? "ಬೌದ್ಧಿಕ ಅಂಗವೈಕಲ್ಯ" : "Intellectual"}</option>
+//                 <option value="multiple">{isKannada ? "ಬಹು ಅಂಗವೈಕಲ್ಯ" : "Multiple"}</option>
 //               </select>
 //             </div>
 
 //             {/* Occupation */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "पेशा" : "Occupation"}
+//                 {isKannada ? "ಉದ್ಯೋಗ" : "Occupation"}
 //               </label>
 //               <select
 //                 name="occupation"
@@ -265,22 +265,22 @@
 //                            dark:border-gray-700 dark:bg-gray-800 text-sm 
 //                            outline-none focus:border-[#166534]"
 //               >
-//                 <option value="">{isHi ? "चुनें" : "Select"}</option>
-//                 <option value="farmer">{isHi ? "किसान" : "Farmer"}</option>
-//                 <option value="student">{isHi ? "छात्र" : "Student"}</option>
-//                 <option value="anganwadi">{isHi ? "आंगनवाड़ी कार्यकर्ता" : "Anganwadi"}</option>
-//                 <option value="asha">{isHi ? "आशा / स्वास्थ्य कार्यकर्ता" : "ASHA worker"}</option>
-//                 <option value="shg_member">{isHi ? "एसएचजी सदस्य" : "SHG Member"}</option>
-//                 <option value="labour">{isHi ? "मज़दूर" : "Labour"}</option>
-//                 <option value="homemaker">{isHi ? "गृहणी" : "Homemaker"}</option>
-//                 <option value="other">{isHi ? "अन्य" : "Other"}</option>
+//                 <option value="">{isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}</option>
+//                 <option value="farmer">{isKannada ? "ರೈತ" : "Farmer"}</option>
+//                 <option value="student">{isKannada ? "ವಿದ್ಯಾರ್ಥಿ" : "Student"}</option>
+//                 <option value="anganwadi">{isKannada ? "ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆ" : "Anganwadi"}</option>
+//                 <option value="asha">{isKannada ? "ಆಶಾ / ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತೆ" : "ASHA worker"}</option>
+//                 <option value="shg_member">{isKannada ? "ಸ್ವಸಹಾಯ ಗುಂಪಿನ ಸದಸ್ಯರು" : "SHG Member"}</option>
+//                 <option value="labour">{isKannada ? "ಕಾರ್ಮಿಕ" : "Labour"}</option>
+//                 <option value="homemaker">{isKannada ? "ಗೃಹಿಣಿ" : "Homemaker"}</option>
+//                 <option value="other">{isKannada ? "ಇತರೆ" : "Other"}</option>
 //               </select>
 //             </div>
 
 //             {/* Income Bracket */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "आय वर्ग" : "Income Bracket"}
+//                 {isKannada ? "ಆದಾಯ ವರ್ಗ" : "Income Bracket"}
 //               </label>
 //               <select
 //                 name="income_bracket"
@@ -290,18 +290,18 @@
 //                            dark:border-gray-700 dark:bg-gray-800 text-sm 
 //                            outline-none focus:border-[#166534]"
 //               >
-//                 <option value="">{isHi ? "चुनें" : "Select"}</option>
-//                 <option value="BPL">{isHi ? "बीपीएल / अंत्योदय" : "BPL"}</option>
-//                 <option value="APL">{isHi ? "एपीएल" : "APL"}</option>
-//                 <option value="lower_middle">{isHi ? "निम्न मध्यम" : "Lower Middle"}</option>
-//                 <option value="middle">{isHi ? "मध्यम वर्ग" : "Middle"}</option>
+//                 <option value="">{isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}</option>
+//                 <option value="BPL">{isKannada ? "BPL / ಅಂತ್ಯೋದಯ" : "BPL"}</option>
+//                 <option value="APL">{isKannada ? "APL" : "APL"}</option>
+//                 <option value="lower_middle">{isKannada ? "ಕೆಳ ಮಧ್ಯಮ ವರ್ಗ" : "Lower Middle"}</option>
+//                 <option value="middle">{isKannada ? "ಮಧ್ಯಮ ವರ್ಗ" : "Middle"}</option>
 //               </select>
 //             </div>
 
 //             {/* Social Category */}
 //             <div className="space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "सामाजिक वर्ग" : "Social Category"}
+//                 {isKannada ? "ಸಾಮಾಜಿಕ ವರ್ಗ" : "Social Category"}
 //               </label>
 //               <select
 //                 name="social_category"
@@ -311,24 +311,24 @@
 //                            dark:border-gray-700 dark:bg-gray-800 text-sm 
 //                            outline-none focus:border-[#166534]"
 //               >
-//                 <option value="">{isHi ? "चुनें" : "Select"}</option>
-//                 <option value="SC">{isHi ? "अनुसूचित जाति (SC)" : "SC"}</option>
-//                 <option value="ST">{isHi ? "अनुसूचित जनजाति (ST)" : "ST"}</option>
-//                 <option value="OBC">{isHi ? "ओबीसी" : "OBC"}</option>
-//                 <option value="General">{isHi ? "सामान्य" : "General"}</option>
+//                 <option value="">{isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}</option>
+//                 <option value="SC">{isKannada ? "ಪರಿಶಿಷ್ಟ ಜಾತಿ (SC)" : "SC"}</option>
+//                 <option value="ST">{isKannada ? "ಪರಿಶಿಷ್ಟ ಪಂಗಡ (ST)" : "ST"}</option>
+//                 <option value="OBC">{isKannada ? "OBC" : "OBC"}</option>
+//                 <option value="General">{isKannada ? "ಸಾಮಾನ್ಯ" : "General"}</option>
 //               </select>
 //             </div>
 
 //             {/* Interest */}
 //             <div className="sm:col-span-2 space-y-1">
 //               <label className="text-[12px] font-medium text-gray-700 dark:text-gray-300">
-//                 {isHi ? "रुचि टैग" : "Interest Tag"}
+//                 {isKannada ? "ಆಸಕ್ತಿಯ ವಿಷಯ" : "Interest Tag"}
 //               </label>
 //               <input
 //                 name="interest_tag"
 //                 value={form.interest_tag}
 //                 onChange={handleChange}
-//                 placeholder={isHi ? "किसान, छात्र..." : "farmer, student..."}
+//                 placeholder={isKannada ? "ರೈತ, ವಿದ್ಯಾರ್ಥಿ..." : "farmer, student..."}
 //                 className="w-full px-4 py-2 rounded-xl border border-gray-300 
 //                            dark:border-gray-700 dark:bg-gray-800 text-sm 
 //                            outline-none focus:border-[#166534]"
@@ -355,22 +355,22 @@
 //                            disabled:opacity-60"
 //               >
 //                 {submitting
-//                   ? isHi
-//                     ? "खाता बनाया जा रहा है..."
+//                   ? isKannada
+//                     ? "ಖಾತೆ ರಚಿಸಲಾಗುತ್ತಿದೆ..."
 //                     : "Creating account..."
-//                   : isHi
-//                     ? "रजिस्टर करें"
+//                   : isKannada
+//                     ? "ನೋಂದಣಿ ಮಾಡಿ"
 //                     : "Register"}
 //               </button>
 
 //               <p className="text-[12px] text-gray-600 dark:text-gray-300 mt-2">
-//                 {isHi ? "पहले से खाता है?" : "Already have an account?"}{" "}
+//                 {isKannada ? "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?" : "Already have an account?"}{" "}
 //                 <button
 //                   type="button"
 //                   onClick={() => navigate("/login")}
 //                   className="text-[#166534] dark:text-green-300 underline"
 //                 >
-//                   {isHi ? "लॉगिन करें" : "Login"}
+//                   {isKannada ? "ಲಾಗಿನ್ ಮಾಡಿ" : "Login"}
 //                 </button>
 //               </p>
 //             </div>
@@ -394,7 +394,7 @@ import RightSidebar from "../components/layout/RightSidebar.jsx";
 export default function RegisterScreen() {
   const { register } = useAuth();
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const navigate = useNavigate();
 
@@ -430,8 +430,8 @@ export default function RegisterScreen() {
 
     if (!form.username || !form.password) {
       setError(
-        isHi
-          ? "उपयोगकर्ता नाम और पासवर्ड आवश्यक हैं।"
+        isKannada
+          ? "ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ."
           : "Username and password are required."
       );
       return;
@@ -443,16 +443,16 @@ export default function RegisterScreen() {
       await register(payload);
 
       setSuccessMsg(
-        isHi
-          ? "पंजीकरण सफल रहा! अब आप लॉगिन कर सकते हैं।"
+        isKannada
+          ? "ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! ಈಗ ನೀವು ಲಾಗಿನ್ ಮಾಡಬಹುದು."
           : "Registration successful! You can now login."
       );
 
       setTimeout(() => navigate("/login"), 900);
     } catch (err) {
       setError(
-        isHi
-          ? "पंजीकरण असफल रहा, कृपया फिर से प्रयास करें।"
+        isKannada
+          ? "ನೋಂದಣಿ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
           : err.message || "Registration failed. Try again."
       );
     } finally {
@@ -470,12 +470,12 @@ export default function RegisterScreen() {
           {/* Title */}
           <div className="text-center mb-8">
             <h2 className="text-3xl font-extrabold text-textMain dark:text-white">
-              {isHi ? "अपना खाता बनाएँ" : "Create Your Account"}
+              {isKannada ? "ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಿ" : "Create Your Account"}
             </h2>
 
             <p className="mt-2 text-textSubtle dark:text-gray-300 text-sm">
-              {isHi
-                ? "शुरू करने के लिए नीचे दिए गए विवरण भरें।"
+              {isKannada
+                ? "ಪ್ರಾರಂಭಿಸಲು ಕೆಳಗಿನ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ."
                 : "Fill in the details below to get started."}
             </p>
           </div>
@@ -488,14 +488,14 @@ export default function RegisterScreen() {
             {/* USERNAME */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "उपयोगकर्ता नाम *" : "Username *"}
+                {isKannada ? "ಬಳಕೆದಾರ ಹೆಸರು *" : "Username *"}
               </p>
               <input
                 name="username"
                 value={form.username}
                 onChange={handleChange}
                 placeholder={
-                  isHi ? "अपना उपयोगकर्ता नाम दर्ज करें" : "Enter username"
+                  isKannada ? "ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter username"
                 }
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a] placeholder:text-gray-400 dark:placeholder:text-gray-300 focus:ring-2 focus:ring-primary/50"
               />
@@ -504,13 +504,13 @@ export default function RegisterScreen() {
             {/* DISTRICT */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "ज़िला" : "District"}
+                {isKannada ? "ಜಿಲ್ಲೆ" : "District"}
               </p>
               <input
                 name="district"
                 value={form.district}
                 onChange={handleChange}
-                placeholder={isHi ? "ज़िला दर्ज करें" : "Enter district"}
+                placeholder={isKannada ? "ಜಿಲ್ಲೆಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter district"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -518,7 +518,7 @@ export default function RegisterScreen() {
             {/* PASSWORD */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "पासवर्ड *" : "Password *"}
+                {isKannada ? "ಪಾಸ್‌ವರ್ಡ್ *" : "Password *"}
               </p>
               <input
                 type="password"
@@ -526,7 +526,7 @@ export default function RegisterScreen() {
                 value={form.password}
                 onChange={handleChange}
                 placeholder={
-                  isHi ? "सुरक्षित पासवर्ड दर्ज करें" : "Enter password"
+                  isKannada ? "ಸುರಕ್ಷಿತ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" : "Enter password"
                 }
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
@@ -535,13 +535,13 @@ export default function RegisterScreen() {
             {/* BLOCK */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "ब्लॉक" : "Block"}
+                {isKannada ? "ತಾಲೂಕು" : "Block"}
               </p>
               <input
                 name="block"
                 value={form.block}
                 onChange={handleChange}
-                placeholder={isHi ? "ब्लॉक दर्ज करें" : "Enter block"}
+                placeholder={isKannada ? "ತಾಲೂಕಿನ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter block"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -549,13 +549,13 @@ export default function RegisterScreen() {
             {/* FULL NAME */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "पूरा नाम" : "Full Name"}
+                {isKannada ? "ಪೂರ್ಣ ಹೆಸರು" : "Full Name"}
               </p>
               <input
                 name="full_name"
                 value={form.full_name}
                 onChange={handleChange}
-                placeholder={isHi ? "अपना पूरा नाम दर्ज करें" : "Enter full name"}
+                placeholder={isKannada ? "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter full name"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -563,13 +563,13 @@ export default function RegisterScreen() {
             {/* VILLAGE CODE */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "गाँव कोड" : "Village Code"}
+                {isKannada ? "ಗ್ರಾಮ ಕೋಡ್" : "Village Code"}
               </p>
               <input
                 name="village_code"
                 value={form.village_code}
                 onChange={handleChange}
-                placeholder={isHi ? "गाँव कोड दर्ज करें" : "Enter code"}
+                placeholder={isKannada ? "ಗ್ರಾಮ ಕೋಡ್ ನಮೂದಿಸಿ" : "Enter code"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -577,14 +577,14 @@ export default function RegisterScreen() {
             {/* AGE */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "आयु" : "Age"}
+                {isKannada ? "ವಯಸ್ಸು" : "Age"}
               </p>
               <input
                 type="number"
                 name="age"
                 value={form.age}
                 onChange={handleChange}
-                placeholder={isHi ? "आयु दर्ज करें" : "Enter age"}
+                placeholder={isKannada ? "ವಯಸ್ಸು ನಮೂದಿಸಿ" : "Enter age"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -592,7 +592,7 @@ export default function RegisterScreen() {
             {/* GENDER */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "लिंग" : "Gender"}
+                {isKannada ? "ಲಿಂಗ" : "Gender"}
               </p>
               <select
                 name="gender"
@@ -600,17 +600,17 @@ export default function RegisterScreen() {
                 onChange={handleChange}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
-                <option value="">{isHi ? "चुनें" : "Select"}</option>
-                <option value="Male">{isHi ? "पुरुष" : "Male"}</option>
-                <option value="Female">{isHi ? "महिला" : "Female"}</option>
-                <option value="Other">{isHi ? "अन्य" : "Other"}</option>
+                <option value="">{isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}</option>
+                <option value="Male">{isKannada ? "ಪುರುಷ" : "Male"}</option>
+                <option value="Female">{isKannada ? "ಮಹಿಳೆ" : "Female"}</option>
+                <option value="Other">{isKannada ? "ಇತರೆ" : "Other"}</option>
               </select>
             </label>
 
             {/* DISABILITY */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "विकलांगता" : "Disability"}
+                {isKannada ? "ಅಂಗವೈಕಲ್ಯ" : "Disability"}
               </p>
               <select
                 name="disability"
@@ -619,23 +619,23 @@ export default function RegisterScreen() {
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
                 <option value="">
-                  {isHi ? "नहीं / बताना नहीं चाहते"
+                  {isKannada ? "ಇಲ್ಲ / ತಿಳಿಸಲು ಇಚ್ಛಿಸುವುದಿಲ್ಲ"
                     : "None / Prefer not to say"}
                 </option>
                 <option value="locomotor">
-                  {isHi ? "चलने-फिरने में समस्या (Locomotor)" : "Locomotor disability"}
+                  {isKannada ? "ಚಲನೆಗೆ ಸಂಬಂಧಿಸಿದ ಅಂಗವೈಕಲ್ಯ (Locomotor)" : "Locomotor disability"}
                 </option>
                 <option value="visual">
-                  {isHi ? "दृष्टि बाधित (Visual)" : "Visual impairment"}
+                  {isKannada ? "ದೃಷ್ಟಿ ದೋಷ (Visual)" : "Visual impairment"}
                 </option>
                 <option value="hearing">
-                  {isHi ? "श्रवण बाधित (Hearing)" : "Hearing impairment"}
+                  {isKannada ? "ಶ್ರವಣ ದೋಷ (Hearing)" : "Hearing impairment"}
                 </option>
                 <option value="intellectual">
-                  {isHi ? "बौद्धिक विकलांगता" : "Intellectual disability"}
+                  {isKannada ? "ಬೌದ್ಧಿಕ ಅಂಗವೈಕಲ್ಯ" : "Intellectual disability"}
                 </option>
                 <option value="multiple">
-                  {isHi ? "एक से अधिक (Multiple)" : "Multiple disabilities"}
+                  {isKannada ? "ಬಹು ಅಂಗವೈಕಲ್ಯ (Multiple)" : "Multiple disabilities"}
                 </option>
               </select>
             </label>
@@ -643,7 +643,7 @@ export default function RegisterScreen() {
             {/* OCCUPATION */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "पेशा" : "Occupation"}
+                {isKannada ? "ಉದ್ಯೋಗ" : "Occupation"}
               </p>
               <select
                 name="occupation"
@@ -652,31 +652,31 @@ export default function RegisterScreen() {
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
                 <option value="">
-                  {isHi ? "चुनें" : "Select"}
+                  {isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}
                 </option>
                 <option value="farmer">
-                  {isHi ? "किसान (Farmer)" : "Farmer"}
+                  {isKannada ? "ರೈತ (Farmer)" : "Farmer"}
                 </option>
                 <option value="student">
-                  {isHi ? "छात्र / छात्रा (Student)" : "Student"}
+                  {isKannada ? "ವಿದ್ಯಾರ್ಥಿ / ವಿದ್ಯಾರ್ಥಿನಿ" : "Student"}
                 </option>
                 <option value="anganwadi">
-                  {isHi ? "आंगनवाड़ी कार्यकर्ता" : "Anganwadi worker"}
+                  {isKannada ? "ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆ" : "Anganwadi worker"}
                 </option>
                 <option value="asha">
-                  {isHi ? "आशा / स्वास्थ्य कार्यकर्ता" : "ASHA worker"}
+                  {isKannada ? "ಆಶಾ / ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತೆ" : "ASHA worker"}
                 </option>
                 <option value="shg_member">
-                  {isHi ? "एसएचजी सदस्य" : "SHG member"}
+                  {isKannada ? "ಸ್ವಸಹಾಯ ಗುಂಪಿನ ಸದಸ್ಯರು" : "SHG member"}
                 </option>
                 <option value="labour">
-                  {isHi ? "दैनिक मज़दूर (Daily wage labour)" : "Daily wage labour"}
+                  {isKannada ? "ದಿನಗೂಲಿ ಕಾರ್ಮಿಕ" : "Daily wage labour"}
                 </option>
                 <option value="homemaker">
-                  {isHi ? "गृहणी (Homemaker)" : "Homemaker"}
+                  {isKannada ? "ಗೃಹಿಣಿ (Homemaker)" : "Homemaker"}
                 </option>
                 <option value="other">
-                  {isHi ? "अन्य (Other)" : "Other"}
+                  {isKannada ? "ಇತರೆ (Other)" : "Other"}
                 </option>
               </select>
             </label>
@@ -684,7 +684,7 @@ export default function RegisterScreen() {
             {/* INCOME BRACKET */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "आय वर्ग" : "Income Bracket"}
+                {isKannada ? "ಆದಾಯ ವರ್ಗ" : "Income Bracket"}
               </p>
               <select
                 name="income_bracket"
@@ -693,19 +693,19 @@ export default function RegisterScreen() {
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
                 <option value="">
-                  {isHi ? "चुनें" : "Select"}
+                  {isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}
                 </option>
                 <option value="BPL">
-                  {isHi ? "बीपीएल / अंत्योदय (BPL)" : "BPL / Antyodaya"}
+                  {isKannada ? "BPL / ಅಂತ್ಯೋದಯ (BPL)" : "BPL / Antyodaya"}
                 </option>
                 <option value="APL">
-                  {isHi ? "एपीएल (APL)" : "APL"}
+                  {isKannada ? "APL (APL)" : "APL"}
                 </option>
                 <option value="lower_middle">
-                  {isHi ? "निम्न मध्यम वर्ग" : "Lower middle"}
+                  {isKannada ? "ಕೆಳ ಮಧ್ಯಮ ವರ್ಗ" : "Lower middle"}
                 </option>
                 <option value="middle">
-                  {isHi ? "मध्यम वर्ग" : "Middle"}
+                  {isKannada ? "ಮಧ್ಯಮ ವರ್ಗ" : "Middle"}
                 </option>
               </select>
             </label>
@@ -713,7 +713,7 @@ export default function RegisterScreen() {
             {/* SOCIAL CATEGORY */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "सामाजिक वर्ग" : "Social Category"}
+                {isKannada ? "ಸಾಮಾಜಿಕ ವರ್ಗ" : "Social Category"}
               </p>
               <select
                 name="social_category"
@@ -721,18 +721,18 @@ export default function RegisterScreen() {
                 onChange={handleChange}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
-                <option value="">{isHi ? "चुनें" : "Select"}</option>
+                <option value="">{isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}</option>
                 <option value="SC">
-                  {isHi ? "अनुसूचित जाति (SC)" : "SC"}
+                  {isKannada ? "ಪರಿಶಿಷ್ಟ ಜಾತಿ (SC)" : "SC"}
                 </option>
                 <option value="ST">
-                  {isHi ? "अनुसूचित जनजाति (ST)" : "ST"}
+                  {isKannada ? "ಪರಿಶಿಷ್ಟ ಪಂಗಡ (ST)" : "ST"}
                 </option>
                 <option value="OBC">
-                  {isHi ? "ओबीसी (OBC)" : "OBC"}
+                  {isKannada ? "OBC (OBC)" : "OBC"}
                 </option>
                 <option value="General">
-                  {isHi ? "सामान्य (General)" : "General"}
+                  {isKannada ? "ಸಾಮಾನ್ಯ (General)" : "General"}
                 </option>
               </select>
             </label>
@@ -741,14 +741,14 @@ export default function RegisterScreen() {
             <div className="sm:col-span-2">
               <label className="flex flex-col">
                 <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                  {isHi ? "रुचि टैग" : "Interest Tag"}
+                  {isKannada ? "ಆಸಕ್ತಿಯ ವಿಷಯ" : "Interest Tag"}
                 </p>
                 <input
                   name="interest_tag"
                   value={form.interest_tag}
                   onChange={handleChange}
                   placeholder={
-                    isHi ? "किसान, छात्र..." : "farmer, student..."
+                    isKannada ? "ರೈತ, ವಿದ್ಯಾರ್ಥಿ..." : "farmer, student..."
                   }
                   className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
                 />
@@ -774,23 +774,23 @@ export default function RegisterScreen() {
                 className="w-full h-12 bg-primary text-white rounded-xl font-bold hover:bg-primary/90 disabled:opacity-60 transition"
               >
                 {submitting
-                  ? isHi
-                    ? "बना रहा है..."
+                  ? isKannada
+                    ? "ರಚಿಸಲಾಗುತ್ತಿದೆ..."
                     : "Creating..."
-                  : isHi
-                  ? "रजिस्टर करें"
+                  : isKannada
+                  ? "ನೋಂದಣಿ ಮಾಡಿ"
                   : "Register"}
               </button>
 
               {/* LOGIN LINK */}
               <p className="text-center mt-6 text-sm text-gray-700 dark:text-gray-300">
-                {isHi ? "पहले से खाता है?" : "Already have an account?"}{" "}
+                {isKannada ? "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?" : "Already have an account?"}{" "}
                 <button
                   type="button"
                   onClick={() => navigate("/login")}
                   className="text-primary font-semibold hover:underline"
                 >
-                  {isHi ? "लॉगिन करें" : "Login"}
+                  {isKannada ? "ಲಾಗಿನ್ ಮಾಡಿ" : "Login"}
                 </button>
               </p>
             </div>

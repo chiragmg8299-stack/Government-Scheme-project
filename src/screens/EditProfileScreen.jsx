@@ -11,7 +11,7 @@ import RightSidebar from "../components/layout/RightSidebar.jsx";
 export default function EditProfileScreen() {
   const { user, updateProfile } = useAuth();
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const navigate = useNavigate();
 
@@ -54,8 +54,8 @@ export default function EditProfileScreen() {
   if (!user) {
     return (
       <section className="mt-8 text-sm text-center">
-        {isHi
-          ? "कृपया अपनी प्रोफ़ाइल संपादित करने के लिए लॉगिन करें।"
+        {isKannada
+          ? "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಲು ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಆಗಿ."
           : "Please login to edit your profile."}
       </section>
     );
@@ -82,16 +82,16 @@ export default function EditProfileScreen() {
       await updateProfile(payload);
 
       setSuccessMsg(
-        isHi
-          ? "प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई।"
+        isKannada
+          ? "ಪ್ರೊಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ."
           : "Profile updated successfully."
       );
 
       setTimeout(() => navigate("/dashboard"), 750);
     } catch (err) {
       setError(
-        isHi
-          ? "अपडेट करते समय त्रुटि हुई।"
+        isKannada
+          ? "ನವೀಕರಿಸುವಾಗ ದೋಷ ಸಂಭವಿಸಿದೆ."
           : err.message || "Update failed"
       );
     } finally {
@@ -110,11 +110,11 @@ export default function EditProfileScreen() {
           {/* Title */}
           <div className="text-center mb-8">
             <h2 className="text-3xl font-extrabold text-textMain dark:text-white">
-              {isHi ? "अपनी प्रोफ़ाइल संपादित करें" : "Edit Your Profile"}
+              {isKannada ? "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ" : "Edit Your Profile"}
             </h2>
             <p className="mt-2 text-textSubtle dark:text-gray-300 text-sm">
-              {isHi
-                ? "अपनी जानकारी अपडेट करें ताकि सिफ़ारिशें सटीक रहें।"
+              {isKannada
+                ? "ಶಿಫಾರಸುಗಳು ನಿಖರವಾಗಿರಲು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನವೀಕರಿಸಿ."
                 : "Update your information to improve recommendations."}
             </p>
           </div>
@@ -127,13 +127,13 @@ export default function EditProfileScreen() {
             {/* Full Name */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "पूरा नाम" : "Full Name"}
+                {isKannada ? "ಪೂರ್ಣ ಹೆಸರು" : "Full Name"}
               </p>
               <input
                 name="full_name"
                 value={form.full_name}
                 onChange={handleChange}
-                placeholder={isHi ? "पूरा नाम दर्ज करें" : "Enter full name"}
+                placeholder={isKannada ? "ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter full name"}
                 className="h-12 px-4 rounded-xl border border-gray-300 
                 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]
                 placeholder:text-gray-400 dark:placeholder:text-gray-300
@@ -144,13 +144,13 @@ export default function EditProfileScreen() {
             {/* District */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "ज़िला" : "District"}
+                {isKannada ? "ಜಿಲ್ಲೆ" : "District"}
               </p>
               <input
                 name="district"
                 value={form.district}
                 onChange={handleChange}
-                placeholder={isHi ? "ज़िला दर्ज करें" : "Enter district"}
+                placeholder={isKannada ? "ಜಿಲ್ಲೆಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter district"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -158,13 +158,13 @@ export default function EditProfileScreen() {
             {/* Block */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "ब्लॉक" : "Block"}
+                {isKannada ? "ತಾಲೂಕು" : "Block"}
               </p>
               <input
                 name="block"
                 value={form.block}
                 onChange={handleChange}
-                placeholder={isHi ? "ब्लॉक दर्ज करें" : "Enter block"}
+                placeholder={isKannada ? "ತಾಲೂಕಿನ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter block"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -172,13 +172,13 @@ export default function EditProfileScreen() {
             {/* Village Code */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "गाँव कोड" : "Village Code"}
+                {isKannada ? "ಗ್ರಾಮ ಕೋಡ್" : "Village Code"}
               </p>
               <input
                 name="village_code"
                 value={form.village_code}
                 onChange={handleChange}
-                placeholder={isHi ? "गाँव कोड दर्ज करें" : "Enter code"}
+                placeholder={isKannada ? "ಗ್ರಾಮ ಕೋಡ್ ನಮೂದಿಸಿ" : "Enter code"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -186,14 +186,14 @@ export default function EditProfileScreen() {
             {/* Age */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "आयु" : "Age"}
+                {isKannada ? "ವಯಸ್ಸು" : "Age"}
               </p>
               <input
                 type="number"
                 name="age"
                 value={form.age}
                 onChange={handleChange}
-                placeholder={isHi ? "आयु दर्ज करें" : "Enter age"}
+                placeholder={isKannada ? "ವಯಸ್ಸು ನಮೂದಿಸಿ" : "Enter age"}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
@@ -201,7 +201,7 @@ export default function EditProfileScreen() {
             {/* Gender */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "लिंग" : "Gender"}
+                {isKannada ? "ಲಿಂಗ" : "Gender"}
               </p>
               <select
                 name="gender"
@@ -209,17 +209,17 @@ export default function EditProfileScreen() {
                 onChange={handleChange}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
-                <option value="">{isHi ? "चुनें" : "Select"}</option>
-                <option value="Male">{isHi ? "पुरुष" : "Male"}</option>
-                <option value="Female">{isHi ? "महिला" : "Female"}</option>
-                <option value="Other">{isHi ? "अन्य" : "Other"}</option>
+                <option value="">{isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}</option>
+                <option value="Male">{isKannada ? "ಪುರುಷ" : "Male"}</option>
+                <option value="Female">{isKannada ? "ಮಹಿಳೆ" : "Female"}</option>
+                <option value="Other">{isKannada ? "ಇತರೆ" : "Other"}</option>
               </select>
             </label>
 
             {/* Disability */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "विकलांगता" : "Disability"}
+                {isKannada ? "ಅಂಗವೈಕಲ್ಯ" : "Disability"}
               </p>
               <select
                 name="disability"
@@ -228,23 +228,23 @@ export default function EditProfileScreen() {
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
                 <option value="">
-                  {isHi ? "नहीं / बताना नहीं चाहते"
+                  {isKannada ? "ಇಲ್ಲ / ತಿಳಿಸಲು ಇಚ್ಛಿಸುವುದಿಲ್ಲ"
                     : "None / Prefer not to say"}
                 </option>
                 <option value="locomotor">
-                  {isHi ? "चलने-फिरने में समस्या (Locomotor)" : "Locomotor disability"}
+                  {isKannada ? "ಚಲನೆಗೆ ಸಂಬಂಧಿಸಿದ ಅಂಗವೈಕಲ್ಯ (Locomotor)" : "Locomotor disability"}
                 </option>
                 <option value="visual">
-                  {isHi ? "दृष्टि बाधित (Visual)" : "Visual impairment"}
+                  {isKannada ? "ದೃಷ್ಟಿ ದೋಷ (Visual)" : "Visual impairment"}
                 </option>
                 <option value="hearing">
-                  {isHi ? "श्रवण बाधित (Hearing)" : "Hearing impairment"}
+                  {isKannada ? "ಶ್ರವಣ ದೋಷ (Hearing)" : "Hearing impairment"}
                 </option>
                 <option value="intellectual">
-                  {isHi ? "बौद्धिक विकलांगता" : "Intellectual disability"}
+                  {isKannada ? "ಬೌದ್ಧಿಕ ಅಂಗವೈಕಲ್ಯ" : "Intellectual disability"}
                 </option>
                 <option value="multiple">
-                  {isHi ? "एक से अधिक (Multiple)" : "Multiple disabilities"}
+                  {isKannada ? "ಬಹು ಅಂಗವೈಕಲ್ಯ (Multiple)" : "Multiple disabilities"}
                 </option>
               </select>
             </label>
@@ -252,7 +252,7 @@ export default function EditProfileScreen() {
             {/* Occupation */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "पेशा" : "Occupation"}
+                {isKannada ? "ಉದ್ಯೋಗ" : "Occupation"}
               </p>
               <select
                 name="occupation"
@@ -261,31 +261,31 @@ export default function EditProfileScreen() {
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
                 <option value="">
-                  {isHi ? "चुनें" : "Select"}
+                  {isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}
                 </option>
                 <option value="farmer">
-                  {isHi ? "किसान (Farmer)" : "Farmer"}
+                  {isKannada ? "ರೈತ (Farmer)" : "Farmer"}
                 </option>
                 <option value="student">
-                  {isHi ? "छात्र / छात्रा (Student)" : "Student"}
+                  {isKannada ? "ವಿದ್ಯಾರ್ಥಿ / ವಿದ್ಯಾರ್ಥಿನಿ" : "Student"}
                 </option>
                 <option value="anganwadi">
-                  {isHi ? "आंगनवाड़ी कार्यकर्ता" : "Anganwadi worker"}
+                  {isKannada ? "ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆ" : "Anganwadi worker"}
                 </option>
                 <option value="asha">
-                  {isHi ? "आशा / स्वास्थ्य कार्यकर्ता" : "ASHA worker"}
+                  {isKannada ? "ಆಶಾ / ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತೆ" : "ASHA worker"}
                 </option>
                 <option value="shg_member">
-                  {isHi ? "एसएचजी सदस्य" : "SHG member"}
+                  {isKannada ? "ಸ್ವಸಹಾಯ ಗುಂಪಿನ ಸದಸ್ಯರು" : "SHG member"}
                 </option>
                 <option value="labour">
-                  {isHi ? "दैनिक मज़दूर (Daily wage labour)" : "Daily wage labour"}
+                  {isKannada ? "ದಿನಗೂಲಿ ಕಾರ್ಮಿಕ" : "Daily wage labour"}
                 </option>
                 <option value="homemaker">
-                  {isHi ? "गृहणी (Homemaker)" : "Homemaker"}
+                  {isKannada ? "ಗೃಹಿಣಿ (Homemaker)" : "Homemaker"}
                 </option>
                 <option value="other">
-                  {isHi ? "अन्य (Other)" : "Other"}
+                  {isKannada ? "ಇತರೆ (Other)" : "Other"}
                 </option>
               </select>
             </label>
@@ -293,7 +293,7 @@ export default function EditProfileScreen() {
             {/* Income */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "आय वर्ग" : "Income Bracket"}
+                {isKannada ? "ಆದಾಯ ವರ್ಗ" : "Income Bracket"}
               </p>
               <select
                 name="income_bracket"
@@ -302,19 +302,19 @@ export default function EditProfileScreen() {
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
                 <option value="">
-                  {isHi ? "चुनें" : "Select"}
+                  {isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}
                 </option>
                 <option value="BPL">
-                  {isHi ? "बीपीएल / अंत्योदय (BPL)" : "BPL / Antyodaya"}
+                  {isKannada ? "BPL / ಅಂತ್ಯೋದಯ (BPL)" : "BPL / Antyodaya"}
                 </option>
                 <option value="APL">
-                  {isHi ? "एपीएल (APL)" : "APL"}
+                  {isKannada ? "APL (APL)" : "APL"}
                 </option>
                 <option value="lower_middle">
-                  {isHi ? "निम्न मध्यम वर्ग" : "Lower middle"}
+                  {isKannada ? "ಕೆಳ ಮಧ್ಯಮ ವರ್ಗ" : "Lower middle"}
                 </option>
                 <option value="middle">
-                  {isHi ? "मध्यम वर्ग" : "Middle"}
+                  {isKannada ? "ಮಧ್ಯಮ ವರ್ಗ" : "Middle"}
                 </option>
               </select>
             </label>
@@ -322,7 +322,7 @@ export default function EditProfileScreen() {
             {/* Social Category */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isHi ? "सामाजिक वर्ग" : "Social Category"}
+                {isKannada ? "ಸಾಮಾಜಿಕ ವರ್ಗ" : "Social Category"}
               </p>
               <select
                 name="social_category"
@@ -330,18 +330,18 @@ export default function EditProfileScreen() {
                 onChange={handleChange}
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
-                <option value="">{isHi ? "चुनें" : "Select"}</option>
+                <option value="">{isKannada ? "ಆಯ್ಕೆಮಾಡಿ" : "Select"}</option>
                 <option value="SC">
-                  {isHi ? "अनुसूचित जाति (SC)" : "SC"}
+                  {isKannada ? "ಪರಿಶಿಷ್ಟ ಜಾತಿ (SC)" : "SC"}
                 </option>
                 <option value="ST">
-                  {isHi ? "अनुसूचित जनजाति (ST)" : "ST"}
+                  {isKannada ? "ಪರಿಶಿಷ್ಟ ಪಂಗಡ (ST)" : "ST"}
                 </option>
                 <option value="OBC">
-                  {isHi ? "ओबीसी (OBC)" : "OBC"}
+                  {isKannada ? "OBC (OBC)" : "OBC"}
                 </option>
                 <option value="General">
-                  {isHi ? "सामान्य (General)" : "General"}
+                  {isKannada ? "ಸಾಮಾನ್ಯ (General)" : "General"}
                 </option>
               </select>
             </label>
@@ -350,13 +350,13 @@ export default function EditProfileScreen() {
             <div className="sm:col-span-2">
               <label className="flex flex-col">
                 <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                  {isHi ? "रुचि टैग" : "Interest Tag"}
+                  {isKannada ? "ಆಸಕ್ತಿಯ ವಿಷಯ" : "Interest Tag"}
                 </p>
                 <input
                   name="interest_tag"
                   value={form.interest_tag}
                   onChange={handleChange}
-                  placeholder={isHi ? "किसान, छात्र..." : "farmer, student..."}
+                  placeholder={isKannada ? "ರೈತ, ವಿದ್ಯಾರ್ಥಿ..." : "farmer, student..."}
                   className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
                 />
               </label>
@@ -380,7 +380,7 @@ export default function EditProfileScreen() {
                 onClick={() => navigate(-1)}
                 className="h-12 px-6 rounded-xl border border-gray-400 dark:border-gray-500 text-sm dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
               >
-                {isHi ? "रद्द करें" : "Cancel"}
+                {isKannada ? "ರದ್ದುಮಾಡಿ" : "Cancel"}
               </button>
 
               <button
@@ -389,11 +389,11 @@ export default function EditProfileScreen() {
                 className="h-12 px-6 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90 disabled:opacity-60"
               >
                 {saving
-                  ? isHi
-                    ? "सेव हो रहा है..."
+                  ? isKannada
+                    ? "ಉಳಿಸಲಾಗುತ್ತಿದೆ..."
                     : "Saving..."
-                  : isHi
-                  ? "बदलाव सेव करें"
+                  : isKannada
+                  ? "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ"
                   : "Save Changes"}
               </button>
             </div>

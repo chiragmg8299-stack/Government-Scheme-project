@@ -3,23 +3,25 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const LanguageContext = createContext(null);
 
-// lang: "hi" | "en"
+// lang: "kn" | "en"
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
-    if (typeof window === "undefined") return "hi";
-    return localStorage.getItem("ps_lang") || "hi";
+    if (typeof window === "undefined") return "kn";
+    const saved = localStorage.getItem("ps_lang");
+    return saved === "en" ? "en" : "kn";
   });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       localStorage.setItem("ps_lang", lang);
+      document.documentElement.lang = lang;
     }
   }, [lang]);
 
   const value = {
     lang,
     setLang,
-    isHindi: lang === "hi",
+    isKannada: lang === "kn",
     isEnglish: lang === "en",
   };
 

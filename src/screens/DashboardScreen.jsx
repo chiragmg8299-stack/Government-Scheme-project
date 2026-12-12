@@ -24,6 +24,7 @@ function findScheme(card) {
   const raw =
     card.title ||
     card.name_hi ||
+    card.name_kn ||
     card.name_en ||
     card.scheme_name_hi ||
     card.scheme_name_en ||
@@ -41,12 +42,14 @@ function findScheme(card) {
   for (const s of SCHEMES) {
     const hi = clean(s.name_hi);
     const en = clean(s.name_en);
+    const kn = clean(s.name_kn);
 
     for (const p of parts) {
       if (!p) continue;
 
       if (hi && (p === hi || hi.startsWith(p) || p.startsWith(hi))) return s;
       if (en && (p === en || en.startsWith(p) || p.startsWith(en))) return s;
+      if (kn && (p === kn || kn.startsWith(p) || p.startsWith(kn))) return s;
     }
   }
   return null;
@@ -82,17 +85,16 @@ async function getGoogleImage(keyword) {
 
 function FinderStyleModal({ scheme, lang, onClose }) {
   if (!scheme) return null;
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
-  const t_hi = scheme.name_hi || scheme.scheme_name_hi || scheme.title_hi || "";
   const t_en = scheme.name_en || scheme.scheme_name_en || scheme.title_en || "";
-  const title = isHi ? t_hi || t_en : t_en || t_hi;
-  const sub = isHi ? t_en : t_hi;
+  const title = isKannada ? scheme.name_kn || t_en : t_en || "";
+  const sub = isKannada ? t_en : "";
 
-  const desc_hi =
-    scheme.long_description_hi ||
-    scheme.description_hi ||
-    scheme.short_desc_hi ||
+  const desc_kn =
+    scheme.long_description_kn ||
+    scheme.description_kn ||
+    scheme.short_desc_kn ||
     "";
   const desc_en =
     scheme.long_description_en ||
@@ -130,32 +132,32 @@ function FinderStyleModal({ scheme, lang, onClose }) {
           <p className="text-xs text-gray-400 mt-2">
             {[
               scheme.type?.includes("program")
-                ? isHi
-                  ? "प्रोग्राम"
+                ? isKannada
+                  ? "ಕಾರ್ಯಕ್ರಮ"
                   : "Programme"
-                : isHi
-                ? "योजना"
+                : isKannada
+                ? "ಯೋಜನೆ"
                 : "Scheme",
-              scheme.category,
-              scheme.department,
+              isKannada ? scheme.category_kn : scheme.category_en,
+              isKannada ? scheme.department_kn : scheme.department_en,
             ]
               .filter(Boolean)
               .join(" • ")}
           </p>
         </div>
 
-        {desc_hi && (
+        {isKannada && desc_kn && (
           <div>
             <h3 className="text-xs text-gray-600 dark:text-gray-300 font-semibold">
-              विवरण (Hindi)
+              ವಿವರಣೆ
             </h3>
             <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {desc_hi}
+              {desc_kn}
             </p>
           </div>
         )}
 
-        {desc_en && (
+        {!isKannada && desc_en && (
           <div>
             <h3 className="text-xs text-gray-600 dark:text-gray-300 font-semibold">
               Description (English)
@@ -168,15 +170,28 @@ function FinderStyleModal({ scheme, lang, onClose }) {
 
         <div className="border-t border-gray-300 dark:border-gray-700 pt-3">
           <h3 className="text-xs font-semibold text-gray-500 mb-2">
-            {isHi ? "सभी JSON फ़ील्ड" : "All JSON Fields"}
+            {isKannada ? "ಎಲ್ಲಾ ಮಾಹಿತಿ" : "All JSON Fields"}
           </h3>
 
           <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            {Object.entries(scheme)
-              .filter(([_, v]) => v !== null && v !== "")
+            {[
+              ["name", isKannada ? scheme.name_kn : scheme.name_en],
+              ["description", isKannada ? scheme.description_kn : scheme.description_en],
+              ["category", isKannada ? scheme.category_kn : scheme.category_en],
+              ["department", isKannada ? scheme.department_kn : scheme.department_en],
+              ["eligibility", isKannada ? scheme.eligibility_kn : scheme.eligibility_en],
+              ["benefit", isKannada ? scheme.benefit_kn : scheme.benefit_en],
+              ["apply_process", isKannada ? scheme.apply_process_kn : scheme.apply_process_en],
+              ["source", isKannada ? scheme.source_kn : scheme.source_en],
+              ["apply_link", scheme.apply_link],
+            ].filter(([, v]) => v)
               .map(([k, v]) => (
                 <div key={k}>
-                  <dt className="uppercase text-[10px] text-gray-400">{k}</dt>
+                  <dt className="uppercase text-[10px] text-gray-400">
+                    {isKannada
+                      ? ({ name: "ಹೆಸರು", description: "ವಿವರಣೆ", category: "ವರ್ಗ", department: "ಇಲಾಖೆ", eligibility: "ಅರ್ಹತೆ", benefit: "ಲಾಭ", apply_process: "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ", source: "ಮೂಲ", apply_link: "ಅರ್ಜಿ ಲಿಂಕ್" }[k] || k)
+                      : k}
+                  </dt>
                   <dd className="text-[11px] text-gray-800 dark:text-gray-300 whitespace-pre-line">
                     {String(v)}
                   </dd>
@@ -191,18 +206,18 @@ function FinderStyleModal({ scheme, lang, onClose }) {
 
 /* ---------------------- DEFICIT LABEL ---------------------- */
 
-function deficitLabel(k, isHi) {
+function deficitLabel(k, isKannada) {
   const m = k.toLowerCase();
-  if (isHi) {
-    if (m.includes("road")) return "सड़कें";
-    if (m.includes("health")) return "स्वास्थ्य";
-    if (m.includes("education")) return "शिक्षा";
-    if (m.includes("water")) return "पेयजल";
-    if (m.includes("sanitation")) return "स्वच्छता";
-    if (m.includes("electric")) return "बिजली";
-    if (m.includes("internet")) return "इंटरनेट";
-    if (m.includes("housing")) return "आवास";
-    if (k === "digital") return "डिजिटल";
+  if (isKannada) {
+    if (m.includes("road")) return "ರಸ್ತೆಗಳು";
+    if (m.includes("health")) return "ಆರೋಗ್ಯ";
+    if (m.includes("education")) return "ಶಿಕ್ಷಣ";
+    if (m.includes("water")) return "ಕುಡಿಯುವ ನೀರು";
+    if (m.includes("sanitation")) return "ಸ್ವಚ್ಛತೆ";
+    if (m.includes("electric")) return "ವಿದ್ಯುತ್";
+    if (m.includes("internet")) return "ಇಂಟರ್ನೆಟ್";
+    if (m.includes("housing")) return "ವಸತಿ";
+    if (k === "digital") return "ಡಿಜಿಟಲ್";
     return k;
   }
   return k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -214,7 +229,7 @@ export default function DashboardScreen() {
   const { user, token } = useAuth();
   const { lang } = useLanguage();
   const navigate = useNavigate();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const [schemes, setSchemes] = useState([]);
   const [schemeImages, setSchemeImages] = useState({});
@@ -277,7 +292,7 @@ export default function DashboardScreen() {
   if (!user)
     return (
       <div className="p-6 text-center">
-        {isHi ? "कृपया लॉगिन करें।" : "Please login."}
+        {isKannada ? "ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಆಗಿ." : "Please login."}
       </div>
     );
 
@@ -286,20 +301,20 @@ export default function DashboardScreen() {
       <div className="flex flex-col gap-y-12">
         {/* GREETING */}
         <h1 className="text-4xl font-extrabold tracking-tight">
-          {isHi ? "नमस्ते," : "Namaste,"} {user.full_name || user.username}
+          {isKannada ? "ನಮಸ್ಕಾರ," : "Namaste,"} {user.full_name || user.username}
         </h1>
 
         {/* ---------------------- RECOMMENDED SCHEMES ---------------------- */}
         <section>
           <h2 className="text-2xl font-bold mb-4">
-            {isHi ? "सुझाई गई योजनाएँ" : "Recommended Schemes"}
+            {isKannada ? "ಶಿಫಾರಸು ಮಾಡಿದ ಯೋಜನೆಗಳು" : "Recommended Schemes"}
           </h2>
 
           <div className="flex overflow-x-auto gap-4 pb-3 scrollbar-hide">
             {schemes.length === 0 && (
               <p className="text-gray-500 text-sm">
-                {isHi
-                  ? "अभी कोई योजना उपलब्ध नहीं।"
+                {isKannada
+                  ? "ಈಗ ಯಾವುದೇ ಯೋಜನೆ ಲಭ್ಯವಿಲ್ಲ."
                   : "No recommendations found."}
               </p>
             )}
@@ -307,13 +322,12 @@ export default function DashboardScreen() {
             {/* {schemes.map((s, i) => {
               const full = findScheme(s) || s;
 
-              const title = isHi
-                ? full.name_hi || full.name_en
-                : full.name_en || full.name_hi;
+              const title = isKannada
+                ? full.name_kn || full.name_en
+                : full.name_en || "";
 
               const short =
-                full.description_en ||
-                full.description_hi ||
+                (isKannada ? full.description_kn : full.description_en) ||
                 full.short_desc_en ||
                 full.short_desc_hi ||
                 "";
@@ -352,13 +366,12 @@ export default function DashboardScreen() {
             {schemes.map((s, i) => {
               const full = findScheme(s) || s;
 
-              const title = isHi
-                ? full.name_hi || full.name_en
-                : full.name_en || full.name_hi;
+              const title = isKannada
+                ? full.name_kn || full.name_en
+                : full.name_en || "";
 
               const short =
-                full.description_en ||
-                full.description_hi ||
+                (isKannada ? full.description_kn : full.description_en) ||
                 full.short_desc_en ||
                 full.short_desc_hi ||
                 "";
@@ -394,14 +407,14 @@ export default function DashboardScreen() {
         {/* ---------------------- TRAININGS ---------------------- */}
         <section>
           <h2 className="text-2xl font-bold mb-4">
-            {isHi
-              ? "आपके क्षेत्र में प्रशिक्षण"
+            {isKannada
+              ? "ನಿಮ್ಮ ಪ್ರದೇಶದ ತರಬೇತಿಗಳು"
               : "Upcoming Trainings in Your Area"}
           </h2>
 
           {trainings.length === 0 ? (
             <p className="text-gray-500">
-              {isHi ? "कोई प्रशिक्षण नहीं।" : "No trainings found."}
+              {isKannada ? "ಯಾವುದೇ ತರಬೇತಿ ಲಭ್ಯವಿಲ್ಲ." : "No trainings found."}
             </p>
           ) : (
             <div className="grid gap-3">
@@ -424,15 +437,15 @@ export default function DashboardScreen() {
         {/* ---------------------- VILLAGE INFRA ---------------------- */}
         <section>
           <h2 className="text-2xl font-bold mb-4">
-            {isHi
-              ? "गाँव की आधारभूत सुविधाएँ"
+            {isKannada
+              ? "ಗ್ರಾಮದ ಮೂಲಸೌಕರ್ಯ"
               : "Village Infrastructure Status"}
           </h2>
 
           {!village ? (
             <p className="text-gray-500">
-              {isHi
-                ? "गाँव की जानकारी उपलब्ध नहीं।"
+              {isKannada
+                ? "ಗ್ರಾಮದ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ."
                 : "Village data unavailable."}
             </p>
           ) : (
@@ -442,9 +455,9 @@ export default function DashboardScreen() {
                   key={k}
                   className="p-4 bg-white dark:bg-[#2a2a2a]/60 rounded-2xl shadow-subtle border border-black/10 dark:border-white/10"
                 >
-                  <p className="font-semibold">{deficitLabel(k, isHi)}</p>
+                  <p className="font-semibold">{deficitLabel(k, isKannada)}</p>
                   <p>
-                    {isHi ? "स्कोर" : "Score"}: {v.score.toFixed(2)}
+                    {isKannada ? "ಅಂಕ" : "Score"}: {v.score.toFixed(2)}
                   </p>
                   <p
                     className={
@@ -455,12 +468,12 @@ export default function DashboardScreen() {
                         : "text-green-600 font-bold"
                     }
                   >
-                    {isHi
+                    {isKannada
                       ? v.level === "High"
-                        ? "उच्च कमी"
+                        ? "ಹೆಚ್ಚಿನ ಕೊರತೆ"
                         : v.level === "Medium"
-                        ? "मध्यम कमी"
-                        : "कम कमी"
+                        ? "ಮಧ್ಯಮ ಕೊರತೆ"
+                        : "ಕಡಿಮೆ ಕೊರತೆ"
                       : `${v.level} deficit`}
                   </p>
                 </div>
@@ -488,7 +501,7 @@ export default function DashboardScreen() {
               <span className="material-symbols-outlined text-4xl text-primary">
                 forum
               </span>
-              <p className="font-bold mt-2">{isHi ? "पूछें" : "Ask (Chat)"}</p>
+              <p className="font-bold mt-2">{isKannada ? "ಕೇಳಿ" : "Ask (Chat)"}</p>
             </button>
 
             <button
@@ -499,7 +512,7 @@ export default function DashboardScreen() {
                 search
               </span>
               <p className="font-bold mt-2">
-                {isHi ? "योजनाएँ खोजें" : "Find Schemes"}
+                {isKannada ? "ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ" : "Find Schemes"}
               </p>
             </button>
 
@@ -511,7 +524,7 @@ export default function DashboardScreen() {
                 holiday_village
               </span>
               <p className="font-bold mt-2">
-                {isHi ? "मेरी पंचायत" : "My Panchayat"}
+                {isKannada ? "ನನ್ನ ಪಂಚಾಯತ್" : "My Panchayat"}
               </p>
             </button>
           </div>

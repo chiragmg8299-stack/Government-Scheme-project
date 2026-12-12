@@ -6,7 +6,7 @@ const API_BASE = "http://127.0.0.1:5000";
 
 export default function GramPlanningTool() {
   const { lang } = useLanguage();
-  const isHi = lang === "hi";
+  const isKannada = lang === "kn";
 
   const [districts, setDistricts] = useState([]);
   const [selectedDistrict, setSelectedDistrict] = useState("CHAMPAWAT");
@@ -49,26 +49,26 @@ export default function GramPlanningTool() {
 
   /* Bilingual deficit labels */
   const deficitLabels = {
-    health: isHi ? "स्वास्थ्य" : "Health",
-    education: isHi ? "शिक्षा" : "Education",
-    sanitation: isHi ? "स्वच्छता" : "Sanitation",
-    roads: isHi ? "सड़कें" : "Roads",
-    digital: isHi ? "डिजिटल" : "Digital",
-    electricity: isHi ? "बिजली" : "Electricity",
+    health: isKannada ? "ಆರೋಗ್ಯ" : "Health",
+    education: isKannada ? "ಶಿಕ್ಷಣ" : "Education",
+    sanitation: isKannada ? "ಸ್ವಚ್ಛತೆ" : "Sanitation",
+    roads: isKannada ? "ರಸ್ತೆಗಳು" : "Roads",
+    digital: isKannada ? "ಡಿಜಿಟಲ್" : "Digital",
+    electricity: isKannada ? "ವಿದ್ಯುತ್" : "Electricity",
   };
 
-  const pdiLabel = isHi ? "PDI स्कोर" : "PDI Score";
-  const deficitIndexLabel = isHi ? "कुल कमी सूचकांक" : "Overall Deficit Index";
+  const pdiLabel = isKannada ? "PDI ಅಂಕ" : "PDI Score";
+  const deficitIndexLabel = isKannada ? "ಒಟ್ಟು ಕೊರತೆ ಸೂಚ್ಯಂಕ" : "Overall Deficit Index";
 
-  const pdiExplain = isHi
-    ? "उच्च PDI = बेहतर विकास स्तर। कम PDI वाले गाँवों को प्राथमिकता दें।"
+  const pdiExplain = isKannada
+    ? "ಹೆಚ್ಚಿನ PDI ಎಂದರೆ ಉತ್ತಮ ಅಭಿವೃದ್ಧಿ ಮಟ್ಟ. ಕಡಿಮೆ PDI ಇರುವ ಗ್ರಾಮಗಳಿಗೆ ಆದ್ಯತೆ ನೀಡಿ."
     : "Higher PDI = better overall development. Lower PDI villages need priority.";
 
   const levelLabel = (lvl) => {
-    if (!isHi) return `${lvl} deficit`;
-    if (lvl === "High") return "उच्च कमी";
-    if (lvl === "Medium") return "मध्यम कमी";
-    return "कम कमी";
+    if (!isKannada) return `${lvl} deficit`;
+    if (lvl === "High") return "ಹೆಚ್ಚಿನ ಕೊರತೆ";
+    if (lvl === "Medium") return "ಮಧ್ಯಮ ಕೊರತೆ";
+    return "ಕಡಿಮೆ ಕೊರತೆ";
   };
 
   return (
@@ -83,13 +83,13 @@ export default function GramPlanningTool() {
       "
       >
         <h2 className="text-3xl font-bold mb-3 text-primary">
-          🧠 {isHi ? "स्मार्ट ग्राम प्लानिंग टूल" : "Smart Gram Planning Tool"}
+          🧠 {isKannada ? "ಸ್ಮಾರ್ಟ್ ಗ್ರಾಮ ಯೋಜನಾ ಸಾಧನ" : "Smart Gram Planning Tool"}
         </h2>
 
         <div className="flex gap-3 items-center">
           <div>
             <label className="block text-xs font-medium mb-1">
-              {isHi ? "ज़िला" : "DISTRICT"}
+              {isKannada ? "ಜಿಲ್ಲೆ" : "DISTRICT"}
 
               <select
                 value={selectedDistrict}
@@ -122,7 +122,7 @@ export default function GramPlanningTool() {
         "
         >
           <h3 className="text-sm font-semibold mb-3">
-            {isHi ? "गाँव (कम PDI वाले पहले)" : "Villages (lowest PDI first)"}
+            {isKannada ? "ಗ್ರಾಮಗಳು (ಕಡಿಮೆ PDI ಇರುವವು ಮೊದಲು)" : "Villages (lowest PDI first)"}
           </h3>
 
           <ul className="space-y-3">
@@ -167,7 +167,7 @@ export default function GramPlanningTool() {
                   <div className="text-[11px] text-gray-500">
                     {deficitIndexLabel}:{" "}
                     <div className="text-xs mt-1">
-                      {isHi ? "कुल कमी सूचकांक" : "Overall Deficit Index"}:{" "}
+                      {isKannada ? "ಒಟ್ಟು ಕೊರತೆ ಸೂಚ್ಯಂಕ" : "Overall Deficit Index"}:{" "}
                       <span className="font-semibold">
                         {v.service_deficit_index?.toFixed(2)}
                       </span>
@@ -188,14 +188,14 @@ export default function GramPlanningTool() {
         "
         >
           {loadingDetail && (
-            <p className="text-sm">{isHi ? "लोड हो रहा है…" : "Loading…"}</p>
+            <p className="text-sm">{isKannada ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ…" : "Loading…"}</p>
           )}
 
           {/* No selection */}
           {!loadingDetail && !villageDetail && (
             <p className="text-sm text-gray-500">
-              {isHi
-                ? "विवरण देखने के लिए बाईं ओर से कोई गाँव चुनें।"
+              {isKannada
+                ? "ವಿವರಗಳನ್ನು ನೋಡಲು ಎಡಭಾಗದಿಂದ ಒಂದು ಗ್ರಾಮವನ್ನು ಆಯ್ಕೆಮಾಡಿ."
                 : "Select a village from the left to view details."}
             </p>
           )}
@@ -210,23 +210,23 @@ export default function GramPlanningTool() {
                 </h3>
                 <p className="text-xs text-gray-500">
                   {villageDetail.block_name}, {villageDetail.district_name} •{" "}
-                  {isHi ? "कोड" : "Code"}: {villageDetail.village_code}
+                  {isKannada ? "ಕೋಡ್" : "Code"}: {villageDetail.village_code}
                 </p>
               </div>
 
               {/* PDI SUMMARY */}
               <div className="border rounded-xl p-3 bg-blue-50/30">
                 <p className="font-semibold">
-                  {isHi ? "कुल PDI" : "Overall PDI"}
+                  {isKannada ? "ಒಟ್ಟು PDI" : "Overall PDI"}
                 </p>
                 <p>
-                  {isHi ? "स्कोर" : "Score"}:{" "}
+                  {isKannada ? "ಅಂಕ" : "Score"}:{" "}
                   <span className="font-semibold">
                     {villageDetail.pdi_village?.toFixed(2)}
                   </span>
                   {villageDetail.pdi_grade && (
                     <span className="ml-2 bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-[11px]">
-                      {isHi ? "ग्रेड" : "Grade"}: {villageDetail.pdi_grade}
+                      {isKannada ? "ಗ್ರೇಡ್" : "Grade"}: {villageDetail.pdi_grade}
                     </span>
                   )}
                 </p>
@@ -237,8 +237,8 @@ export default function GramPlanningTool() {
               {villageDetail.themes && (
                 <div>
                   <h4 className="text-xs font-semibold mb-1">
-                    {isHi
-                      ? "थीम-वार स्कोर (0–100)"
+                    {isKannada
+                      ? "ವಿಷಯವಾರು ಅಂಕ (0–100)"
                       : "Theme-wise Scores (0–100)"}
                   </h4>
                   <div className="grid grid-cols-2 gap-2">
@@ -252,12 +252,12 @@ export default function GramPlanningTool() {
                             {key.replace(/_/g, " ")}
                           </p>
                           <p>
-                            {isHi ? "स्कोर" : "Score"}:{" "}
+                            {isKannada ? "ಅಂಕ" : "Score"}:{" "}
                             {value.score?.toFixed(2)}
                           </p>
                           {value.status && (
                             <p className="text-[11px] text-gray-600">
-                              {isHi ? "स्थिति" : "Status"}:{" "}
+                              {isKannada ? "ಸ್ಥಿತಿ" : "Status"}:{" "}
                               <span className="font-semibold">
                                 {value.status}
                               </span>
@@ -273,7 +273,7 @@ export default function GramPlanningTool() {
               {/* DEFICITS */}
               <div>
                 <h4 className="text-xs font-semibold mb-1">
-                  {isHi ? "सेक्टर-वार कमी (0–1)" : "Sector-wise Deficits (0–1)"}
+                  {isKannada ? "ವಲಯವಾರು ಕೊರತೆ (0–1)" : "Sector-wise Deficits (0–1)"}
                 </h4>
 
                 <div className="grid grid-cols-2 gap-3">
@@ -290,7 +290,7 @@ export default function GramPlanningTool() {
                         {deficitLabels[key] || key}
                       </p>
                       <p>
-                        {isHi ? "स्कोर" : "Score"}: {val.score?.toFixed(2)}
+                        {isKannada ? "ಅಂಕ" : "Score"}: {val.score?.toFixed(2)}
                       </p>
 
                       <p
@@ -312,12 +312,12 @@ export default function GramPlanningTool() {
               {/* SUGGESTION SECTION */}
               <div className="border-t pt-3 text-xs">
                 <h4 className="font-semibold mb-1">
-                  {isHi ? "प्राथमिक सुझाव" : "Basic Planning Suggestion"}
+                  {isKannada ? "ಪ್ರಾಥಮಿಕ ಸಲಹೆ" : "Basic Planning Suggestion"}
                 </h4>
 
                 <p className="leading-relaxed">
-                  {isHi
-                    ? "कम PDI और उच्च कमी वाले क्षेत्रों वाले गाँवों को प्राथमिकता दें। उदाहरण: यदि सड़क और स्वास्थ्य में कमी है, तो PHC/CHC तक सड़क कनेक्टिविटी और स्वास्थ्य सुविधाओं को मजबूत करने की योजना बनाएं।"
+                  {isKannada
+                    ? "ಕಡಿಮೆ PDI ಮತ್ತು ಹೆಚ್ಚಿನ ಕೊರತೆ ಇರುವ ಗ್ರಾಮಗಳಿಗೆ ಆದ್ಯತೆ ನೀಡಿ. ಉದಾಹರಣೆಗೆ, ರಸ್ತೆ ಮತ್ತು ಆರೋಗ್ಯ ಸೇವೆಗಳಲ್ಲಿ ಕೊರತೆಯಿದ್ದರೆ PHC/CHCಗೆ ರಸ್ತೆ ಸಂಪರ್ಕ ಹಾಗೂ ಆರೋಗ್ಯ ಸೌಲಭ್ಯಗಳನ್ನು ಬಲಪಡಿಸುವ ಯೋಜನೆ ರೂಪಿಸಿ."
                     : "Prioritize villages with low PDI and sectors showing High deficit. For example, if roads and health sectors are weak, plan for better road connectivity to PHC/CHC and upgrade local health services."}
                 </p>
               </div>
