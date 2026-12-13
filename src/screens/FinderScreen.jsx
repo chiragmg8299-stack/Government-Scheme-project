@@ -548,7 +548,7 @@ export default function FinderScreen() {
         >
           <div className="flex flex-wrap items-end gap-3">
             {/* SEARCH */}
-            <div className="relative flex-1 min-w-[220px]">
+            <div className="relative flex-1 min-w-0 sm:min-w-[220px]">
               <input
                 type="text"
                 value={query}

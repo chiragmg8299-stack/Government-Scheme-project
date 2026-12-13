@@ -730,7 +730,7 @@ export default function ChatScreen() {
   );
 
   // Static two-column grid (left + center)
-  const gridCols = "grid-cols-[260px_1fr]";
+  const gridCols = "grid-cols-1 md:grid-cols-[260px_1fr]";
 
   /* ======================= UI LAYOUT ======================= */
   return (

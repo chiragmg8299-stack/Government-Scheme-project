@@ -89,7 +89,7 @@ export default function RightSidebar() {
   const isKannada = lang === "kn";
 
   return (
-    <div className="fixed top-25 right-10 space-y-5 w-80 z-40">
+    <div className="hidden xl:block fixed top-24 right-10 space-y-5 w-80 z-40">
       
       {/* FINDER CARD */}
       <div

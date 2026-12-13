@@ -163,7 +163,7 @@ function FinderStyleModal({ scheme, lang, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center px-4 mb-20"
+      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
@@ -414,7 +414,7 @@ export default function DashboardScreen() {
     );
 
   return (
-    <div className="p-8 ml-20 mr-20">
+    <div className="p-4 sm:p-6 lg:p-8 lg:mx-20">
       <div className="flex flex-col gap-y-12">
         {/* GREETING */}
         <h1 className="text-4xl font-extrabold tracking-tight">
@@ -505,7 +505,7 @@ export default function DashboardScreen() {
 
         {/* ---------------------- QUICK TOOLS ---------------------- */}
         <section>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <button
               onClick={() => navigate("/chat")}
               className="flex flex-col items-center bg-white dark:bg-[#1E293B] border border-black/10 dark:border-slate-700 p-6 rounded-2xl shadow-subtle hover:shadow-md"
