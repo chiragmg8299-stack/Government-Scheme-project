@@ -35,7 +35,7 @@ BASE_DIR = BACKEND_DIR.parent  # repo root
 
 SCHEMES_PATH = BASE_DIR / "samaj_kalyan_vibhag_clean_typed.json"
 ALT_SCHEMES_PATH = BASE_DIR / "data" / "karnataka_schemes.json"
-DATABASE_PATH = BASE_DIR / "panchayat_sahayika.db"
+DATABASE_PATH = BASE_DIR / "namma_yojana.db"
 
 TTS_OUTPUT_DIR = BASE_DIR / "tts_output"
 TTS_OUTPUT_DIR.mkdir(exist_ok=True)
