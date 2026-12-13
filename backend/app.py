@@ -1,6 +1,8 @@
 # Panchayat-Sahayika Backend (Karnataka Edition with AI Chatbot + SQLite3)
 
 import os
+import re
+import uuid
 import json
 import sqlite3
 import urllib.request
@@ -8,6 +10,7 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional
 from contextlib import asynccontextmanager
 
+import edge_tts
 from pydantic import BaseModel
 from passlib.context import CryptContext
 from jose import JWTError, jwt
@@ -32,7 +35,7 @@ BASE_DIR = BACKEND_DIR.parent  # repo root
 
 SCHEMES_PATH = BASE_DIR / "samaj_kalyan_vibhag_clean_typed.json"
 ALT_SCHEMES_PATH = BASE_DIR / "data" / "karnataka_schemes.json"
-DATABASE_PATH = BASE_DIR / "panchayat_sahayika.db"
+DATABASE_PATH = BASE_DIR / "namma_yojana.db"
 
 TTS_OUTPUT_DIR = BASE_DIR / "tts_output"
 TTS_OUTPUT_DIR.mkdir(exist_ok=True)
@@ -181,6 +184,25 @@ def search_relevant_schemes(query: str, schemes: List[Dict[str, Any]], limit: in
     return [item[1] for item in scored[:limit]] if scored else schemes[:limit]
 
 
+# ================== TTS HELPER (KANNADA & ENGLISH) ==================
+
+async def generate_tts(text: str, ui_lang: str = "en") -> Optional[str]:
+    """Generate MP3 speech in Kannada or Indian English using edge-tts."""
+    try:
+        clean = re.sub(r"<[^>]+>", " ", text or "").strip()
+        clean = re.sub(r"[*#`]", "", clean)
+        if not clean:
+            return None
+        has_kannada = bool(re.search(r"[\u0c80-\u0cff]", clean))
+        voice = "kn-IN-SapnaNeural" if (has_kannada or ui_lang == "kn") else "en-IN-NeerjaNeural"
+        filename = f"{uuid.uuid4().hex}.mp3"
+        await edge_tts.Communicate(clean, voice).save(str(TTS_OUTPUT_DIR / filename))
+        return f"/tts/{filename}"
+    except Exception as e:
+        print("TTS error:", e)
+        return None
+
+
 # ================== AI CHATBOT ENGINE ==================
 
 def generate_ai_reply(
@@ -192,7 +214,7 @@ def generate_ai_reply(
 ) -> str:
     """Calls Gemini or OpenAI-compatible API with Karnataka scheme context."""
     lang_instruction = (
-        "Respond in clear, natural Kannada (ಕನ್ನಡ)."
+        "Respond in clear, natural Kannada (ಕನ್ನಡ) using only pure Kannada words and Kannada script. Never mix in words from any other language."
         if ui_lang == "kn"
         else "Respond in clear, helpful English (with Kannada scheme names where helpful)."
     )
@@ -201,7 +223,7 @@ def generate_ai_reply(
     user_context = f"User profile: {json.dumps(user_meta, ensure_ascii=False)}" if user_meta else ""
 
     system_prompt = (
-        "You are Panchayat Sahayika (ಪಂಚಾಯತ್ ಸಹಾಯಿಕ), an AI assistant helping rural citizens in Karnataka "
+        "You are Namma Yojana (ಪಂಚಾಯತ್ ಸಹಾಯಿಕ), an AI assistant helping rural citizens in Karnataka "
         "discover and apply for Karnataka State and Central Government welfare schemes (like Gruha Lakshmi, "
         "Anna Bhagya, Yuva Nidhi, Shakti, Gruha Jyothi, Raitha Shakti, Basava Vasati, Sandhya Suraksha, Vidyasiri, "
         "AB-ArK, MGNREGA, Bhoomi, and E-Swathu). "
@@ -224,7 +246,7 @@ def generate_ai_reply(
         payload = {
             "system_instruction": {"parts": [{"text": system_prompt}]},
             "contents": contents,
-            "generationConfig": {"temperature": 0.5},
+            "generationConfig": {"temperature": 0.2},
         }
         req = urllib.request.Request(
             url,
@@ -247,7 +269,7 @@ def generate_ai_reply(
         payload = {
             "model": OPENAI_MODEL,
             "messages": messages,
-            "temperature": 0.5,
+            "temperature": 0.2,
         }
         req = urllib.request.Request(
             url,
@@ -283,7 +305,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Panchayat Sahayika - Karnataka", lifespan=lifespan)
+app = FastAPI(title="Namma Yojana - Karnataka", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -292,6 +314,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.mount("/tts", StaticFiles(directory=str(TTS_OUTPUT_DIR)), name="tts")
 
 templates_dir = BACKEND_DIR / "templates"
 static_dir = BACKEND_DIR / "static"
@@ -306,7 +330,7 @@ if static_dir.exists():
 def read_root(request: Request):
     if templates and (templates_dir / "index.html").exists():
         return templates.TemplateResponse("index.html", {"request": request})
-    return HTMLResponse("<h1>Panchayat Sahayika Karnataka Backend is Running</h1><p>Visit <a href='/docs'>/docs</a> to test API endpoints.</p>")
+    return HTMLResponse("<h1>Namma Yojana Karnataka Backend is Running</h1><p>Visit <a href='/docs'>/docs</a> to test API endpoints.</p>")
 
 
 @app.get("/health")
@@ -454,10 +478,10 @@ class AskResponse(BaseModel):
 
 
 @app.post("/ask", response_model=AskResponse)
-def ask(req: AskRequest):
+async def ask(req: AskRequest):
     question = req.question.strip()
     if not question:
-        return AskResponse(response="Please provide a question.", sources=[])
+        return AskResponse(response="Please provide a question.", sources=[], audio_url=None)
 
     all_schemes = load_schemes_data()
     matched = search_relevant_schemes(question, all_schemes, limit=5)
@@ -473,7 +497,8 @@ def ask(req: AskRequest):
     except Exception as e:
         reply = f"AI service error: {str(e)}. Please check your API key configuration."
 
-    return AskResponse(response=reply, sources=matched)
+    audio_url = await generate_tts(reply, req.ui_lang)
+    return AskResponse(response=reply, sources=matched, audio_url=audio_url)
 
 
 @app.post("/voice/ask")

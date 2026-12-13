@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import AppShell from "./components/layout/AppShell.jsx";
-
+import FloatingChatButton from "./components/ui/FloatingChatButton.jsx";
 import HomeScreen from "./screens/HomeScreen.jsx";
 import ChatScreen from "./screens/ChatScreen.jsx";
 import FinderScreen from "./screens/FinderScreen.jsx";
@@ -68,6 +68,7 @@ function App() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <FloatingChatButton />
     </AppShell>
   );
 }

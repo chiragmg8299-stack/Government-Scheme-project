@@ -4,12 +4,16 @@
 
 /* Default (light mode) */
 :root {
-  --primary: #166534;
+  --primary: #135D3B;
+  --saffron: #E86A24;
+  --navy: #1B406B;
 }
 
 /* Dark mode override */
 .dark {
   --primary: #22C55E;
+  --saffron: #F97316;
+  --navy: #60A5FA;
 }
 
 /* Utility shortcut */
@@ -37,15 +41,17 @@
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-}
-
-html, body {
-  height: full;
   overflow-x: hidden;
   overflow-y: auto;
+}
+
+/* Sleek Deep Slate Night Mode */
+html.dark body {
+  background-color: #0F172A;
+  color: #F1F5F9;
 }

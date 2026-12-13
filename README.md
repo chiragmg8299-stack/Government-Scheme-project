@@ -1,433 +1,178 @@
-#  **Panchayat-Sahayika (AI-Powered Rural Governance Assistant - Karnataka)**
+# **Namma Yojana (ನಮ್ಮ ಯೋಜನೆ) — Karnataka Welfare Scheme & AI Assistant Portal**
 
-A multilingual (English + Kannada) AI assistant designed for rural development governance, enabling Gram Panchayats to access Karnataka state government scheme information, analyze village deficits, retrieve government documents, and generate actionable development insights using **FastAPI**, **Qdrant Vector DB**, **Neo4j Knowledge Graph**, **LLMs**, and a modern **React + Tailwind** frontend.
+A bilingual (**English + Kannada**) web portal and AI assistant (**Yojana Mithra / ಯೋಜನಾ ಮಿತ್ರ**) built to help citizens and rural communities in Karnataka discover government welfare schemes, check eligibility, view required documents and submission offices, and get voice-enabled AI guidance.
 
+---
 
-# **Table of Contents**
+## **Table of Contents**
 
 1. [Overview](#overview)
-2. [Features](#features)
-3. [Folder Structure](#folder-structure)
+2. [Key Features](#key-features)
+3. [Project Structure](#project-structure)
 4. [How to Run Locally](#how-to-run-locally)
-5. [Architecture & Design Decisions](#architecture--design-decisions)
-6. [Data Sources & Preprocessing](#data-sources--preprocessing)
-7. [RAG + Knowledge Graph Pipeline](#rag--knowledge-graph-pipeline)
-8. [LLM Reasoning Flow](#llm-reasoning-flow)
-9. [Challenges & Trade-Offs](#challenges--trade-offs)
+5. [Scheme Dataset & Document Readiness](#scheme-dataset--document-readiness)
+6. [API Endpoints](#api-endpoints)
+7. [Roadmap / Coming Soon](#roadmap--coming-soon)
 
 ---
 
-# **Overview**
+## **Overview**
 
-Panchayat-Sahayika is an **AI-powered digital assistant** designed specifically for **rural governance in Karnataka**, helping Gram Panchayat officials, government workers, and citizens to:
+**Namma Yojana** brings Karnataka state welfare schemes and programmes into one accessible, bilingual interface powered by a **React + Vite + Tailwind CSS** frontend and a **FastAPI + SQLite** backend:
 
-* Understand development deficits
-* Discover Karnataka state government schemes
-* Ask questions about rural indicators
-* Receive data-driven recommendations
-* Access extended insights using RAG + LLM reasoning
-
-The system integrates:
-
-* **FastAPI backend**
-* **Qdrant vector embeddings** for semantic search
-* **LLMs (Groq / OpenAI)** for query interpretation
-* **Karnataka Government scheme datasets**
-* **React + Tailwind frontend** for clean interaction
-
-Real-world application:
-
-We tested the prototype in **Bengaluru rural gram panchayats** with **Gram Panchayat officials**, gathering real on-ground feedback about water issues, connectivity problems, and village priorities. Schemes referenced include Gruha Lakshmi, Anna Bhagya, Yuva Nidhi, Shakti, Gruha Jyothi, and others from the Karnataka government 2025 portfolio.
+- **101 Karnataka Schemes & Programmes** stored in `samaj_kalyan_vibhag_clean_typed.json` with English and Kannada fields.
+- **Yojana Mithra AI Chatbot** supporting text and voice queries (`SpeechRecognition` + `edge-tts`) in Kannada and English.
+- **Personalized Recommendations** based on user profile (district, taluk/block, village code, age, gender, occupation, income bracket, and social category).
+- **Document & Submission Guidance** detailing exact documents required and where to submit/verify them (Seva Sindhu, Grama One, Karnataka One, Bangalore One, Nadakacheri, or Taluk offices).
 
 ---
 
-# **Features**
+## **Key Features**
 
-### 🔹 **Multilingual Query Support**
-
-Ask in English or Kannada → system automatically interprets meaning. Both `en` and `kn` language fields supported in scheme data.
-
-### 🔹 **Data-Driven Rural Insights**
-
-System analyzes infrastructure deficits (roads, water, health, education).
-
-### 🔹 **Government Scheme Retrieval**
-
-Users can ask:
-
-> "Bengaluru grameenakke paani yojana kelasa hogalu?"
-
-### 🔹 **Qdrant-Powered Semantic Search**
-
-Retrieves relevant paragraphs, government documents, schemes, and datasets.
-
-### 🔹 **Knowledge Graph Reasoning**
-
-Graph nodes:
-
-* Development Themes
-* Government Schemes
-* Panchayat Needs
-* Infrastructure deficits
-
-Relationships enrich LLM outputs.
-
-### 🔹 **Real-Time AI Responses**
-
-LLM synthesizes scheme suggestions, cluster insights, and action strategies.
-
-### 🔹 **Frontend With Clean UI**
-
-Built with React + Tailwind for lightweight rural-friendly UX.
+- **Bilingual Interface (English ↔ ಕನ್ನಡ):** Instant language switching across navigation, dashboards, scheme modals, and AI chat responses.
+- **Schemes & Programmes Finder (`FinderScreen.jsx`):**
+  - Search across scheme names, descriptions, eligibility, benefits, and required documents.
+  - Filter by **Type** (Scheme / Programme), **Main Category** (with broad Agriculture/Farmer grouping), and **Department**.
+  - Structured modal displaying Eligibility, Benefits, **Documents Required** checklist, **Where to Submit Documents**, and clickable **Official Website / Apply** links.
+- **Yojana Mithra Chatbot (`ChatScreen.jsx`):**
+  - Interactive Kannada & English AI responses with underlined headings, bullet points, and clickable scheme source cards.
+  - Voice input (`kn-IN` / `en-IN`) and audio playback via `edge-tts` (with browser TTS fallback).
+  - Persistent chat history in `localStorage` for logged-in users (guest sessions are not stored).
+- **Personalized Dashboard (`DashboardScreen.jsx`):** Profile-matched scheme recommendations and quick access to local governance tools.
+- **Light & Night Modes:** Warm Cream / Forest Green / Saffron light theme (`#FDF8EC`, `#135D3B`, `#E86A24`) and Deep Slate night mode (`#0F172A`, `#1E293B`).
 
 ---
 
-#  **Folder Structure**
+## **Project Structure**
 
-```
-Panchayat-Sahayika/
-
+```text
+Government-Scheme-project/
 ├── backend/
-│   ├── data/                     # Scheme texts, rural indicators, reference docs
-│   ├── qdrant_data/              # Preprocessed embeddings or vector payloads
-│   ├── services/                 # RAG, embeddings, KG, query handlers
-│   ├── utils/                    # Helper functions, preprocessors
-│   ├── app.py                    # FastAPI entry (Karnataka schemes)
-│   ├── requirements.txt
-│   └── backend/main.py removed (Uttarakhand training finder)
-
+│   ├── services/
+│   │   ├── answer.py                         # Response generation & LLM integration
+│   │   ├── search.py                         # Scheme search & matching
+│   │   └── text_utils.py                     # Text cleaning & formatting helpers
+│   ├── utils/
+│   │   └── nlp_normalize.py                  # Query normalization
+│   ├── app.py                                # FastAPI entry point (auth, schemes, chat, voice TTS)
+│   ├── samaj_kalyan_vibhag_clean_typed.json  # Backend scheme dataset (101 entries)
+│   ├── requirements.txt                      # Python dependencies
+│   └── .env                                  # Local API keys & config (do not commit)
+│
 ├── public/
-
+│   ├── namma-yojana-hero.jpg                 # Home page hero illustration
+│   └── vite.svg
+│
 ├── src/
-│   ├── components/               # Chat UI, cards, loaders
-│   ├── pages/                    # Main dashboard, chat page
-│   ├── styles/                   # Tailwind configs
-│   └── utils/                    # Frontend helpers
-
-├── index.html
+│   ├── auth/
+│   │   └── useAuth.jsx                       # Authentication & user profile context
+│   ├── components/
+│   │   ├── layout/                           # AppShell, HeaderMain, Sidebars
+│   │   └── ui/                               # AnswerCard, FloatingChatButton, LanguageToggle, etc.
+│   ├── context/
+│   │   └── LanguageContext.jsx               # Global English / Kannada state
+│   ├── data/
+│   │   └── samaj_kalyan_vibhag_clean_typed.json  # Frontend scheme dataset (101 entries)
+│   ├── hooks/
+│   │   └── useTheme.jsx                      # Light / Deep Slate dark mode toggle
+│   ├── screens/
+│   │   ├── HomeScreen.jsx                    # Landing page & hero section
+│   │   ├── DashboardScreen.jsx               # Personalized scheme recommendations
+│   │   ├── FinderScreen.jsx                  # Schemes & Programmes Finder + detail modal
+│   │   ├── ChatScreen.jsx                    # Yojana Mithra AI & voice chat
+│   │   ├── LoginScreen.jsx / RegisterScreen.jsx / EditProfileScreen.jsx
+│   │   ├── MyPanchayatScreen.jsx
+│   │   └── TrainingFinderScreen.jsx          # Coming Soon
+│   ├── utils/
+│   │   └── chatStorage.js
+│   ├── gram_tool.jsx                         # Smart Gram Planning Tool (Coming Soon)
+│   ├── App.jsx
+│   └── index.css
+│
+├── tts_output/                               # Generated edge-tts MP3 audio files
+├── namma_yojana.db                           # Local SQLite database (users & active_tokens)
+├── tailwind.config.cjs                       # Tailwind theme (Light & Deep Slate Dark)
+├── postcss.config.cjs
+├── vite.config.js
 ├── package.json
-├── tailwind.config.js
 └── README.md
 ```
 
 ---
 
-# **How to Run Locally**
+## **How to Run Locally**
 
----
+### **1. Backend Setup (FastAPI)**
 
-## **1️⃣ Backend Setup**
-
-### Install dependencies
+Activate your Python virtual environment and install dependencies:
 
 ```bash
 cd backend
 pip install -r requirements.txt
 ```
 
-### Environment Variables
+Create `backend/.env` with your API keys (keep this file untracked in Git):
 
-Create `.env`:
-
-```
-# --- Qdrant Vector DB ---
-QDRANT_URL=your_qdrant_url
-QDRANT_API_KEY=your_qdrant_key
-EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
-
-# --- LLM Keys ---
-GROQ_API_KEY=your_groq_api
-OPENAI_API_KEY=your_openai_api
-
-# --- (Optional) Model Settings ---
-MODEL_NAME=llama-3-8b
-TEMPERATURE=0.2
+```env
+GROQ_API_KEY=your_groq_api_key
+OPENAI_API_KEY=your_openai_api_key
 ```
 
-### Run Backend
+Run the backend server (port `8000`):
 
 ```bash
-uvicorn app:app --reload
+uvicorn app:app --host 0.0.0.0 --port 8000 --reload
 ```
 
----
+### **2. Frontend Setup (React + Vite)**
 
-## **2️⃣ Frontend Setup**
+In a separate terminal at the project root:
 
 ```bash
-cd frontend
-npm install
-npm run dev
+yarn install
+yarn dev
 ```
 
-Set `.env`:
+Open in your browser:
 
-```
-VITE_API_BASE_URL=http://127.0.0.1:8000
-```
-
-App opens at:
-
-```
+```text
 http://localhost:5173
 ```
 
 ---
 
-# **Architecture & Design Decisions**
+## **Scheme Dataset & Document Readiness**
 
-### ✔ **FastAPI**
+`samaj_kalyan_vibhag_clean_typed.json` contains **101 Karnataka schemes and programmes**, including flagship guarantees and departmental welfare schemes:
 
-Lightweight, modular, async-ready.
+- **Gruha Lakshmi** — ₹2,000/month DBT to women heads of households
+- **Anna Bhagya** — Food security & ration card assistance for BPL/AAY families
+- **Gruha Jyothi** — Free domestic electricity up to 200 units
+- **Yuva Nidhi** — Monthly unemployment allowance for graduates and diploma holders
+- **Shakti** — Zero-fare travel for women in Karnataka RTC ordinary/express buses
+- **Agriculture, Education & Welfare** — Ganga Kalyana, Krishi/Raitha schemes, Vidyasiri, Sandhya Suraksha, Widow & Disability Pensions, Housing, and Self-Employment/Corporation subsidies
 
-### ✔ **Qdrant Vector Search**
-
-To store embeddings for:
-
-* schemes
-* documents
-* development indicators
-
-### ✔ **Neo4j Knowledge Graph**
-
-Captures structured relationships between:
-
-* Themes
-* Schemes
-* Infrastructure deficits
-* Gram Panchayat needs
-
-### ✔ **Karnataka Scheme Data Integration**
-
-Uses `public/samaj_kalyan_vibhag_clean_typed.json` to serve ~6 flagship Karnataka schemes including Gruha Lakshmi, Anna Bhagya, Yuva Nidhi, Shakti, Gruha Jyothi, and others from the Karnataka Government 2025 portfolio.
-
-### ✔ **LLM Reasoning Layer**
-
-Groq → Fast inference
-OpenAI → fallback + improved quality
+Each scheme record includes bilingual fields (`_en` and `_kn`) for name, category, department, description, eligibility, benefit, application process, `documents_required_en/kn`, `document_submission_en/kn`, and `apply_link`.
 
 ---
 
-# 🔷 **Mermaid System Diagram**
+## **API Endpoints**
 
-```mermaid
-flowchart TD
+| Endpoint | Method | Description |
+|---|---|---|
+| `/health` | `GET` | Backend health check and scheme count |
+| `/schemes` | `GET` | List/search Karnataka schemes (`?q=`) |
+| `/ask` | `POST` | Yojana Mithra AI response with scheme context, sources, and TTS audio URL |
+| `/voice/ask` | `POST` | Audio upload endpoint for voice queries |
+| `/auth/register` | `POST` | Register a new user with profile metadata |
+| `/auth/login` | `POST` | Authenticate user and issue token |
+| `/me` | `GET` / `PUT` | Fetch or update user profile |
 
-A[User Query<br>English/Kannada] --> B[Frontend Chat UI]
-
-B --> C[FastAPI Backend]
-
-C --> D[Preprocessing<br>Language Detection, Normalization]
-
-D --> E[Qdrant Semantic Search]
-
-D --> F[Neo4j Knowledge Graph]
-
-H --> I[LLM Reasoning Layer<br>Groq / OpenAI]
-
-I --> B
-```
+**User Profile Fields (`namma_yojana.db` → `users`):** `username`, `full_name`, `district`, `block`, `village_code`, `age`, `gender`, `interest_tag`, `disability`, `occupation`, `income_bracket`, `social_category`.
 
 ---
 
-# **Data Sources & Preprocessing**
+## **Roadmap / Coming Soon**
 
-### **1. Karnataka Government Schemes Dataset**
-
-File: `public/samaj_kalyan_vibhag_clean_typed.json`
-
-Contains ~6 flagship Karnataka schemes with fields: `type`, `name_hi`, `name_en`, `category`, `description_hi`, `description_en`, `department`, `eligibility`, `benefit`, `apply_process`, `language [en/kn]`, `source`, `apply_link`, `type_hi`, `type_reason`.
-
-Flagship schemes include:
-
-* **Gruha Lakshmi** - Financial assistance to women heads of families
-* **Anna Bhagya** - Free rice distribution to BPL families
-* **Yuva Nidhi** - Unemployment allowance for graduates/diploma holders
-* **Shakti** - Women's safety and self-respect initiative
-* **Gruha Jyothi** - Free electricity up to 200 units
-* **Raitha Shakti** - Agricultural support
-* **Basava Vasati** - Housing scheme
-* **Sandhya Suraksha** - Widow pension
-* **Vidyasiri** - Education assistance
-* **AB-ArK** - Anna Bhagya plus ration card
-* **MGNREGA** - Rural employment guarantee
-* **Bhoomi** - Land records
-* **E-Swathu** - Transport services
-
-Source: "Karnataka Government 2025"
-
-### **2. Preprocessing Steps**
-
-* Text cleaning
-* Stopword handling
-* Semantic chunking
-* Embedding generation
-* KG node + edge creation
-
----
-
-# **RAG Pipeline**
-
-### **1. Query Understanding**
-
-* Detect language (English/Kannada)
-* Identify keywords (water, roads, health, education)
-
-### **2. Semantic Retrieval (Qdrant)**
-
-Returns top N relevant chunks.
-
-### **3. LLM Synthesis**
-
-LLM merges:
-
-* semantic context
-* graph knowledge
-* scheme details
-
-To generate a final actionable recommendation.
-
-Example:
-
-> "Bengaluru grameenakke paani ki dikkat hudgide. Kya sujhavu hudgide?"
-
-LLM Output includes:
-
-* identified deficits
-* related schemes like Gruha Jyothi, Anna Bhagya
-* local insights
-* actionable steps
-
----
-
-# **LLM Reasoning Flow**
-
-```text
-User Query → Parse Intent → Retrieve Relevant Schemes → Expand using Knowledge Graph → LLM synthesis → Final Recommendation
-```
-
-Example:
-
-> "Bengaluru grameenakke paani yojana kelasa hogalu?"
-
-LLM Output includes:
-
-* identified deficits from analysis
-* related schemes with eligibility and benefits
-* application process via Seva Sindhu, Grama One, Bapuji Seva Kendra, Nadakacheri, or Gram Panchayat
-* required documents
-* actionable steps
-
----
-
-# **Challenges & Trade-Offs**
-
-### **1. Limited rural datasets available**
-
-Solution: Hand-curated Karnataka government schemes dataset with multilingual support.
-
-### **2. Qdrant memory constraints**
-
-Trade-off: Store compact MiniLM embeddings.
-
-### **3. Neo4j sync delays**
-
-Trade-off: Skip KG rebuild on every startup to save memory.
-
-### **4. English and Kannada queries vary widely**
-
-Trade-off: Simple rules + embeddings instead of a dedicated NLU model.
-
-### **5. Edge cases in village names**
-
-Solution: fuzzy matching + manual correction list.
-
----
-
-# **Scheme Data Format**
-
-Each scheme record has the following fields:
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `type` | string | Scheme category/type |
-| `name_hi` | string | Scheme name in Hindi (devanagari) |
-| `name_en` | string | Scheme name in English |
-| `category` | string | Scheme category (welfare, agriculture, housing, etc.) |
-| `description_hi` | string | Description in Hindi |
-| `description_en` | string | Description in English |
-| `department` | string | Implementing department |
-| `eligibility` | string | Eligibility criteria |
-| `benefit` | string | Benefit amount/type |
-| `apply_process` | string | Application process steps |
-| `language` | array[string] | Language tags, e.g., `["en"]` or `["en", "kn"]` |
-| `source` | string | Source of the scheme data, e.g., "Karnataka Government 2025" |
-| `apply_link` | string | URL to apply (e.g., sevasindhu.karnataka.gov.in) |
-| `type_hi` | string | Type name in Hindi |
-| `type_reason` | string | Type reason/category explanation |
-
-Both English and Kannada (`kn`) language support is built-in. Scheme names and descriptions are provided in both languages where available.
-
----
-
-# **Karnataka Districts & Talukas (for reference)**
-
-Districts: Bengaluru Urban, Bengaluru Rural, Mysuru, Belagavi, Kalaburagi, Hubballi-Dharwad, Mangaluru, Vijayapura, Tumakuru, Chikkaballapur, Shivamogga, Davanagere, Kalaburagi, Chamarajanagar, Uttar Kannada, Kolar, Kodagu, Mandya, Ramnagara, Hassan, Dakshina Kannada
-
-Talukas: Varies by district (e.g., Bengaluru North, Bengaluru South, Mysuru taluk, Belagavi taluk, etc.)
-
-Application endpoints support filtering by district and taluk, and the frontend dynamically populates these from the Karnataka dataset.
-
----
-
-# **Available API Endpoints (Karnataka)**
-
-| Endpoint | Description |
-|----------|-------------|
-| `GET /health` | Returns status, state=Karnataka, scheme count, AI configured |
-| `GET /schemes` | List all Karnataka schemes, optional `q` query param for search |
-| `POST /ask` | Ask a question, gets AI reply with matching Karnataka schemes as context |
-| `POST /voice/ask` | Voice input (currently disabled, type instead) |
-| `POST /auth/register` | Register a new user |
-| `POST /auth/login` | Login to get JWT token |
-| `GET /me` | Get current user profile |
-| `PUT /me` | Update user profile (district, block/taluk, village, etc.) |
-
-User profile fields: district, block (taluk), village_code, age, gender, interest_tag, disability, occupation, income_bracket, social_category.
-
----
-
-# **Frontend Features**
-
-* Language toggle: English ↔ Kannada
-* Scheme search and filter by category/district/taluk
-* Scheme cards with name, category, benefit, and source pill
-* Chat interface with AI-powered scheme recommendations
-* Application process guidance via Seva Sindhu, Grama One, Bapuji Seva Kendra, Nadakacheri, Gram Panchayat
-* Sample prompts in the chat: "What schemes am I eligible for?", "Tell me about Gruha Lakshmi", "How to apply for Anna Bhagya in Kannada"
-
----
-
-# **Language Support**
-
-The system supports both English (`en`) and Kannada (`kn`) languages:
-
-* UI text can be displayed in either language
-* Scheme names and descriptions are bilingual (name_hi/name_en, description_hi/description_en)
-* AI responses are generated in the user's selected language
-* Language preference stored per-user in the database
-* Both `["en"]` and `["en", "kn"]` language tag formats supported
-
----
-
-# **Karnataka-Specific Application Flow**
-
-1. **User registers/logs in** with username/password
-2. **User selects language** (English or Kannada)
-3. **User can browse schemes** via `/schemes` endpoint or search
-4. **User can ask the AI chatbot** via `/ask` endpoint about schemes
-5. **AI provides replies** referencing Karnataka schemes with eligibility, benefits, and application steps
-6. **Application methods** include: Seva Sindhu (sevasindhu.karnataka.gov.in), Grama One, Bapuji Seva Kendra, Nadakacheri, or nearest Gram Panchayat office
-7. **User profile** stores district, taluk, village, and preferences for personalized scheme recommendations
-
----
+- **Smart Gram Planning Tool (`src/gram_tool.jsx`)** — Village infrastructure deficit analysis (Coming Soon)
+- **Panchayat Training Finder (`src/screens/TrainingFinderScreen.jsx`)** — Panchayat capacity-building & training schedule lookup (Coming Soon)

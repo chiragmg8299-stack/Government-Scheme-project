@@ -91,7 +91,7 @@ export default function HeaderMain() {
 
           <div>
             <h2 className="text-lg font-bold tracking-tight group-hover:text-primary transition-colors">
-              {isKannada ? "ಪಂಚಾಯತ್ ಸಹಾಯಿಕೆ" : "Panchayat Sahayika"}
+              {isKannada ? "ನಮ್ಮ ಯೋಜನೆ" : "Namma Yojana"}
             </h2>
 
             <p className="text-xs text-text-light/70 dark:text-text-dark/60">
