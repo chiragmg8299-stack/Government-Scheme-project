@@ -16,8 +16,31 @@ const STORAGE_KEY_BASE = "ps_chats_v1";
 const WELCOME_MESSAGE = {
   from: "bot",
   type: "text",
-  text: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಪಂಚಾಯತ್ ಸಹಾಯಕಿ. ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕೇಳಬಹುದು.",
+  text: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಯೋಜನಾ ಮಿತ್ರ. ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕೇಳಬಹುದು.",
 };
+
+const GREETING_SET = new Set([
+  "hi",
+  "hii",
+  "hello",
+  "hlo",
+  "helo",
+  "hey",
+  "namaste",
+  "namaskara",
+  "ಹಲೋ",
+  "ನಮಸ್ಕಾರ",
+  "ಹಾಯ್",
+]);
+
+function isGreeting(txt) {
+  return GREETING_SET.has(
+    String(txt || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[!.,?]+$/g, "")
+  );
+}
 
 function createNewChat() {
   return {
@@ -28,30 +51,112 @@ function createNewChat() {
   };
 }
 
+function formatBotHtml(raw) {
+  if (!raw) return "";
+  const str = String(raw);
+  // If backend already returned HTML tags, keep as-is
+  if (/<(p|ul|ol|li|div|strong|br|h[1-4])\b/i.test(str)) return str;
+
+  const inlineBold = (line, underline = true) =>
+    line.replace(
+      /\*\*([^*]+)\*\*/g,
+      underline
+        ? '<strong class="font-semibold underline decoration-[#135D3B]/50 dark:decoration-emerald-400/60 underline-offset-2">$1</strong>'
+        : '<strong class="font-semibold">$1</strong>'
+    );
+
+  const lines = str.split("\n");
+  const out = [];
+  let inList = false;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      if (inList) {
+        out.push("</ul>");
+        inList = false;
+      }
+      continue;
+    }
+
+    if (/^(\*|-|•)\s+/.test(line)) {
+      if (!inList) {
+        out.push(
+          '<ul class="list-disc pl-5 space-y-1.5 my-1.5 marker:text-[#135D3B] dark:marker:text-emerald-400">'
+        );
+        inList = true;
+      }
+      out.push(`<li>${inlineBold(line.replace(/^(\*|-|•)\s+/, ""), true)}</li>`);
+      continue;
+    }
+
+    if (inList) {
+      out.push("</ul>");
+      inList = false;
+    }
+
+    if (/^#{1,4}\s+/.test(line)) {
+      out.push(
+        `<p class="font-bold text-[#135D3B] dark:text-emerald-400 underline decoration-[#135D3B]/60 dark:decoration-emerald-400/60 underline-offset-4 mt-2.5 mb-1">${inlineBold(
+          line.replace(/^#{1,4}\s+/, ""),
+          false
+        )}</p>`
+      );
+    } else if (/^([0-9]+|[೦-೯]+)\.\s+/.test(line)) {
+      out.push(
+        `<p class="font-bold text-[#1B406B] dark:text-sky-300 underline decoration-[#E86A24]/60 dark:decoration-orange-400/70 underline-offset-4 mt-3 mb-1">${inlineBold(
+          line,
+          false
+        )}</p>`
+      );
+    } else if (/^\*\*[^*]+\*\*:?$/.test(line)) {
+      out.push(
+        `<p class="font-bold text-[#135D3B] dark:text-emerald-400 underline decoration-[#135D3B]/60 dark:decoration-emerald-400/60 underline-offset-4 mt-2.5 mb-1">${line.replace(
+          /\*\*/g,
+          ""
+        )}</p>`
+      );
+    } else {
+      out.push(`<p class="leading-relaxed mb-1">${inlineBold(line, true)}</p>`);
+    }
+  }
+
+  if (inList) out.push("</ul>");
+  return out.join("");
+}
+
 /* --------------------- Scheme Details Modal --------------------- */
 function SchemeDetailsModal({ scheme, onClose, lang }) {
   if (!scheme) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/40 z-40 flex items-center justify-center px-4">
-      <div className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl">
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 flex items-center justify-center px-4">
+      <div className="relative bg-white dark:bg-[#1E293B] text-gray-900 dark:text-slate-100 border border-gray-200 dark:border-slate-700 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl">
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 text-2xl text-gray-400 hover:text-gray-600"
+          className="absolute right-4 top-4 text-2xl text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
         >
           ✕
         </button>
 
         <h2 className="text-xl font-bold mb-1">
-          {lang === "kn" ? scheme.name_kn || scheme.name_en : scheme.name_en || scheme.name_hi}
+          {lang === "kn"
+            ? scheme.name_kn || scheme.name_en
+            : scheme.name_en || scheme.name_hi}
         </h2>
         {scheme.name_en && (
-          <p className="text-sm text-gray-600 mb-2">{scheme.name_en}</p>
+          <p className="text-sm text-gray-600 dark:text-slate-400 mb-2">
+            {scheme.name_en}
+          </p>
         )}
 
-        <p className="text-xs text-gray-500 mb-4">
-          {scheme.category ? (lang === "kn" ? scheme.category_kn : scheme.category_en) + " • " : ""}
-          {lang === "kn" ? scheme.department_kn || "" : scheme.department_en || ""}
+        <p className="text-xs text-gray-500 dark:text-slate-400 mb-4">
+          {scheme.category
+            ? (lang === "kn" ? scheme.category_kn : scheme.category_en) + " • "
+            : ""}
+          {lang === "kn"
+            ? scheme.department_kn || ""
+            : scheme.department_en || ""}
         </p>
 
         {lang === "kn" && scheme.description_kn && (
@@ -63,7 +168,7 @@ function SchemeDetailsModal({ scheme, onClose, lang }) {
           </div>
         )}
         {lang === "en" && scheme.description_en && (
-          <div>
+          <div className="mb-3">
             <h3 className="font-semibold text-sm mb-1">
               Description (English)
             </h3>
@@ -74,20 +179,36 @@ function SchemeDetailsModal({ scheme, onClose, lang }) {
         )}
         {(lang === "kn" ? scheme.eligibility_kn : scheme.eligibility_en) && (
           <div className="mb-3">
-            <h3 className="font-semibold text-sm mb-1">{lang === "kn" ? "ಅರ್ಹತೆ" : "Eligibility"}</h3>
-            <p className="text-sm whitespace-pre-line">{lang === "kn" ? scheme.eligibility_kn : scheme.eligibility_en}</p>
+            <h3 className="font-semibold text-sm mb-1">
+              {lang === "kn" ? "ಅರ್ಹತೆ" : "Eligibility"}
+            </h3>
+            <p className="text-sm whitespace-pre-line">
+              {lang === "kn" ? scheme.eligibility_kn : scheme.eligibility_en}
+            </p>
           </div>
         )}
         {(lang === "kn" ? scheme.benefit_kn : scheme.benefit_en) && (
           <div className="mb-3">
-            <h3 className="font-semibold text-sm mb-1">{lang === "kn" ? "ಲಾಭ" : "Benefit"}</h3>
-            <p className="text-sm whitespace-pre-line">{lang === "kn" ? scheme.benefit_kn : scheme.benefit_en}</p>
+            <h3 className="font-semibold text-sm mb-1">
+              {lang === "kn" ? "ಲಾಭ" : "Benefit"}
+            </h3>
+            <p className="text-sm whitespace-pre-line">
+              {lang === "kn" ? scheme.benefit_kn : scheme.benefit_en}
+            </p>
           </div>
         )}
-        {(lang === "kn" ? scheme.apply_process_kn : scheme.apply_process_en) && (
+        {(lang === "kn"
+          ? scheme.apply_process_kn
+          : scheme.apply_process_en) && (
           <div>
-            <h3 className="font-semibold text-sm mb-1">{lang === "kn" ? "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ" : "How to apply"}</h3>
-            <p className="text-sm whitespace-pre-line">{lang === "kn" ? scheme.apply_process_kn : scheme.apply_process_en}</p>
+            <h3 className="font-semibold text-sm mb-1">
+              {lang === "kn" ? "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ" : "How to apply"}
+            </h3>
+            <p className="text-sm whitespace-pre-line">
+              {lang === "kn"
+                ? scheme.apply_process_kn
+                : scheme.apply_process_en}
+            </p>
           </div>
         )}
       </div>
@@ -101,8 +222,9 @@ export default function ChatScreen() {
   const { user } = useAuth();
   const { lang } = useLanguage();
   const isKannada = lang === "kn";
+  const isLoggedIn = Boolean(user?.username);
 
-  const storageKey = user?.username
+  const storageKey = isLoggedIn
     ? `${STORAGE_KEY_BASE}_${user.username}`
     : `${STORAGE_KEY_BASE}_guest`;
 
@@ -171,7 +293,12 @@ export default function ChatScreen() {
         const en = String(s.name_en || "").toLowerCase();
         const kn = String(s.name_kn || "").toLowerCase();
         return (
-          hi === norm || en === norm || kn === norm || hi.includes(norm) || en.includes(norm) || kn.includes(norm)
+          hi === norm ||
+          en === norm ||
+          kn === norm ||
+          hi.includes(norm) ||
+          en.includes(norm) ||
+          kn.includes(norm)
         );
       }) || null
     );
@@ -193,14 +320,32 @@ export default function ChatScreen() {
 
   /* --------------------- Load chats on mount --------------------- */
   useEffect(() => {
+    if (!isLoggedIn) {
+      try {
+        localStorage.removeItem(`${STORAGE_KEY_BASE}_guest`);
+      } catch (_) {}
+      const first = createNewChat();
+      setChats([first]);
+      setActiveChatId(first.id);
+      return;
+    }
+
     try {
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
-        const loaded = Array.isArray(parsed.chats) ? parsed.chats : [];
+        const loaded = (Array.isArray(parsed.chats) ? parsed.chats : []).filter(
+          (c) =>
+            Array.isArray(c.messages) &&
+            c.messages.some((m) => m.from === "user")
+        );
         if (loaded.length > 0) {
           setChats(loaded);
-          setActiveChatId(parsed.activeChatId || loaded[0].id);
+          const lastChat = loaded[loaded.length - 1];
+          const validActive = loaded.some((c) => c.id === parsed.activeChatId)
+            ? parsed.activeChatId
+            : lastChat.id;
+          setActiveChatId(validActive);
           return;
         }
       }
@@ -211,17 +356,34 @@ export default function ChatScreen() {
     const first = createNewChat();
     setChats([first]);
     setActiveChatId(first.id);
-  }, [storageKey]);
+  }, [storageKey, isLoggedIn]);
 
   /* --------------------- Persist chats --------------------- */
   useEffect(() => {
-    if (!chats.length) return;
+    if (!isLoggedIn || !chats.length) return;
+
+    const realChats = chats.filter(
+      (c) =>
+        Array.isArray(c.messages) && c.messages.some((m) => m.from === "user")
+    );
+
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ chats, activeChatId }));
+      if (realChats.length === 0) {
+        localStorage.removeItem(storageKey);
+        return;
+      }
+      const savedActiveId = realChats.some((c) => c.id === activeChatId)
+        ? activeChatId
+        : realChats[realChats.length - 1].id;
+
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify({ chats: realChats, activeChatId: savedActiveId })
+      );
     } catch (err) {
       console.error("Failed to save chats:", err);
     }
-  }, [chats, activeChatId, storageKey]);
+  }, [chats, activeChatId, storageKey, isLoggedIn]);
 
   /* --------------------- Voice: Speak answer --------------------- */
   function handleSpeak(msgKey, msg) {
@@ -355,7 +517,7 @@ export default function ChatScreen() {
       }
 
       const recognition = new SpeechRecognition();
-      recognition.lang = "kn-IN";
+      recognition.lang = isKannada ? "kn-IN" : "en-IN";
       recognition.interimResults = false;
 
       recognition.onstart = () => setListening(true);
@@ -454,7 +616,8 @@ export default function ChatScreen() {
           ? {
               ...chat,
               title:
-                chat.title === "New chat"
+                chat.title === "New chat" ||
+                (isGreeting(chat.title) && !isGreeting(question))
                   ? question.length > 30
                     ? question.slice(0, 30) + "..."
                     : question
@@ -567,39 +730,12 @@ export default function ChatScreen() {
   );
 
   // Static two-column grid (left + center)
-  const gridCols = "grid-cols-[260px_1fr]";
+  const gridCols = "grid-cols-1 md:grid-cols-[260px_1fr]";
 
   /* ======================= UI LAYOUT ======================= */
   return (
     <>
       <div className="flex h-screen w-full flex-col bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark overflow-hidden">
-        {/* ========= FIXED HEADER ========= */}
-        {/* <header className="flex h-16 shrink-0 items-center justify-between border-b border-black/10 dark:border-white/10 px-4 bg-background-light dark:bg-background-dark">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => navigate(-1)}
-              className="flex items-center justify-center size-8 rounded-full hover:bg-black/5 dark:hover:bg-white/5"
-            >
-              <span className="material-symbols-outlined text-2xl">
-                arrow_back
-              </span>
-            </button>
-            <div className="flex size-9 items-center justify-center rounded-full bg-primary text-white font-bold text-lg">
-              S
-            </div>
-            <h1 className="text-lg font-bold">Panchayat Sahayika (Demo)</h1>
-          </div> */}
-        {/* <div className="flex items-center gap-4"> */}
-        {/* App language pill (from global context) */}
-        {/* <button className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary/10 dark:bg-primary/20 text-primary dark:text-green-300 text-sm font-bold">
-              <span>{isKannada ? "ಕನ್ನಡ" : "English"}</span>
-            </button> */}
-        {/* Simple avatar from username initial */}
-        {/* <div className="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-              {(user?.username || "U").charAt(0).toUpperCase()}
-            </div>
-        </header> */}
-
         {/* ================= MAIN CONTENT GRID ================= */}
         <main
           className={`grid flex-1 overflow-hidden ${gridCols} gap-x-4 transition-[grid-template-columns] duration-200`}
@@ -723,7 +859,7 @@ export default function ChatScreen() {
             {/* Chat Header (conversation title + bot language toggle) */}
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-black/10 dark:border-white/10 px-4">
               <h2 className="font-semibold truncate">
-                {activeChat?.title || "Panchayat Sahayika"}
+                {activeChat?.title || "Yojana Mithra"}
               </h2>
               <div className="flex items-center gap-2 text-xs">
                 <button
@@ -783,28 +919,27 @@ export default function ChatScreen() {
                 if (msg.type === "answer+cards") {
                   return (
                     <div key={msgKey} className="flex items-end gap-3">
-                      {/* Bot avatar */}
                       <div className="size-9 shrink-0 rounded-full bg-primary/20 flex items-center justify-center">
                         <div className="size-6 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold">
-                          S
+                          Y
                         </div>
                       </div>
 
                       <div className="flex w-full flex-col items-start gap-1">
                         <p className="text-xs text-text-subtle-light dark:text-text-subtle-dark">
-                          Sahayika Bot
+                          Yojana Mithra
                         </p>
 
-                        {/* Little text bubble if any intro text */}
                         {msg.text && (
-                          <p className="rounded-2xl rounded-bl-lg bg-bot-bubble-light dark:bg-bot-bubble-dark px-4 py-2.5 text-base text-text-light dark:text-text-dark whitespace-pre-line">
-                            <span
-                              dangerouslySetInnerHTML={{ __html: msg.text }}
+                          <div className="rounded-2xl rounded-bl-lg bg-bot-bubble-light dark:bg-bot-bubble-dark px-4 py-2.5 text-base text-text-light dark:text-text-dark">
+                            <div
+                              dangerouslySetInnerHTML={{
+                                __html: formatBotHtml(msg.text),
+                              }}
                             />
-                          </p>
+                          </div>
                         )}
 
-                        {/* Main AnswerCard like in reference */}
                         <div className="mt-2 w-full max-w-xl">
                           <AnswerCard>
                             <div className="flex items-center justify-end gap-1 border-b border-black/10 dark:border-white/10 px-3 py-1.5">
@@ -820,8 +955,7 @@ export default function ChatScreen() {
                                   <span className="material-symbols-outlined text-base">
                                     volume_up
                                   </span>
-                                )
-                              }
+                                )}
                               </button>
                               <button
                                 onClick={() => handleCopy(msgKey, msg)}
@@ -838,7 +972,6 @@ export default function ChatScreen() {
                               )}
                             </div>
 
-                            {/* Cards from backend (scheme tiles) */}
                             <div className="p-4 space-y-2">
                               {msg.cards?.map((c, i) => {
                                 const label = c.title_hi || c.title;
@@ -867,11 +1000,13 @@ export default function ChatScreen() {
                         </div>
                       </div>
 
-                      {/* Source pills */}
                       {msg.sources?.length > 0 && (
                         <div className="mt-2 flex flex-wrap gap-2">
                           {msg.sources.map((s, i) => {
-                            const label = lang === "kn" ? s.name_kn || s.name_en : s.name_en || s.name_hi;
+                            const label =
+                              lang === "kn"
+                                ? s.name_kn || s.name_en
+                                : s.name_en || s.name_hi;
                             const hasData = findScheme(label);
                             if (!hasData) return null;
                             return (
@@ -896,13 +1031,13 @@ export default function ChatScreen() {
                     <div key={msgKey} className="flex items-end gap-3">
                       <div className="size-9 shrink-0 rounded-full bg-primary/20 flex items-center justify-center">
                         <div className="size-6 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold">
-                          S
+                          Y
                         </div>
                       </div>
 
                       <div className="flex w-full flex-col items-start gap-1">
                         <p className="text-xs text-text-subtle-light dark:text-text-subtle-dark">
-                          Sahayika Bot
+                          Yojana Mithra
                         </p>
 
                         <AnswerCard>
@@ -919,8 +1054,7 @@ export default function ChatScreen() {
                                 <span className="material-symbols-outlined text-base">
                                   volume_up
                                 </span>
-                              )
-                            }
+                              )}
                             </button>
                             <button
                               onClick={() => handleCopy(msgKey, msg)}
@@ -938,14 +1072,19 @@ export default function ChatScreen() {
                           </div>
 
                           <div
-                            className="p-4 text-sm leading-relaxed whitespace-pre-line text-text-light dark:text-text-dark"
-                            dangerouslySetInnerHTML={{ __html: msg.text }}
+                            className="p-4 text-sm leading-relaxed text-text-light dark:text-slate-100"
+                            dangerouslySetInnerHTML={{
+                              __html: formatBotHtml(msg.text),
+                            }}
                           />
 
                           {msg.sources?.length > 0 && (
                             <div className="border-t border-black/10 dark:border-white/10 px-4 py-3 flex flex-wrap gap-2">
                               {msg.sources.map((s, i) => {
-                                const label = lang === "kn" ? s.name_kn || s.name_en : s.name_en || s.name_hi;
+                                const label =
+                                  lang === "kn"
+                                    ? s.name_kn || s.name_en
+                                    : s.name_en || s.name_hi;
                                 const hasData = findScheme(label);
                                 if (!hasData) return null;
                                 return (
@@ -971,12 +1110,12 @@ export default function ChatScreen() {
                   <div key={msgKey} className="flex items-end gap-3">
                     <div className="size-9 shrink-0 rounded-full bg-primary/20 flex items-center justify-center">
                       <div className="size-6 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold">
-                        S
+                        Y
                       </div>
                     </div>
                     <div className="flex w-full flex-col items-start gap-1">
                       <p className="text-xs text-text-subtle-light dark:text-text-subtle-dark">
-                        Sahayika Bot
+                        Yojana Mithra
                       </p>
                       <p className="rounded-2xl rounded-bl-lg bg-bot-bubble-light dark:bg-bot-bubble-dark px-4 py-2.5 text-base text-text-light dark:text-text-dark">
                         {msg.text}
@@ -987,7 +1126,7 @@ export default function ChatScreen() {
               })}
 
               {loading && (
-                <div className="flex items-center gap-2 text-xs text-gray-600">
+                <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-slate-300">
                   <div className="size-6 rounded-full border-2 border-primary border-t-transparent animate-spin" />
                   <span>{isKannada ? "ಯೋಚಿಸುತ್ತಿದೆ..." : "Thinking…"}</span>
                 </div>
@@ -1009,8 +1148,7 @@ export default function ChatScreen() {
                     <span className="material-symbols-outlined text-text-subtle-light dark:text-text-subtle-dark">
                       mic
                     </span>
-                  )
-                  }
+                  )}
                 </button>
 
                 <textarea
@@ -1040,8 +1178,11 @@ export default function ChatScreen() {
                 </button>
               </div>
               {listening && (
-                <div className="mt-1 text-[11px] text-green-700">
-                  🎙️ {isKannada ? "ನಿಮ್ಮ ಮಾತನ್ನು ಕೇಳುತ್ತಿದ್ದೇನೆ..." : "I'm listening..."}
+                <div className="mt-1 text-[11px] text-green-700 dark:text-emerald-400">
+                  🎙️{" "}
+                  {isKannada
+                    ? "ನಿಮ್ಮ ಮಾತನ್ನು ಕೇಳುತ್ತಿದ್ದೇನೆ..."
+                    : "I'm listening..."}
                 </div>
               )}
             </div>

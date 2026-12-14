@@ -1,11 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import {
-  EyeIcon,
-  GlobeAltIcon,
-  UserGroupIcon,
-} from "@heroicons/react/24/outline";
 import { useLanguage } from "../context/LanguageContext.jsx";
-import img from '../assets/panchayati-raj.png';
 
 export default function HomeScreen() {
   const navigate = useNavigate();
@@ -22,23 +16,16 @@ export default function HomeScreen() {
         <div className="flex flex-col gap-10 md:flex-row md:items-center">
 
           {/* LEFT SIDE TEXT */}
-          <div className="flex w-full flex-col gap-6 md:w-1/2 animate-fadeIn">
+          <div className="flex w-full flex-col gap-6 md:w-[45%] animate-fadeIn">
             <div className="flex flex-col gap-2 text-left">
-
               <h1 className="text-4xl md:text-5xl font-black leading-tight tracking-tight">
                 {isKannada ? (
                   <>
-                    ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಪಂಚಾಯತ್ ಸಹಾಯಕಿ. <br />
-                    {/* <span className="text-primary dark:text-primary/80">
-                      Namaste! I am your Panchayat Sahayika.
-                    </span> */}
+                    ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಯೋಜನಾ ಮಿತ್ರ. <br />
                   </>
                 ) : (
                   <>
-                    Namaste! I am your Panchayat Sahayika. <br />
-                    {/* <span className="text-primary dark:text-primary/80">
-                      Your trusted village information guide.
-                    </span> */}
+                    Namaste! I am your Yojana Mithra. <br />
                   </>
                 )}
               </h1>
@@ -48,7 +35,6 @@ export default function HomeScreen() {
                   ? "ಗ್ರಾಮದ ಯೋಜನೆಗಳು, ಸೇವೆಗಳು ಮತ್ತು ಸೌಲಭ್ಯಗಳ ಮಾಹಿತಿಯನ್ನು ಸುಲಭವಾಗಿ ತಿಳಿಯಲು — ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮೂಲಗಳಿಂದ ನೇರವಾಗಿ ಮಾಹಿತಿ ನೀಡುವ ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ಡಿಜಿಟಲ್ ಸಹಾಯಕಿ."
                   : "Your simple and trustworthy digital companion to understand village schemes, services, and facilities—direct from official government sources."}
               </h2>
-
             </div>
 
             {/* CTA BUTTONS */}
@@ -85,17 +71,13 @@ export default function HomeScreen() {
           </div>
 
           {/* RIGHT SIDE IMAGE */}
-    <div className="w-full md:w-1/2">
-      <div
-        className="
-          aspect-square ml-20 w-2/3 rounded-2xl bg-cover bg-center bg-no-repeat shadow-soft
-          transform transition-all duration-300
-        "
-        style={{
-          backgroundImage: `url(${img})`,
-        }}
-      />
-    </div>
+          <div className="w-full md:w-[55%]">
+            <img
+              src="/namma-yojana-hero.jpg"
+              alt="Namma Yojana"
+              className="w-full h-auto rounded-3xl shadow-soft object-cover transition-all duration-300"
+            />
+          </div>
         </div>
 
         {/* ---------------------------------------------------

@@ -2,42 +2,37 @@
 module.exports = {
   darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
-
   theme: {
     extend: {
       colors: {
-        primary: "#166534",
+        primary: {
+          DEFAULT: "#135D3B",
+          light: "#135D3B",
+          dark: "#22C55E",
+        },
+        saffron: "#E86A24",
+        navy: "#1B406B",
 
         // Light mode
-        "background-light": "#FEF6EF",
-        "text-light": "#333333",
+        "background-light": "#FDF8EC",
         "card-light": "#FFFFFF",
-        "border-light": "#E0E0E0",
+        "bot-bubble-light": "#F0FDF4",
+        "text-light": "#1B2A38",
+        "text-subtle-light": "#64748B",
+        "border-light": "#E6DEC8",
 
-        // Dark mode
-        "background-dark": "#122018",
-        "text-dark": "#E0E0E0",
-        "card-dark": "#1A2C21",
-        "border-dark": "#3A4D41",
+        // Sleek Deep Slate Night Mode
+        "background-dark": "#0F172A",
+        "card-dark": "#1E293B",
+        "bot-bubble-dark": "#1E293B",
+        "text-dark": "#F1F5F9",
+        "text-subtle-dark": "#94A3B8",
+        "border-dark": "#334155",
       },
-
       fontFamily: {
-        display: ["Public Sans", "Noto Sans Devanagari", "sans-serif"],
-      },
-
-      borderRadius: {
-        DEFAULT: "0.5rem",
-        lg: "1rem",
-        xl: "1.5rem",
-        "2xl": "2rem",
-        full: "9999px",
-      },
-
-      boxShadow: {
-        soft: "0 4px 12px 0 rgba(0, 0, 0, 0.05)",
+        display: ["Public Sans", "Noto Sans Devanagari", "Noto Sans Kannada", "sans-serif"],
       },
     },
   },
-
   plugins: [],
 };

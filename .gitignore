@@ -87,3 +87,7 @@ tts_output/
 
 .env
 *.env
+
+backend/.env
+*.db
+tts_output/

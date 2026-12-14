@@ -5,6 +5,8 @@ import RightSidebar from "../components/layout/RightSidebar.jsx";
 
 import SCHEMES from "../data/samaj_kalyan_vibhag_clean_typed.json";
 
+const ALL_SCHEMES = Array.isArray(SCHEMES) ? SCHEMES : SCHEMES?.schemes || [];
+
 /* ---------------------------------------------------
    TYPE NORMALIZATION
 --------------------------------------------------- */
@@ -77,6 +79,15 @@ function countByType(list) {
   return { scheme, programme };
 }
 
+function formatUrl(url) {
+  if (!url) return "";
+  const trimmed = String(url).trim();
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+}
+
 /* ---------------------------------------------------
    MAIN SCREEN
 --------------------------------------------------- */
@@ -90,46 +101,100 @@ export default function FinderScreen() {
   const [serviceType, setServiceType] = useState("");
   const [selectedScheme, setSelectedScheme] = useState(null);
 
-  /* ---------- Categories & Departments ---------- */
+  /* ---------- Grouped Main Categories & Departments ---------- */
   const { categories, departments } = useMemo(() => {
-    const cats = new Set();
+    const catMap = new Map();
     const deps = new Set();
 
-    SCHEMES.forEach((s) => {
-      if (s.category) cats.add(String(s.category).trim());
+    ALL_SCHEMES.forEach((s) => {
+      const rawEn = String(s.category_en || s.category || "").trim();
+      if (rawEn) {
+        const mainEn = rawEn.split("/")[0].trim();
+        const key = mainEn.toLowerCase();
+        if (!catMap.has(key)) {
+          const rawKn = String(s.category_kn || "").trim();
+          const mainKn = rawKn ? rawKn.split("/")[0].trim() : mainEn;
+          catMap.set(key, {
+            value: key,
+            labelEn: mainEn.charAt(0).toUpperCase() + mainEn.slice(1),
+            labelKn: mainKn,
+          });
+        }
+      }
+
       if (s.department) deps.add(String(s.department).trim());
     });
 
     return {
-      categories: [...cats].sort(),
+      categories: [...catMap.values()].sort((a, b) =>
+        a.labelEn.localeCompare(b.labelEn)
+      ),
       departments: [...deps].sort(),
     };
   }, []);
 
-  const typeCounts = useMemo(() => countByType(SCHEMES), []);
+  const typeCounts = useMemo(() => countByType(ALL_SCHEMES), []);
 
   /* ---------- FILTERED RESULTS ---------- */
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
 
-    return SCHEMES.filter((s) => {
-      const matchQuery = !q
-        ? true
-        : [s.name_hi, s.name_en, s.name_kn, s.description_hi, s.description_en,
-            s.description_kn, s.eligibility_kn, s.benefit_kn,
-            s.apply_process_kn, s.category_kn, s.department_kn,
-            s.category_en, s.department_en, s.eligibility_en,
-            s.benefit_en, s.apply_process_en]
-            .filter(Boolean)
-            .some((t) => t.toLowerCase().includes(q));
+    return ALL_SCHEMES.filter((s) => {
+      const searchableBlob = [
+        s.name_hi,
+        s.name_en,
+        s.name_kn,
+        s.description_hi,
+        s.description_en,
+        s.description_kn,
+        s.eligibility_kn,
+        s.benefit_kn,
+        s.apply_process_kn,
+        s.category,
+        s.category_kn,
+        s.department_kn,
+        s.category_en,
+        s.department,
+        s.department_en,
+        s.eligibility_en,
+        s.benefit_en,
+        s.apply_process_en,
+        Array.isArray(s.documents_required_en)
+          ? s.documents_required_en.join(" ")
+          : s.documents_required_en,
+        Array.isArray(s.documents_required_kn)
+          ? s.documents_required_kn.join(" ")
+          : s.documents_required_kn,
+        s.document_submission_en,
+        s.document_submission_kn,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
 
-      const cat = s.category || "";
+      const matchQuery = !q ? true : searchableBlob.includes(q);
+
+      const catBlob = [s.category_en, s.category, s.name_en, s.department_en]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      const matchCategory = !category
+        ? true
+        : category === "agriculture"
+        ? catBlob.includes("agri") ||
+          catBlob.includes("farmer") ||
+          catBlob.includes("krishi") ||
+          catBlob.includes("horticulture") ||
+          catBlob.includes("irrigation")
+        : (s.category_en || s.category || "").toLowerCase().includes(category);
+
       const dept = s.department || "";
       const t = normalizeType(s);
 
       return (
         matchQuery &&
-        (!category || category === cat) &&
+        matchCategory &&
         (!department || department === dept) &&
         (!serviceType || t === serviceType)
       );
@@ -146,8 +211,14 @@ export default function FinderScreen() {
     setServiceType("");
   };
 
+  const selectedCategoryLabel = useMemo(() => {
+    if (!category) return "";
+    const found = categories.find((c) => c.value === category);
+    return found ? (isKannada ? found.labelKn : found.labelEn) : category;
+  }, [category, categories, isKannada]);
+
   /* ---------------------------------------------------
-     MODAL CONTENT — ALL JSON FIELDS INCLUDED
+     MODAL CONTENT — CLEAN STRUCTURED SINGLE VIEW (ALL JSON DETAILS)
   --------------------------------------------------- */
   const renderDetailsModal = (scheme) => {
     if (!scheme) return null;
@@ -162,16 +233,92 @@ export default function FinderScreen() {
       : t_en || t_hi || "Unnamed Scheme";
     const sub = isKannada ? t_en : "";
 
-    const desc_kn =
-      scheme.long_description_kn ||
-      scheme.description_kn ||
-      scheme.short_desc_kn ||
-      "";
-    const desc_en =
-      scheme.long_description_en ||
-      scheme.description_en ||
-      scheme.short_desc_en ||
-      "";
+    const descText = isKannada
+      ? scheme.long_description_kn ||
+        scheme.description_kn ||
+        scheme.short_desc_kn ||
+        ""
+      : scheme.long_description_en ||
+        scheme.description_en ||
+        scheme.short_desc_en ||
+        "";
+
+    const eligText = isKannada
+      ? scheme.eligibility_kn || scheme.eligibility || scheme.eligibility_en
+      : scheme.eligibility_en || scheme.eligibility || scheme.eligibility_kn;
+
+    const benefitText = isKannada
+      ? scheme.benefit_kn || scheme.benefit || scheme.benefit_en
+      : scheme.benefit_en || scheme.benefit || scheme.benefit_kn;
+
+    const applyText = isKannada
+      ? scheme.apply_process_kn ||
+        scheme.apply_process ||
+        scheme.apply_process_en
+      : scheme.apply_process_en ||
+        scheme.apply_process ||
+        scheme.apply_process_kn;
+
+    const docsRaw = isKannada
+      ? scheme.documents_required_kn || scheme.documents_required_en || []
+      : scheme.documents_required_en || scheme.documents_required_kn || [];
+    const docsList = Array.isArray(docsRaw)
+      ? docsRaw
+      : String(docsRaw)
+          .split("\n")
+          .map((d) => d.trim())
+          .filter(Boolean);
+
+    const submissionText = isKannada
+      ? scheme.document_submission_kn || scheme.document_submission_en || ""
+      : scheme.document_submission_en || scheme.document_submission_kn || "";
+
+    const sourceText = isKannada
+      ? scheme.source_kn || scheme.source || scheme.source_en
+      : scheme.source_en || scheme.source || scheme.source_kn;
+
+    const applyUrl = formatUrl(scheme.apply_link);
+
+    const alreadyShownBases = new Set([
+      "id",
+      "type",
+      "name",
+      "scheme_name",
+      "title",
+      "description",
+      "long_description",
+      "short_desc",
+      "category",
+      "department",
+      "eligibility",
+      "benefit",
+      "apply_process",
+      "documents_required",
+      "document_submission",
+      "source",
+      "apply_link",
+    ]);
+
+    const extraFieldMap = new Map();
+    Object.entries(scheme).forEach(([rawKey, val]) => {
+      if (!val || (Array.isArray(val) && val.length === 0)) return;
+      if (rawKey.endsWith("_hi")) return;
+
+      const base = rawKey.replace(/_(en|kn)$/, "");
+      if (alreadyShownBases.has(base)) return;
+
+      const isKnKey = rawKey.endsWith("_kn");
+      const isEnKey = rawKey.endsWith("_en");
+      const existing = extraFieldMap.get(base);
+
+      if (!existing) {
+        extraFieldMap.set(base, val);
+      } else if ((isKannada && isKnKey) || (!isKannada && isEnKey)) {
+        extraFieldMap.set(base, val);
+      }
+    });
+
+    const extraFields = [...extraFieldMap.entries()];
 
     return (
       <div
@@ -184,7 +331,8 @@ export default function FinderScreen() {
           overflow-y-auto
         "
       >
-        <div className="flex items-start justify-between">
+        {/* HEADER */}
+        <div className="flex items-start justify-between border-b border-gray-200 dark:border-gray-700 pb-4">
           <div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">
               {title}
@@ -216,94 +364,153 @@ export default function FinderScreen() {
           </button>
         </div>
 
-        {/* HI Description */}
-        {isKannada && desc_kn && (
-          <div>
-            <h3 className="text-xs text-gray-600 dark:text-gray-300 font-semibold">
-              ವಿವರಣೆ
+        {/* DESCRIPTION */}
+        {descText && (
+          <div className="rounded-2xl bg-gray-50 dark:bg-[#1f1f1f] border border-gray-200 dark:border-gray-700 p-4 space-y-1">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-[#135D3B] dark:text-green-400">
+              {isKannada ? "ವಿವರಣೆ" : "Description"}
             </h3>
             <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {desc_kn}
+              {descText}
             </p>
           </div>
         )}
 
-        {/* EN Description */}
-        {!isKannada && desc_en && (
-          <div>
-            <h3 className="text-xs text-gray-600 dark:text-gray-300 font-semibold">
-              Description (English)
+        {/* DETAILED ELIGIBILITY */}
+        {eligText && (
+          <div className="rounded-2xl bg-[#FDF8EC] dark:bg-[#1f1f1f] border border-[#E6DEC8] dark:border-gray-700 p-4 space-y-2">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-[#1B406B] dark:text-blue-300">
+              {isKannada ? "ಅರ್ಹತಾ ಮಾನದಂಡಗಳು" : "Detailed Eligibility Criteria"}
             </h3>
-            <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {desc_en}
+            <ul className="list-disc pl-5 text-sm text-gray-800 dark:text-gray-200 space-y-1">
+              <li>{eligText}</li>
+              <li>
+                {isKannada
+                  ? "ಅರ್ಜಿದಾರರು ಕರ್ನಾಟಕ ರಾಜ್ಯದ ನಿವಾಸಿಯಾಗಿರಬೇಕು."
+                  : "Applicant must be a resident of Karnataka."}
+              </li>
+              {(isKannada ? scheme.category_kn : scheme.category_en) && (
+                <li>
+                  {isKannada ? "ಸಂಬಂಧಿತ ವರ್ಗ: " : "Applicable Category: "}
+                  {isKannada ? scheme.category_kn : scheme.category_en}
+                </li>
+              )}
+              {(isKannada ? scheme.department_kn : scheme.department_en) && (
+                <li>
+                  {isKannada ? "ಪರಿಶೀಲಿಸುವ ಇಲಾಖೆ: " : "Implementing Department: "}
+                  {isKannada ? scheme.department_kn : scheme.department_en}
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
+
+        {/* BENEFIT & APPLY PROCESS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {benefitText && (
+            <div className="rounded-2xl bg-emerald-50/60 dark:bg-[#1f1f1f] border border-emerald-200/70 dark:border-gray-700 p-4 space-y-1">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-[#135D3B] dark:text-green-400">
+                {isKannada ? "ಲಾಭ" : "Benefit"}
+              </h3>
+              <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
+                {benefitText}
+              </p>
+            </div>
+          )}
+
+          {applyText && (
+            <div className="rounded-2xl bg-blue-50/50 dark:bg-[#1f1f1f] border border-blue-200/70 dark:border-gray-700 p-4 space-y-1">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-[#1B406B] dark:text-blue-300">
+                {isKannada ? "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ" : "Apply Process"}
+              </h3>
+              <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
+                {applyText}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* DOCUMENTS REQUIRED */}
+        {docsList.length > 0 && (
+          <div className="rounded-2xl bg-white dark:bg-[#1f1f1f] border border-[#E6DEC8] dark:border-gray-700 p-4 space-y-2">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-[#135D3B] dark:text-green-400">
+              {isKannada ? "ಅಗತ್ಯ ದಾಖಲೆಗಳು" : "Documents Required"}
+            </h3>
+            <ul className="list-disc pl-5 text-sm text-gray-800 dark:text-gray-200 space-y-1.5">
+              {docsList.map((doc, idx) => (
+                <li key={idx} className="leading-relaxed">
+                  {doc}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* WHERE TO SUBMIT DOCUMENTS */}
+        {submissionText && (
+          <div className="rounded-2xl bg-orange-50/70 dark:bg-[#1f1f1f] border border-[#E86A24]/30 dark:border-orange-500/30 p-4 space-y-1.5">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-[#E86A24] dark:text-orange-400">
+              {isKannada
+                ? "ದಾಖಲೆಗಳನ್ನು ಎಲ್ಲಿ ಸಲ್ಲಿಸಬೇಕು (ಆನ್‌ಲೈನ್ ಅರ್ಜಿಯ ನಂತರ / ಪರಿಶೀಲನೆ)"
+                : "Where to Submit Documents (After Online Application / Verification)"}
+            </h3>
+            <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line leading-relaxed">
+              {submissionText}
             </p>
           </div>
         )}
 
-        {(isKannada ? scheme.eligibility_kn : scheme.eligibility_en) && (
-          <div>
-            <h3 className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-              {isKannada ? "ಅರ್ಹತೆ" : "Eligibility"}
+        {/* ANY EXTRA JSON FIELDS */}
+        {extraFields.length > 0 && (
+          <div className="rounded-2xl bg-gray-50 dark:bg-[#1f1f1f] border border-gray-200 dark:border-gray-700 p-4 space-y-2">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-gray-600 dark:text-gray-300">
+              {isKannada ? "ಹೆಚ್ಚುವರಿ ವಿವರಗಳು" : "Additional Details"}
             </h3>
-            <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {isKannada ? scheme.eligibility_kn : scheme.eligibility_en}
-            </p>
-          </div>
-        )}
-
-        {(isKannada ? scheme.benefit_kn : scheme.benefit_en) && (
-          <div>
-            <h3 className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-              {isKannada ? "ಲಾಭ" : "Benefit"}
-            </h3>
-            <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {isKannada ? scheme.benefit_kn : scheme.benefit_en}
-            </p>
-          </div>
-        )}
-
-        {(isKannada ? scheme.apply_process_kn : scheme.apply_process_en) && (
-          <div>
-            <h3 className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-              {isKannada ? "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ" : "Apply Process"}
-            </h3>
-            <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
-              {isKannada ? scheme.apply_process_kn : scheme.apply_process_en}
-            </p>
-          </div>
-        )}
-
-        {/* All JSON fields */}
-        <div className="border-t border-gray-300 dark:border-gray-700 pt-3">
-          <h3 className="text-xs font-semibold text-gray-600 mb-2">
-            {isKannada ? "ಎಲ್ಲಾ ಮಾಹಿತಿ" : "All JSON Fields"}
-          </h3>
-
-          <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            {[
-              ["name", isKannada ? scheme.name_kn : scheme.name_en],
-              ["description", isKannada ? scheme.description_kn : scheme.description_en],
-              ["category", isKannada ? scheme.category_kn : scheme.category_en],
-              ["department", isKannada ? scheme.department_kn : scheme.department_en],
-              ["eligibility", isKannada ? scheme.eligibility_kn : scheme.eligibility_en],
-              ["benefit", isKannada ? scheme.benefit_kn : scheme.benefit_en],
-              ["apply_process", isKannada ? scheme.apply_process_kn : scheme.apply_process_en],
-              ["source", isKannada ? scheme.source_kn : scheme.source_en],
-              ["apply_link", scheme.apply_link],
-            ].filter(([, value]) => value)
-              .map(([k, v]) => (
+            <dl className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {extraFields.map(([k, v]) => (
                 <div key={k}>
                   <dt className="uppercase text-[10px] text-gray-400">
-                    {isKannada
-                      ? ({ name: "ಹೆಸರು", description: "ವಿವರಣೆ", category: "ವರ್ಗ", department: "ಇಲಾಖೆ", eligibility: "ಅರ್ಹತೆ", benefit: "ಲಾಭ", apply_process: "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ", source: "ಮೂಲ", apply_link: "ಅರ್ಜಿ ಲಿಂಕ್" }[k] || k)
-                      : k}
+                    {k.replace(/_/g, " ")}
                   </dt>
-                  <dd className="text-[11px] text-gray-700 dark:text-gray-300 whitespace-pre-line">
-                    {String(v)}
+                  <dd className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-line">
+                    {Array.isArray(v) ? v.join(", ") : String(v)}
                   </dd>
                 </div>
               ))}
-          </dl>
+            </dl>
+          </div>
+        )}
+
+        {/* FOOTER: OFFICIAL WEBSITE BUTTON + SOURCE */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-200 dark:border-gray-700">
+          {applyUrl ? (
+            <a
+              href={applyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                inline-flex items-center gap-2 px-6 py-2.5 rounded-full
+                bg-[#E86A24] hover:bg-[#d15917] text-white text-sm font-bold
+                shadow-sm transition
+              "
+            >
+              <span>
+                {isKannada
+                  ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ"
+                  : "Visit Official Website / Apply"}
+              </span>
+              <span>↗</span>
+            </a>
+          ) : (
+            <span />
+          )}
+
+          {sourceText && (
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              {isKannada ? "ಮೂಲ: " : "Source: "}
+              {sourceText}
+            </p>
+          )}
         </div>
       </div>
     );
@@ -314,12 +521,14 @@ export default function FinderScreen() {
 --------------------*/
   return (
     <div className="flex w-full py-10">
-      {/* MAIN CONTENT — NOW FULL WIDTH */}
+      {/* MAIN CONTENT */}
       <main className="w-full mx-14 md:px-8 max-w-5xl">
         {/* PAGE TITLE */}
         <div className="mb-8">
           <h1 className="text-4xl font-black text-gray-900 dark:text-white">
-            {isKannada ? "ಯೋಜನೆ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳ ಹುಡುಕಾಟ" : "Schemes & Programmes Finder"}
+            {isKannada
+              ? "ಯೋಜನೆ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳ ಹುಡುಕಾಟ"
+              : "Schemes & Programmes Finder"}
           </h1>
           <p className="text-primary dark:text-primary/90 text-base mt-4">
             {isKannada
@@ -339,12 +548,14 @@ export default function FinderScreen() {
         >
           <div className="flex flex-wrap items-end gap-3">
             {/* SEARCH */}
-            <div className="relative flex-1 min-w-[220px]">
+            <div className="relative flex-1 min-w-0 sm:min-w-[220px]">
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={isKannada ? "ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ…" : "Search schemes…"}
+                placeholder={
+                  isKannada ? "ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ…" : "Search schemes…"
+                }
                 className="
                   w-full h-10 px-3 pr-10
                   rounded-2xl border
@@ -376,11 +587,9 @@ export default function FinderScreen() {
               label={isKannada ? "ವರ್ಗ" : "Category"}
               value={category}
               onChange={setCategory}
-              options={categories.map((value) => ({
-                value,
-                label: isKannada
-                  ? SCHEMES.find((s) => s.category === value)?.category_kn || value
-                  : SCHEMES.find((s) => s.category === value)?.category_en || value,
+              options={categories.map((c) => ({
+                value: c.value,
+                label: isKannada ? c.labelKn : c.labelEn,
               }))}
             />
 
@@ -391,8 +600,10 @@ export default function FinderScreen() {
               options={departments.map((value) => ({
                 value,
                 label: isKannada
-                  ? SCHEMES.find((s) => s.department === value)?.department_kn || value
-                  : SCHEMES.find((s) => s.department === value)?.department_en || value,
+                  ? ALL_SCHEMES.find((s) => s.department === value)
+                      ?.department_kn || value
+                  : ALL_SCHEMES.find((s) => s.department === value)
+                      ?.department_en || value,
               }))}
             />
 
@@ -412,7 +623,8 @@ export default function FinderScreen() {
 
         {/* SUMMARY */}
         <div className="text-xs text-gray-600 dark:text-gray-400 mb-4">
-          {isKannada ? "ಒಟ್ಟು" : "Total"}: {SCHEMES.length} •{" "}
+          {isKannada ? "ಒಟ್ಟು" : "Total"}: {ALL_SCHEMES.length} •{" "}
+          {isKannada ? "ತೋರಿಸುತ್ತಿರುವುದು" : "Showing"}: {filtered.length} •{" "}
           {isKannada ? "ಯೋಜನೆಗಳು" : "Schemes"}: {typeCounts.scheme} •{" "}
           {isKannada ? "ಕಾರ್ಯಕ್ರಮ" : "Programmes"}: {typeCounts.programme}
         </div>
@@ -439,12 +651,17 @@ export default function FinderScreen() {
             )}
             {category && (
               <Chip>
-                {isKannada ? "ವರ್ಗ" : "Category"}: {isKannada ? SCHEMES.find((s) => s.category === category)?.category_kn : SCHEMES.find((s) => s.category === category)?.category_en}
+                {isKannada ? "ವರ್ಗ" : "Category"}: {selectedCategoryLabel}
               </Chip>
             )}
             {department && (
               <Chip>
-                {isKannada ? "ಇಲಾಖೆ" : "Department"}: {isKannada ? SCHEMES.find((s) => s.department === department)?.department_kn : SCHEMES.find((s) => s.department === department)?.department_en}
+                {isKannada ? "ಇಲಾಖೆ" : "Department"}:{" "}
+                {isKannada
+                  ? ALL_SCHEMES.find((s) => s.department === department)
+                      ?.department_kn
+                  : ALL_SCHEMES.find((s) => s.department === department)
+                      ?.department_en}
               </Chip>
             )}
           </div>
@@ -511,9 +728,7 @@ export default function FinderScreen() {
 
                       <p className="mt-1 text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                        {isKannada
-                          ? "Verified by Panchayat Portal"
-                          : "Verified by Panchayat Portal"}
+                        Verified by Namma Yojana
                       </p>
                     </div>
                   </div>
@@ -593,14 +808,14 @@ function SelectPill({ label, value, onChange, options }) {
       </select>
       <style>
         {`
-    .scrollbar-hide::-webkit-scrollbar {
-      display: none;
-    }
-    .scrollbar-hide {
-      -ms-overflow-style: none;  /* IE and Edge */
-      scrollbar-width: none;      /* Firefox */
-    }
-  `}
+          .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+          }
+          .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+        `}
       </style>
     </div>
   );
