@@ -1191,7 +1191,7 @@ export default function ChatScreen() {
           {/* =============== RIGHT COLUMN (Global RightSidebar) =============== */}
           <aside className="flex flex-col border-l border-black/10 dark:border-white/10 bg-background-light dark:bg-background-dark overflow-y-auto px-3 py-4">
             <div className="max-w-xs mx-auto w-full">
-              <RightSidebar />
+              {null}
             </div>
           </aside>
         </main>
