@@ -33,7 +33,7 @@ from fastapi.staticfiles import StaticFiles
 BACKEND_DIR = Path(__file__).resolve().parent
 BASE_DIR = BACKEND_DIR.parent  # repo root
 
-SCHEMES_PATH = BASE_DIR / "samaj_kalyan_vibhag_clean_typed.json"
+SCHEMES_PATH = BACKEND_DIR / "samaj_kalyan_vibhag_clean_typed.json"
 ALT_SCHEMES_PATH = BASE_DIR / "data" / "karnataka_schemes.json"
 DATABASE_PATH = BASE_DIR / "namma_yojana.db"
 
@@ -49,7 +49,7 @@ load_dotenv()
 # AI Chatbot Configuration (Set via environment variables or .env)
 AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini")  # "gemini" or "openai_compatible"
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
@@ -288,8 +288,8 @@ def generate_ai_reply(
     if matched_schemes:
         lines = ["Here are matching Karnataka Government schemes (set GEMINI_API_KEY for full AI responses):\n"]
         for s in matched_schemes[:3]:
-            name = s.get("scheme_name_en") or s.get("scheme_name") or s.get("title") or "Scheme"
-            kn = s.get("scheme_name_kn", "")
+            name = s.get("name_en") or s.get("scheme_name_en") or s.get("title") or "Scheme"
+            kn = s.get("name_kn") or s.get("scheme_name_kn") or ""
             benefits = s.get("benefits") or s.get("description") or ""
             lines.append(f"• {name} {f'({kn})' if kn else ''}: {benefits}")
         return "\n".join(lines)

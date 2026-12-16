@@ -48,27 +48,20 @@ A bilingual (**English + Kannada**) web portal and AI assistant (**Yojana Mithra
 ```text
 Government-Scheme-project/
 ├── backend/
-│   ├── services/
-│   │   ├── answer.py                         # Response generation & LLM integration
-│   │   ├── search.py                         # Scheme search & matching
-│   │   └── text_utils.py                     # Text cleaning & formatting helpers
-│   ├── utils/
-│   │   └── nlp_normalize.py                  # Query normalization
 │   ├── app.py                                # FastAPI entry point (auth, schemes, chat, voice TTS)
 │   ├── samaj_kalyan_vibhag_clean_typed.json  # Backend scheme dataset (101 entries)
 │   ├── requirements.txt                      # Python dependencies
 │   └── .env                                  # Local API keys & config (do not commit)
 │
 ├── public/
-│   ├── namma-yojana-hero.jpg                 # Home page hero illustration
-│   └── vite.svg
+│   └── namma-yojana-hero.jpg                 # Home page hero illustration
 │
 ├── src/
 │   ├── auth/
 │   │   └── useAuth.jsx                       # Authentication & user profile context
 │   ├── components/
-│   │   ├── layout/                           # AppShell, HeaderMain, Sidebars
-│   │   └── ui/                               # AnswerCard, FloatingChatButton, LanguageToggle, etc.
+│   │   ├── layout/                           # AppShell, HeaderMain, LeftSidebar, RightSidebar, SidebarContainer
+│   │   └── ui/                               # AnswerCard, FloatingChatButton
 │   ├── context/
 │   │   └── LanguageContext.jsx               # Global English / Kannada state
 │   ├── data/
@@ -87,12 +80,15 @@ Government-Scheme-project/
 │   │   └── chatStorage.js
 │   ├── gram_tool.jsx                         # Smart Gram Planning Tool (Coming Soon)
 │   ├── App.jsx
+│   ├── main.jsx
 │   └── index.css
 │
-├── tts_output/                               # Generated edge-tts MP3 audio files
+├── tts_output/                               # Generated edge-tts MP3 audio files (ignored in Git)
 ├── namma_yojana.db                           # Local SQLite database (users & active_tokens)
 ├── tailwind.config.cjs                       # Tailwind theme (Light & Deep Slate Dark)
 ├── postcss.config.cjs
+├── eslint.config.js
+├── vercel.json
 ├── vite.config.js
 ├── package.json
 └── README.md
@@ -114,7 +110,9 @@ pip install -r requirements.txt
 Create `backend/.env` with your API keys (keep this file untracked in Git):
 
 ```env
-GROQ_API_KEY=your_groq_api_key
+AI_PROVIDER=gemini
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
 OPENAI_API_KEY=your_openai_api_key
 ```
 
