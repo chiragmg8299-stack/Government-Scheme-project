@@ -12,60 +12,9 @@ const ALL_SCHEMES = Array.isArray(SCHEMES) ? SCHEMES : SCHEMES?.schemes || [];
 --------------------------------------------------- */
 function normalizeType(item) {
   const raw = (item?.type || "").toLowerCase();
-
-  if (raw.includes("scheme")) return "scheme";
-  if (raw.includes("programme") || raw.includes("program")) return "programme";
-
-  const blob = [
-    item?.name_en,
-    item?.name_hi,
-    item?.name_kn,
-    item?.description_en,
-    item?.description_hi,
-    item?.description_kn,
-    item?.category,
-    item?.category_kn,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  const programmeHints = [
-    "programme",
-    "program",
-    "training",
-    "campaign",
-    "awareness",
-    "workshop",
-    "skill",
-    "ಕಾರ್ಯಕ್ರಮ",
-    "ತರಬೇತಿ",
-    "ಅಭಿಯಾನ",
-    "ಜಾಗೃತಿ",
-    "ಕೌಶಲ್ಯ",
-  ];
-
-  const schemeHints = [
-    "scheme",
-    "yojana",
-    "mission",
-    "plan",
-    "assistance",
-    "subsidy",
-    "pension",
-    "insurance",
-    "housing",
-    "loan",
-    "employment",
-    "ಯೋಜನೆ",
-    "ಅನುದಾನ",
-    "ಕಲ್ಯಾಣ",
-  ];
-
-  if (programmeHints.some((k) => blob.includes(k))) return "programme";
-  if (schemeHints.some((k) => blob.includes(k))) return "scheme";
-
-  return "scheme";
+  return raw.includes("programme") || raw.includes("program")
+    ? "programme"
+    : "scheme";
 }
 
 function countByType(list) {

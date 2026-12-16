@@ -1,5 +1,5 @@
 // src/screens/DashboardScreen.jsx
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/useAuth.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -7,19 +7,7 @@ import SCHEMES from "../data/samaj_kalyan_vibhag_clean_typed.json";
 
 const allSchemes = Array.isArray(SCHEMES) ? SCHEMES : SCHEMES?.schemes || [];
 
-/* ---------------------- API URL ---------------------- */
-
-const CHAT_API = import.meta.env.VITE_API_BASE ?? "http://127.0.0.1:8000";
-
 /* ---------------------- HELPERS ---------------------- */
-
-function clean(txt) {
-  return String(txt || "")
-    .toLowerCase()
-    .replace(/[()]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 function formatUrl(url) {
   if (!url) return "";
@@ -30,40 +18,102 @@ function formatUrl(url) {
   return `https://${trimmed}`;
 }
 
-function findScheme(card) {
-  const raw =
-    card.title ||
-    card.name_hi ||
-    card.name_kn ||
-    card.name_en ||
-    card.scheme_name_hi ||
-    card.scheme_name_en ||
-    card.subtitle ||
-    "";
-  if (!raw) return null;
-
-  const parts = clean(raw)
-    .split("/")
-    .map((p) => p.trim())
-    .filter(Boolean);
-
-  if (parts.length === 0) parts.push(clean(raw));
-
-  for (const s of allSchemes) {
-    const hi = clean(s.name_hi);
-    const en = clean(s.name_en);
-    const kn = clean(s.name_kn);
-
-    for (const p of parts) {
-      if (!p) continue;
-
-      if (hi && (p === hi || hi.startsWith(p) || p.startsWith(hi))) return s;
-      if (en && (p === en || en.startsWith(p) || p.startsWith(en))) return s;
-      if (kn && (p === kn || kn.startsWith(p) || p.startsWith(kn))) return s;
-    }
-  }
-  return null;
-}
+/* Occupation keyword mappings (matching RegisterScreen / EditProfileScreen values) */
+const OCCUPATION_TERMS = {
+  student: [
+    "student",
+    "scholarship",
+    "vidyasiri",
+    "yuva nidhi",
+    "education",
+    "hostel",
+    "ssp",
+    "graduate",
+    "diploma",
+    "ವಿದ್ಯಾರ್ಥಿ",
+    "ವಿದ್ಯಾರ್ಥಿವೇತನ",
+    "ಶಿಕ್ಷಣ",
+  ],
+  farmer: [
+    "farmer",
+    "agri",
+    "krishi",
+    "irrigation",
+    "crop",
+    "paddy",
+    "kisan",
+    "raitha",
+    "horticulture",
+    "soil",
+    "livestock",
+    "ರೈತ",
+    "ಕೃಷಿ",
+  ],
+  homemaker: [
+    "woman",
+    "women",
+    "gruha lakshmi",
+    "shakti",
+    "maternity",
+    "shg",
+    "girl child",
+    "sukanya",
+    "ಮಹಿಳೆ",
+    "ಮಹಿಳಾ",
+  ],
+  anganwadi: [
+    "woman",
+    "women",
+    "child",
+    "anganwadi",
+    "maternity",
+    "gruha lakshmi",
+    "shakti",
+    "ಮಹಿಳೆ",
+    "ಮಕ್ಕಳ",
+  ],
+  asha: [
+    "health",
+    "woman",
+    "women",
+    "arogya",
+    "ayushman",
+    "maternity",
+    "gruha lakshmi",
+    "ಆರೋಗ್ಯ",
+    "ಮಹಿಳೆ",
+  ],
+  shg_member: [
+    "shg",
+    "self-help",
+    "woman",
+    "women",
+    "entrepreneurship",
+    "gruha lakshmi",
+    "ಸ್ವಸಹಾಯ",
+    "ಮಹಿಳೆ",
+  ],
+  labour: [
+    "labour",
+    "mgnrega",
+    "employment",
+    "wage",
+    "housing",
+    "sanitation",
+    "rural",
+    "ಕಾರ್ಮಿಕ",
+    "ಉದ್ಯೋಗ",
+  ],
+  other: [
+    "entrepreneurship",
+    "skill",
+    "digital",
+    "employment",
+    "gruha jyothi",
+    "anna bhagya",
+    "arogya",
+  ],
+};
 
 /* ---------------------- MODAL ---------------------- */
 
@@ -358,60 +408,107 @@ function FinderStyleModal({ scheme, lang, onClose }) {
 /* ---------------------- MAIN DASHBOARD ---------------------- */
 
 export default function DashboardScreen() {
-  const { user, token } = useAuth();
+  const { user, loadingUser } = useAuth();
   const { lang } = useLanguage();
   const navigate = useNavigate();
   const isKannada = lang === "kn";
 
-  const [schemes, setSchemes] = useState([]);
   const [selectedScheme, setSelectedScheme] = useState(null);
 
-  /* ---------------------- Fetch Recommended Schemes ---------------------- */
-  useEffect(() => {
-    if (!token || !user) return;
+  /* ---------------------- Prioritized Scheme Recommendations ---------------------- */
+  const schemes = useMemo(() => {
+    if (!user) return [];
 
-    const getLocalRecommended = () => {
-      const keywords = [
-        user.occupation,
-        user.income_bracket,
-        user.social_category,
-        user.gender,
-        user.interest_tag,
-      ]
-        .filter(Boolean)
-        .map((v) => String(v).toLowerCase());
+    const occ = String(user.occupation || "").toLowerCase().trim();
+    const interest = String(user.interest_tag || "").toLowerCase().trim();
+    const socialCat = String(user.social_category || "").toLowerCase().trim();
+    const income = String(user.income_bracket || "").toLowerCase().trim();
+    const gender = String(user.gender || "").toLowerCase().trim();
+    const disability = String(user.disability || "").toLowerCase().trim();
 
-      return [...allSchemes]
-        .map((s) => {
-          const text = JSON.stringify(s).toLowerCase();
-          const score = keywords.reduce(
-            (sum, kw) => sum + (text.includes(kw) ? 1 : 0),
-            0
-          );
-          return { s, score };
-        })
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 8)
-        .map((item) => item.s);
-    };
+    const occTerms = OCCUPATION_TERMS[occ] || (occ ? [occ] : []);
+    const interestTerms = interest
+      ? interest.split(/[\s,]+/).filter((w) => w.length > 2)
+      : [];
 
-    fetch(`${CHAT_API}/user/recommended-schemes`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((d) => {
-        const arr = Array.isArray(d) ? d : d.items || [];
-        setSchemes(arr.length > 0 ? arr : getLocalRecommended());
+    return [...allSchemes]
+      .map((s) => {
+        // Core scheme fields (excludes boilerplate documents_required so BPL/OBC don't drown out occupation)
+        const coreText = [
+          s.name_en,
+          s.name_kn,
+          s.category_en,
+          s.category_kn,
+          s.department_en,
+          s.department_kn,
+          s.description_en,
+          s.description_kn,
+          s.eligibility_en,
+          s.eligibility_kn,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        let score = 0;
+
+        // 1. PRIMARY PRIORITY: Occupation (+10 points)
+        if (occTerms.length > 0 && occTerms.some((term) => coreText.includes(term))) {
+          score += 10;
+        }
+
+        // 2. SECONDARY PRIORITY: Interest Tag (+6 points)
+        if (
+          interestTerms.length > 0 &&
+          interestTerms.some((term) => coreText.includes(term))
+        ) {
+          score += 6;
+        }
+
+        // 3. DISABILITY MATCH (+5 points if user selected a disability)
+        if (
+          disability &&
+          disability !== "none" &&
+          (coreText.includes("disability") ||
+            coreText.includes("disabled") ||
+            coreText.includes("ಅಂಗವಿಕಲ"))
+        ) {
+          score += 5;
+        }
+
+        // 4. TIE-BREAKERS: Social Category, Income Bracket (BPL/APL), Gender (+1 point each)
+        if (socialCat && socialCat !== "general" && coreText.includes(socialCat)) {
+          score += 1;
+        }
+        if (income && coreText.includes(income)) {
+          score += 1;
+        }
+        if (gender === "female" && (coreText.includes("woman") || coreText.includes("women") || coreText.includes("ಮಹಿಳೆ"))) {
+          score += 1;
+        }
+
+        return { s, score };
       })
-      .catch(() => setSchemes(getLocalRecommended()));
-  }, [token, user]);
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((item) => item.s);
+  }, [user]);
 
-  if (!user)
+  if (loadingUser) {
+    return (
+      <div className="p-8 text-center text-gray-600 dark:text-slate-300">
+        {isKannada ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ..." : "Loading dashboard..."}
+      </div>
+    );
+  }
+
+  if (!user) {
     return (
       <div className="p-6 text-center">
         {isKannada ? "ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಆಗಿ." : "Please login."}
       </div>
     );
+  }
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 lg:mx-20">
@@ -435,9 +532,7 @@ export default function DashboardScreen() {
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {schemes.map((s, i) => {
-                const full = findScheme(s) || s;
-
+              {schemes.map((full, i) => {
                 const title = isKannada
                   ? full.name_kn || full.name_en
                   : full.name_en || "";
@@ -445,7 +540,6 @@ export default function DashboardScreen() {
                 const short =
                   (isKannada ? full.description_kn : full.description_en) ||
                   full.short_desc_en ||
-                  full.short_desc_hi ||
                   "";
 
                 return (

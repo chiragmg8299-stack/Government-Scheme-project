@@ -274,10 +274,10 @@ export default function EditProfileScreen() {
                 </option>
                 <option value="asha">
                   {isKannada ? "ಆಶಾ / ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತೆ" : "ASHA worker"}
-                </option>
-                <option value="shg_member">
+                 </option>
+                {/* <option value="shg_member">
                   {isKannada ? "ಸ್ವಸಹಾಯ ಗುಂಪಿನ ಸದಸ್ಯರು" : "SHG member"}
-                </option>
+                </option> */}
                 <option value="labour">
                   {isKannada ? "ದಿನಗೂಲಿ ಕಾರ್ಮಿಕ" : "Daily wage labour"}
                 </option>
