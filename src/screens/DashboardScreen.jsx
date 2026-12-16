@@ -115,6 +115,57 @@ const OCCUPATION_TERMS = {
   ],
 };
 
+/* Shared strict eligibility filter (Gender, Caste, Age) */
+function passesDemographicFilters(scheme, { gender, socialCat, age }) {
+  const titleAndElig = [
+    scheme.name_en,
+    scheme.category_en,
+    scheme.department_en,
+    scheme.description_en,
+    scheme.eligibility_en,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  // 1. Exclude women-only schemes if user is Male
+  if (gender === "male") {
+    const isWomenOnly =
+      titleAndElig.includes("women and girl") ||
+      titleAndElig.includes("for women") ||
+      titleAndElig.includes("female") ||
+      titleAndElig.includes("maternity") ||
+      titleAndElig.includes("pregnant") ||
+      titleAndElig.includes("widow") ||
+      titleAndElig.includes("girl child") ||
+      (scheme.department_en || "").toLowerCase().includes("women and child");
+    if (isWomenOnly) return false;
+  }
+
+  // 2. Exclude SC-only / ST-only schemes if user selected OBC or General
+  if (socialCat === "obc" || socialCat === "general") {
+    const isScOnly =
+      titleAndElig.includes("scheduled caste") ||
+      (/\bsc\b/.test(titleAndElig) && !/\bobc\b/.test(titleAndElig));
+    const isStOnly =
+      titleAndElig.includes("scheduled tribe") ||
+      (/\bst\b/.test(titleAndElig) && !/\bobc\b/.test(titleAndElig));
+    if (isScOnly || isStOnly) return false;
+  }
+
+  // 3. Exclude senior citizen (60+) schemes if user's age is under 60
+  if (age > 0 && age < 60) {
+    const isSeniorOnly =
+      titleAndElig.includes("senior citizen") ||
+      titleAndElig.includes("aged 60") ||
+      titleAndElig.includes("60 years") ||
+      titleAndElig.includes("old age");
+    if (isSeniorOnly) return false;
+  }
+
+  return true;
+}
+
 /* ---------------------- MODAL ---------------------- */
 
 function FinderStyleModal({ scheme, lang, onClose }) {
@@ -405,6 +456,39 @@ function FinderStyleModal({ scheme, lang, onClose }) {
   );
 }
 
+/* ---------------------- SCHEME CARD GRID ---------------------- */
+
+function SchemeGrid({ items, isKannada, onSelect }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {items.map((full, i) => {
+        const title = isKannada
+          ? full.name_kn || full.name_en
+          : full.name_en || "";
+
+        const short =
+          (isKannada ? full.description_kn : full.description_en) ||
+          full.short_desc_en ||
+          "";
+
+        return (
+          <button
+            key={full.name_en || i}
+            onClick={() => onSelect(full)}
+            className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-subtle border border-black/10 dark:border-slate-700 p-4 text-left hover:shadow-lg transition"
+          >
+            <p className="font-bold text-gray-900 dark:text-white">{title}</p>
+
+            <p className="text-sm text-gray-600 dark:text-slate-300 mt-1">
+              {short.slice(0, 80)}...
+            </p>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 /* ---------------------- MAIN DASHBOARD ---------------------- */
 
 export default function DashboardScreen() {
@@ -415,25 +499,24 @@ export default function DashboardScreen() {
 
   const [selectedScheme, setSelectedScheme] = useState(null);
 
-  /* ---------------------- Prioritized Scheme Recommendations ---------------------- */
+  const rawInterestTag = String(user?.interest_tag || "").trim();
+
+  /* ---------------------- 1. Profile-Based Recommendations (Occupation, Gender, Caste, Card, Age) ---------------------- */
   const schemes = useMemo(() => {
     if (!user) return [];
 
     const occ = String(user.occupation || "").toLowerCase().trim();
-    const interest = String(user.interest_tag || "").toLowerCase().trim();
     const socialCat = String(user.social_category || "").toLowerCase().trim();
-    const income = String(user.income_bracket || "").toLowerCase().trim();
+    const income = String(user.income_bracket || "").toLowerCase().trim(); // BPL / APL card
     const gender = String(user.gender || "").toLowerCase().trim();
     const disability = String(user.disability || "").toLowerCase().trim();
+    const age = Number(user.age) || 0;
 
     const occTerms = OCCUPATION_TERMS[occ] || (occ ? [occ] : []);
-    const interestTerms = interest
-      ? interest.split(/[\s,]+/).filter((w) => w.length > 2)
-      : [];
 
     return [...allSchemes]
+      .filter((s) => passesDemographicFilters(s, { gender, socialCat, age }))
       .map((s) => {
-        // Core scheme fields (excludes boilerplate documents_required so BPL/OBC don't drown out occupation)
         const coreText = [
           s.name_en,
           s.name_kn,
@@ -457,15 +540,7 @@ export default function DashboardScreen() {
           score += 10;
         }
 
-        // 2. SECONDARY PRIORITY: Interest Tag (+6 points)
-        if (
-          interestTerms.length > 0 &&
-          interestTerms.some((term) => coreText.includes(term))
-        ) {
-          score += 6;
-        }
-
-        // 3. DISABILITY MATCH (+5 points if user selected a disability)
+        // 2. DISABILITY MATCH (+5 points)
         if (
           disability &&
           disability !== "none" &&
@@ -476,23 +551,94 @@ export default function DashboardScreen() {
           score += 5;
         }
 
-        // 4. TIE-BREAKERS: Social Category, Income Bracket (BPL/APL), Gender (+1 point each)
+        // 3. DEMOGRAPHIC RANKING: Caste, Card (BPL/APL), Gender (+2 points each)
         if (socialCat && socialCat !== "general" && coreText.includes(socialCat)) {
-          score += 1;
+          score += 2;
         }
         if (income && coreText.includes(income)) {
-          score += 1;
+          score += 2;
         }
-        if (gender === "female" && (coreText.includes("woman") || coreText.includes("women") || coreText.includes("ಮಹಿಳೆ"))) {
-          score += 1;
+        if (
+          gender === "female" &&
+          (coreText.includes("woman") ||
+            coreText.includes("women") ||
+            coreText.includes("ಮಹಿಳೆ"))
+        ) {
+          score += 2;
         }
 
         return { s, score };
       })
+      .filter((item) => (occTerms.length > 0 ? item.score >= 10 : item.score > 0))
       .sort((a, b) => b.score - a.score)
       .slice(0, 8)
       .map((item) => item.s);
   }, [user]);
+
+  /* ---------------------- 2. Tagname-Based Recommendations (Separate Section) ---------------------- */
+  const tagSchemes = useMemo(() => {
+    if (!user || !rawInterestTag) return [];
+
+    const socialCat = String(user.social_category || "").toLowerCase().trim();
+    const income = String(user.income_bracket || "").toLowerCase().trim();
+    const gender = String(user.gender || "").toLowerCase().trim();
+    const age = Number(user.age) || 0;
+
+    // Expand tag keywords (uses OCCUPATION_TERMS if tag matches a known keyword like "farmer" or "student")
+    const rawWords = rawInterestTag
+      .toLowerCase()
+      .split(/[\s,]+/)
+      .filter((w) => w.length > 1);
+
+    const expandedTerms = new Set(rawWords);
+    for (const w of rawWords) {
+      if (OCCUPATION_TERMS[w]) {
+        OCCUPATION_TERMS[w].forEach((syn) => expandedTerms.add(syn));
+      }
+    }
+    const tagTerms = [...expandedTerms];
+    if (tagTerms.length === 0) return [];
+
+    const alreadyShownNames = new Set(schemes.map((s) => s.name_en));
+
+    return [...allSchemes]
+      .filter((s) => !alreadyShownNames.has(s.name_en))
+      .filter((s) => passesDemographicFilters(s, { gender, socialCat, age }))
+      .map((s) => {
+        const coreText = [
+          s.name_en,
+          s.name_kn,
+          s.category_en,
+          s.category_kn,
+          s.department_en,
+          s.department_kn,
+          s.description_en,
+          s.description_kn,
+          s.eligibility_en,
+          s.eligibility_kn,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        let score = 0;
+        if (tagTerms.some((term) => coreText.includes(term))) {
+          score += 10;
+        }
+        if (socialCat && socialCat !== "general" && coreText.includes(socialCat)) {
+          score += 2;
+        }
+        if (income && coreText.includes(income)) {
+          score += 2;
+        }
+
+        return { s, score };
+      })
+      .filter((item) => item.score >= 10)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((item) => item.s);
+  }, [user, rawInterestTag, schemes]);
 
   if (loadingUser) {
     return (
@@ -518,7 +664,7 @@ export default function DashboardScreen() {
           {isKannada ? "ನಮಸ್ಕಾರ," : "Namaste,"} {user.full_name || user.username}
         </h1>
 
-        {/* ---------------------- RECOMMENDED SCHEMES ---------------------- */}
+        {/* ---------------------- 1. RECOMMENDED SCHEMES (BY OCCUPATION, GENDER, CASTE, CARD, AGE) ---------------------- */}
         <section>
           <h2 className="text-2xl font-bold mb-4">
             {isKannada ? "ಶಿಫಾರಸು ಮಾಡಿದ ಯೋಜನೆಗಳು" : "Recommended Schemes"}
@@ -531,36 +677,30 @@ export default function DashboardScreen() {
                 : "No recommendations found."}
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {schemes.map((full, i) => {
-                const title = isKannada
-                  ? full.name_kn || full.name_en
-                  : full.name_en || "";
-
-                const short =
-                  (isKannada ? full.description_kn : full.description_en) ||
-                  full.short_desc_en ||
-                  "";
-
-                return (
-                  <button
-                    key={i}
-                    onClick={() => setSelectedScheme(full)}
-                    className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-subtle border border-black/10 dark:border-slate-700 p-4 text-left hover:shadow-lg transition"
-                  >
-                    <p className="font-bold text-gray-900 dark:text-white">
-                      {title}
-                    </p>
-
-                    <p className="text-sm text-gray-600 dark:text-slate-300 mt-1">
-                      {short.slice(0, 80)}...
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+            <SchemeGrid
+              items={schemes}
+              isKannada={isKannada}
+              onSelect={setSelectedScheme}
+            />
           )}
         </section>
+
+        {/* ---------------------- 2. TAGNAME SCHEMES (DYNAMIC HEADLINE) ---------------------- */}
+        {rawInterestTag && tagSchemes.length > 0 && (
+          <section>
+            <h2 className="text-2xl font-bold mb-4">
+              {isKannada
+                ? `ನಿಮ್ಮ "${rawInterestTag}" ಆಸಕ್ತಿಗೆ ಸಂಬಂಧಿಸಿದ ಯೋಜನೆಗಳು`
+                : `Schemes Based on Your "${rawInterestTag}" Interest`}
+            </h2>
+
+            <SchemeGrid
+              items={tagSchemes}
+              isKannada={isKannada}
+              onSelect={setSelectedScheme}
+            />
+          </section>
+        )}
 
         {/* ---------------------- TRAININGS ---------------------- */}
         <section>
