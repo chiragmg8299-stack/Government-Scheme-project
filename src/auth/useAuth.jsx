@@ -48,7 +48,7 @@ export function AuthProvider({ children }) {
   // --- LOGIN ---
   const login = async (username, password) => {
     const form = new URLSearchParams();
-    form.append("username", username);
+    form.append("username", username.trim());
     form.append("password", password);
 
     const res = await fetch(`${API_BASE}/auth/login`, {
@@ -72,6 +72,7 @@ export function AuthProvider({ children }) {
   };
 
   // --- REGISTER ---
+  // payload includes: { username, full_name, email, phone, password, ... }
   const register = async (payload) => {
     const res = await fetch(`${API_BASE}/auth/register`, {
       method: "POST",
@@ -87,6 +88,93 @@ export function AuthProvider({ children }) {
     }
 
     return res.json();
+  };
+
+  // --- FORGOT PASSWORD ---
+  const forgotPassword = async (identifier) => {
+    const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ identifier: identifier.trim() }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to send reset code");
+    }
+
+    return res.json(); // { message, email_sent }
+  };
+
+  // --- RESET PASSWORD ---
+  const resetPassword = async (identifier, tokenCode, newPassword) => {
+    const res = await fetch(`${API_BASE}/auth/reset-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        identifier: identifier.trim(),
+        token: tokenCode.trim(),
+        new_password: newPassword,
+      }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || "Failed to reset password");
+    }
+
+    return res.json(); // { message }
+  };
+
+  // --- REQUEST EMAIL CHANGE OTP ---
+  const requestEmailChangeOtp = async (newEmail) => {
+    if (!token) throw new Error("Not authenticated");
+
+    const res = await fetch(`${API_BASE}/me/email/request-otp`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ new_email: newEmail.trim().toLowerCase() }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.detail || "Failed to send OTP");
+    }
+    return data; // { message }
+  };
+
+  // --- CONFIRM EMAIL CHANGE OTP ---
+  const confirmEmailChange = async (newEmail, otpToken) => {
+    if (!token) throw new Error("Not authenticated");
+
+    const res = await fetch(`${API_BASE}/me/email/confirm`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        new_email: newEmail.trim().toLowerCase(),
+        token: otpToken.trim(),
+      }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.detail || "Invalid verification code");
+    }
+
+    if (data.user) {
+      setUser(data.user);
+    }
+    return data; // { message, user }
   };
 
   // --- UPDATE PROFILE ---
@@ -113,7 +201,7 @@ export function AuthProvider({ children }) {
   };
 
   // --- LOGOUT ---
-  // 👉 Only remove auth info, DO NOT clear any chat keys.
+  // Only remove auth info, DO NOT clear any chat keys.
   const logout = () => {
     setUser(null);
     setToken("");
@@ -122,7 +210,20 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, token, loadingUser, login, register, updateProfile, logout }}
+      value={{
+        user,
+        setUser,
+        token,
+        loadingUser,
+        login,
+        register,
+        forgotPassword,
+        resetPassword,
+        requestEmailChangeOtp,
+        confirmEmailChange,
+        updateProfile,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>
