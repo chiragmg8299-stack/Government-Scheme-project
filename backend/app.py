@@ -1,4 +1,4 @@
-# Panchayat-Sahayika Backend (Karnataka Edition with AI Chatbot + SQLite3)
+# Namma Yojana Backend (Karnataka Edition with AI Chatbot + SQLite3)
 
 import os
 import re
@@ -47,7 +47,7 @@ DATABASE_PATH = BASE_DIR / "namma_yojana.db"
 TTS_OUTPUT_DIR = BASE_DIR / "tts_output"
 TTS_OUTPUT_DIR.mkdir(exist_ok=True)
 
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "panchayat-sahayika-karnataka-secret-key")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY", "namma-yojana-karnataka-secret-key")
 ALGORITHM = "HS256"
 
 # AI Chatbot Configuration (Set via environment variables or .env)

@@ -25,16 +25,16 @@ dist-ssr
 
 
 # Python virtualenv (VERY IMPORTANT)
-panchayat-sahayika/backend/venv/
+backend/venv/
 
 # Qdrant local data
-panchayat-sahayika/qdrant_data/
+qdrant_data/
 
 # Big training book PDF
-# panchayat-sahayika/backend/Model Training Modules for Training Elected Representatives of Gram Panchayats BOOK FIRST.pdf
-# panchayat-sahayika/backend/Women Friendly Village.pdf
-# panchayat-sahayika/backend/Model Training Modules for Training Elected Representatives of Gram Panchayats BOOK 3.pdf
-# panchayat-sahayika/backend/BOOK2.pdf
+# backend/Model Training Modules for Training Elected Representatives of Gram Panchayats BOOK FIRST.pdf
+# backend/Women Friendly Village.pdf
+# backend/Model Training Modules for Training Elected Representatives of Gram Panchayats BOOK 3.pdf
+# backend/BOOK2.pdf
 # # Python cache
 __pycache__/
 *.pyc

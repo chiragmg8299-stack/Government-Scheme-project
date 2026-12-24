@@ -2,6 +2,7 @@
 import React, { useMemo, useState } from "react";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import RightSidebar from "../components/layout/RightSidebar.jsx";
+import PortalHelpModal from "../components/common/PortalHelpModal.jsx";
 
 import SCHEMES from "../data/samaj_kalyan_vibhag_clean_typed.json";
 
@@ -430,26 +431,34 @@ export default function FinderScreen() {
           </div>
         )}
 
-        {/* FOOTER: OFFICIAL WEBSITE BUTTON + SOURCE */}
+        {/* FOOTER: OFFICIAL WEBSITE BUTTON + HELP MODAL + SOURCE */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-200 dark:border-gray-700">
           {applyUrl ? (
-            <a
-              href={applyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                inline-flex items-center gap-2 px-6 py-2.5 rounded-full
-                bg-[#E86A24] hover:bg-[#d15917] text-white text-sm font-bold
-                shadow-sm transition
-              "
-            >
-              <span>
-                {isKannada
-                  ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ"
-                  : "Visit Official Website / Apply"}
-              </span>
-              <span>↗</span>
-            </a>
+            <div className="flex flex-col items-start gap-1.5">
+              <a
+                href={applyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  inline-flex items-center gap-2 px-6 py-2.5 rounded-full
+                  bg-[#E86A24] hover:bg-[#d15917] text-white text-sm font-bold
+                  shadow-sm transition
+                "
+              >
+                <span>
+                  {isKannada
+                    ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ"
+                    : "Visit Official Website / Apply"}
+                </span>
+                <span>↗</span>
+              </a>
+
+              <PortalHelpModal
+                url={applyUrl}
+                schemeTitle={title}
+                isKannada={isKannada}
+              />
+            </div>
           ) : (
             <span />
           )}
