@@ -32,8 +32,8 @@ export default function HomeScreen() {
 
               <h2 className="mt-5 text-base font-normal leading-normal text-gray-700 dark:text-gray-300">
                 {isKannada
-                  ? "ಗ್ರಾಮದ ಯೋಜನೆಗಳು, ಸೇವೆಗಳು ಮತ್ತು ಸೌಲಭ್ಯಗಳ ಮಾಹಿತಿಯನ್ನು ಸುಲಭವಾಗಿ ತಿಳಿಯಲು — ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮೂಲಗಳಿಂದ ನೇರವಾಗಿ ಮಾಹಿತಿ ನೀಡುವ ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ಡಿಜಿಟಲ್ ಸಹಾಯಕಿ."
-                  : "Your simple and trustworthy digital companion to understand village schemes, services, and facilities—direct from official government sources."}
+                  ? "ಗ್ರಾಮದ ಯೋಜನೆಗಳು, ಸೇವೆಗಳು ಮತ್ತು ಸೌಲಭ್ಯಗಳ ಮಾಹಿತಿಯನ್ನು ಸುಲಭವಾಗಿ ತಿಳಿಯಲು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮೂಲಗಳಿಂದ ನೇರವಾಗಿ ಮಾಹಿತಿ ನೀಡುವ ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ಡಿಜಿಟಲ್ ಸಹಾಯಕಿ."
+                  : "Your simple and trustworthy digital companion to understand village schemes, services, and facilities direct from official government sources."}
               </h2>
             </div>
 

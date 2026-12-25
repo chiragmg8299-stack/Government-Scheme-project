@@ -1,25 +1,14 @@
 // src/screens/DashboardScreen.jsx
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/useAuth.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import PortalHelpModal from "../components/common/PortalHelpModal.jsx";
 import SCHEMES from "../data/samaj_kalyan_vibhag_clean_typed.json";
 
 const allSchemes = Array.isArray(SCHEMES) ? SCHEMES : SCHEMES?.schemes || [];
 
-/* ---------------------- API URL ---------------------- */
-
-const CHAT_API = import.meta.env.VITE_API_BASE ?? "http://127.0.0.1:8000";
-
 /* ---------------------- HELPERS ---------------------- */
-
-function clean(txt) {
-  return String(txt || "")
-    .toLowerCase()
-    .replace(/[()]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 function formatUrl(url) {
   if (!url) return "";
@@ -30,39 +19,152 @@ function formatUrl(url) {
   return `https://${trimmed}`;
 }
 
-function findScheme(card) {
-  const raw =
-    card.title ||
-    card.name_hi ||
-    card.name_kn ||
-    card.name_en ||
-    card.scheme_name_hi ||
-    card.scheme_name_en ||
-    card.subtitle ||
-    "";
-  if (!raw) return null;
+/* Occupation keyword mappings (matching RegisterScreen / EditProfileScreen values) */
+const OCCUPATION_TERMS = {
+  student: [
+    "student",
+    "scholarship",
+    "vidyasiri",
+    "yuva nidhi",
+    "education",
+    "hostel",
+    "ssp",
+    "graduate",
+    "diploma",
+    "ವಿದ್ಯಾರ್ಥಿ",
+    "ವಿದ್ಯಾರ್ಥಿವೇತನ",
+    "ಶಿಕ್ಷಣ",
+  ],
+  farmer: [
+    "farmer",
+    "agri",
+    "krishi",
+    "irrigation",
+    "crop",
+    "paddy",
+    "kisan",
+    "raitha",
+    "horticulture",
+    "soil",
+    "livestock",
+    "ರೈತ",
+    "ಕೃಷಿ",
+  ],
+  homemaker: [
+    "woman",
+    "women",
+    "gruha lakshmi",
+    "shakti",
+    "maternity",
+    "shg",
+    "girl child",
+    "sukanya",
+    "ಮಹಿಳೆ",
+    "ಮಹಿಳಾ",
+  ],
+  anganwadi: [
+    "woman",
+    "women",
+    "child",
+    "anganwadi",
+    "maternity",
+    "gruha lakshmi",
+    "shakti",
+    "ಮಹಿಳೆ",
+    "ಮಕ್ಕಳ",
+  ],
+  asha: [
+    "health",
+    "woman",
+    "women",
+    "arogya",
+    "ayushman",
+    "maternity",
+    "gruha lakshmi",
+    "ಆರೋಗ್ಯ",
+    "ಮಹಿಳೆ",
+  ],
+  shg_member: [
+    "shg",
+    "self-help",
+    "woman",
+    "women",
+    "entrepreneurship",
+    "gruha lakshmi",
+    "ಸ್ವಸಹಾಯ",
+    "ಮಹಿಳೆ",
+  ],
+  labour: [
+    "labour",
+    "mgnrega",
+    "employment",
+    "wage",
+    "housing",
+    "sanitation",
+    "rural",
+    "ಕಾರ್ಮಿಕ",
+    "ಉದ್ಯೋಗ",
+  ],
+  other: [
+    "entrepreneurship",
+    "skill",
+    "digital",
+    "employment",
+    "gruha jyothi",
+    "anna bhagya",
+    "arogya",
+  ],
+};
 
-  const parts = clean(raw)
-    .split("/")
-    .map((p) => p.trim())
-    .filter(Boolean);
+/* Shared strict eligibility filter (Gender, Caste, Age) */
+function passesDemographicFilters(scheme, { gender, socialCat, age }) {
+  const titleAndElig = [
+    scheme.name_en,
+    scheme.category_en,
+    scheme.department_en,
+    scheme.description_en,
+    scheme.eligibility_en,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 
-  if (parts.length === 0) parts.push(clean(raw));
-
-  for (const s of allSchemes) {
-    const hi = clean(s.name_hi);
-    const en = clean(s.name_en);
-    const kn = clean(s.name_kn);
-
-    for (const p of parts) {
-      if (!p) continue;
-
-      if (hi && (p === hi || hi.startsWith(p) || p.startsWith(hi))) return s;
-      if (en && (p === en || en.startsWith(p) || p.startsWith(en))) return s;
-      if (kn && (p === kn || kn.startsWith(p) || p.startsWith(kn))) return s;
-    }
+  // 1. Exclude women-only schemes if user is Male
+  if (gender === "male") {
+    const isWomenOnly =
+      titleAndElig.includes("women and girl") ||
+      titleAndElig.includes("for women") ||
+      titleAndElig.includes("female") ||
+      titleAndElig.includes("maternity") ||
+      titleAndElig.includes("pregnant") ||
+      titleAndElig.includes("widow") ||
+      titleAndElig.includes("girl child") ||
+      (scheme.department_en || "").toLowerCase().includes("women and child");
+    if (isWomenOnly) return false;
   }
-  return null;
+
+  // 2. Exclude SC-only / ST-only schemes if user selected OBC or General
+  if (socialCat === "obc" || socialCat === "general") {
+    const isScOnly =
+      titleAndElig.includes("scheduled caste") ||
+      (/\bsc\b/.test(titleAndElig) && !/\bobc\b/.test(titleAndElig));
+    const isStOnly =
+      titleAndElig.includes("scheduled tribe") ||
+      (/\bst\b/.test(titleAndElig) && !/\bobc\b/.test(titleAndElig));
+    if (isScOnly || isStOnly) return false;
+  }
+
+  // 3. Exclude senior citizen (60+) schemes if user's age is under 60
+  if (age > 0 && age < 60) {
+    const isSeniorOnly =
+      titleAndElig.includes("senior citizen") ||
+      titleAndElig.includes("aged 60") ||
+      titleAndElig.includes("60 years") ||
+      titleAndElig.includes("old age");
+    if (isSeniorOnly) return false;
+  }
+
+  return true;
 }
 
 /* ---------------------- MODAL ---------------------- */
@@ -323,22 +425,30 @@ function FinderStyleModal({ scheme, lang, onClose }) {
           </div>
         )}
 
-        {/* FOOTER: OFFICIAL WEBSITE BUTTON + SOURCE */}
+        {/* FOOTER: OFFICIAL WEBSITE BUTTON + HELP MODAL + SOURCE */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-200 dark:border-slate-700">
           {applyUrl ? (
-            <a
-              href={applyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E86A24] hover:bg-[#d15917] text-white text-sm font-bold shadow-sm transition"
-            >
-              <span>
-                {isKannada
-                  ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ"
-                  : "Visit Official Website / Apply"}
-              </span>
-              <span>↗</span>
-            </a>
+            <div className="flex flex-col items-start gap-1.5">
+              <a
+                href={applyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E86A24] hover:bg-[#d15917] text-white text-sm font-bold shadow-sm transition"
+              >
+                <span>
+                  {isKannada
+                    ? "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ"
+                    : "Visit Official Website / Apply"}
+                </span>
+                <span>↗</span>
+              </a>
+
+              <PortalHelpModal
+                url={applyUrl}
+                schemeTitle={title}
+                isKannada={isKannada}
+              />
+            </div>
           ) : (
             <span />
           )}
@@ -355,63 +465,205 @@ function FinderStyleModal({ scheme, lang, onClose }) {
   );
 }
 
+/* ---------------------- SCHEME CARD GRID ---------------------- */
+
+function SchemeGrid({ items, isKannada, onSelect }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {items.map((full, i) => {
+        const title = isKannada
+          ? full.name_kn || full.name_en
+          : full.name_en || "";
+
+        const short =
+          (isKannada ? full.description_kn : full.description_en) ||
+          full.short_desc_en ||
+          "";
+
+        return (
+          <button
+            key={full.name_en || i}
+            onClick={() => onSelect(full)}
+            className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-subtle border border-black/10 dark:border-slate-700 p-4 text-left hover:shadow-lg transition"
+          >
+            <p className="font-bold text-gray-900 dark:text-white">{title}</p>
+
+            <p className="text-sm text-gray-600 dark:text-slate-300 mt-1">
+              {short.slice(0, 80)}...
+            </p>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 /* ---------------------- MAIN DASHBOARD ---------------------- */
 
 export default function DashboardScreen() {
-  const { user, token } = useAuth();
+  const { user, loadingUser } = useAuth();
   const { lang } = useLanguage();
   const navigate = useNavigate();
   const isKannada = lang === "kn";
 
-  const [schemes, setSchemes] = useState([]);
   const [selectedScheme, setSelectedScheme] = useState(null);
 
-  /* ---------------------- Fetch Recommended Schemes ---------------------- */
-  useEffect(() => {
-    if (!token || !user) return;
+  const rawInterestTag = String(user?.interest_tag || "").trim();
 
-    const getLocalRecommended = () => {
-      const keywords = [
-        user.occupation,
-        user.income_bracket,
-        user.social_category,
-        user.gender,
-        user.interest_tag,
-      ]
-        .filter(Boolean)
-        .map((v) => String(v).toLowerCase());
+  /* ---------------------- 1. Profile-Based Recommendations (Occupation, Gender, Caste, Card, Age) ---------------------- */
+  const schemes = useMemo(() => {
+    if (!user) return [];
 
-      return [...allSchemes]
-        .map((s) => {
-          const text = JSON.stringify(s).toLowerCase();
-          const score = keywords.reduce(
-            (sum, kw) => sum + (text.includes(kw) ? 1 : 0),
-            0
-          );
-          return { s, score };
-        })
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 8)
-        .map((item) => item.s);
-    };
+    const occ = String(user.occupation || "").toLowerCase().trim();
+    const socialCat = String(user.social_category || "").toLowerCase().trim();
+    const income = String(user.income_bracket || "").toLowerCase().trim(); // BPL / APL card
+    const gender = String(user.gender || "").toLowerCase().trim();
+    const disability = String(user.disability || "").toLowerCase().trim();
+    const age = Number(user.age) || 0;
 
-    fetch(`${CHAT_API}/user/recommended-schemes`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((d) => {
-        const arr = Array.isArray(d) ? d : d.items || [];
-        setSchemes(arr.length > 0 ? arr : getLocalRecommended());
+    const occTerms = OCCUPATION_TERMS[occ] || (occ ? [occ] : []);
+
+    return [...allSchemes]
+      .filter((s) => passesDemographicFilters(s, { gender, socialCat, age }))
+      .map((s) => {
+        const coreText = [
+          s.name_en,
+          s.name_kn,
+          s.category_en,
+          s.category_kn,
+          s.department_en,
+          s.department_kn,
+          s.description_en,
+          s.description_kn,
+          s.eligibility_en,
+          s.eligibility_kn,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        let score = 0;
+
+        // 1. PRIMARY PRIORITY: Occupation (+10 points)
+        if (occTerms.length > 0 && occTerms.some((term) => coreText.includes(term))) {
+          score += 10;
+        }
+
+        // 2. DISABILITY MATCH (+5 points)
+        if (
+          disability &&
+          disability !== "none" &&
+          (coreText.includes("disability") ||
+            coreText.includes("disabled") ||
+            coreText.includes("ಅಂಗವಿಕಲ"))
+        ) {
+          score += 5;
+        }
+
+        // 3. DEMOGRAPHIC RANKING: Caste, Card (BPL/APL), Gender (+2 points each)
+        if (socialCat && socialCat !== "general" && coreText.includes(socialCat)) {
+          score += 2;
+        }
+        if (income && coreText.includes(income)) {
+          score += 2;
+        }
+        if (
+          gender === "female" &&
+          (coreText.includes("woman") ||
+            coreText.includes("women") ||
+            coreText.includes("ಮಹಿಳೆ"))
+        ) {
+          score += 2;
+        }
+
+        return { s, score };
       })
-      .catch(() => setSchemes(getLocalRecommended()));
-  }, [token, user]);
+      .filter((item) => (occTerms.length > 0 ? item.score >= 10 : item.score > 0))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((item) => item.s);
+  }, [user]);
 
-  if (!user)
+  /* ---------------------- 2. Tagname-Based Recommendations (Separate Section) ---------------------- */
+  const tagSchemes = useMemo(() => {
+    if (!user || !rawInterestTag) return [];
+
+    const socialCat = String(user.social_category || "").toLowerCase().trim();
+    const income = String(user.income_bracket || "").toLowerCase().trim();
+    const gender = String(user.gender || "").toLowerCase().trim();
+    const age = Number(user.age) || 0;
+
+    // Expand tag keywords (uses OCCUPATION_TERMS if tag matches a known keyword like "farmer" or "student")
+    const rawWords = rawInterestTag
+      .toLowerCase()
+      .split(/[\s,]+/)
+      .filter((w) => w.length > 1);
+
+    const expandedTerms = new Set(rawWords);
+    for (const w of rawWords) {
+      if (OCCUPATION_TERMS[w]) {
+        OCCUPATION_TERMS[w].forEach((syn) => expandedTerms.add(syn));
+      }
+    }
+    const tagTerms = [...expandedTerms];
+    if (tagTerms.length === 0) return [];
+
+    const alreadyShownNames = new Set(schemes.map((s) => s.name_en));
+
+    return [...allSchemes]
+      .filter((s) => !alreadyShownNames.has(s.name_en))
+      .filter((s) => passesDemographicFilters(s, { gender, socialCat, age }))
+      .map((s) => {
+        const coreText = [
+          s.name_en,
+          s.name_kn,
+          s.category_en,
+          s.category_kn,
+          s.department_en,
+          s.department_kn,
+          s.description_en,
+          s.description_kn,
+          s.eligibility_en,
+          s.eligibility_kn,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        let score = 0;
+        if (tagTerms.some((term) => coreText.includes(term))) {
+          score += 10;
+        }
+        if (socialCat && socialCat !== "general" && coreText.includes(socialCat)) {
+          score += 2;
+        }
+        if (income && coreText.includes(income)) {
+          score += 2;
+        }
+
+        return { s, score };
+      })
+      .filter((item) => item.score >= 10)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((item) => item.s);
+  }, [user, rawInterestTag, schemes]);
+
+  if (loadingUser) {
+    return (
+      <div className="p-8 text-center text-gray-600 dark:text-slate-300">
+        {isKannada ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ..." : "Loading dashboard..."}
+      </div>
+    );
+  }
+
+  if (!user) {
     return (
       <div className="p-6 text-center">
         {isKannada ? "ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಆಗಿ." : "Please login."}
       </div>
     );
+  }
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 lg:mx-20">
@@ -421,7 +673,7 @@ export default function DashboardScreen() {
           {isKannada ? "ನಮಸ್ಕಾರ," : "Namaste,"} {user.full_name || user.username}
         </h1>
 
-        {/* ---------------------- RECOMMENDED SCHEMES ---------------------- */}
+        {/* ---------------------- 1. RECOMMENDED SCHEMES (BY OCCUPATION, GENDER, CASTE, CARD, AGE) ---------------------- */}
         <section>
           <h2 className="text-2xl font-bold mb-4">
             {isKannada ? "ಶಿಫಾರಸು ಮಾಡಿದ ಯೋಜನೆಗಳು" : "Recommended Schemes"}
@@ -434,39 +686,30 @@ export default function DashboardScreen() {
                 : "No recommendations found."}
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {schemes.map((s, i) => {
-                const full = findScheme(s) || s;
-
-                const title = isKannada
-                  ? full.name_kn || full.name_en
-                  : full.name_en || "";
-
-                const short =
-                  (isKannada ? full.description_kn : full.description_en) ||
-                  full.short_desc_en ||
-                  full.short_desc_hi ||
-                  "";
-
-                return (
-                  <button
-                    key={i}
-                    onClick={() => setSelectedScheme(full)}
-                    className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-subtle border border-black/10 dark:border-slate-700 p-4 text-left hover:shadow-lg transition"
-                  >
-                    <p className="font-bold text-gray-900 dark:text-white">
-                      {title}
-                    </p>
-
-                    <p className="text-sm text-gray-600 dark:text-slate-300 mt-1">
-                      {short.slice(0, 80)}...
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+            <SchemeGrid
+              items={schemes}
+              isKannada={isKannada}
+              onSelect={setSelectedScheme}
+            />
           )}
         </section>
+
+        {/* ---------------------- 2. TAGNAME SCHEMES (DYNAMIC HEADLINE) ---------------------- */}
+        {rawInterestTag && tagSchemes.length > 0 && (
+          <section>
+            <h2 className="text-2xl font-bold mb-4">
+              {isKannada
+                ? `ನಿಮ್ಮ "${rawInterestTag}" ಆಸಕ್ತಿಗೆ ಸಂಬಂಧಿಸಿದ ಯೋಜನೆಗಳು`
+                : `Schemes Based on Your "${rawInterestTag}" Interest`}
+            </h2>
+
+            <SchemeGrid
+              items={tagSchemes}
+              isKannada={isKannada}
+              onSelect={setSelectedScheme}
+            />
+          </section>
+        )}
 
         {/* ---------------------- TRAININGS ---------------------- */}
         <section>

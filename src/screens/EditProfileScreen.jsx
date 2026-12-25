@@ -7,9 +7,32 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 import SidebarContainer from "../components/layout/SidebarContainer.jsx";
 import LeftSidebar from "../components/layout/LeftSidebar.jsx";
 import RightSidebar from "../components/layout/RightSidebar.jsx";
+import SearchableSelect from "../components/common/SearchableSelect.jsx";
+import {
+  getDistrictOptions,
+  getTalukOptions,
+} from "../data/karnatakaLocations.js";
+
+const TYPO_DOMAIN_SUGGESTIONS = {
+  "gmail.co": "gmail.com",
+  "gmail.con": "gmail.com",
+  "gmial.com": "gmail.com",
+  "gamil.com": "gmail.com",
+  "gmai.com": "gmail.com",
+  "gnail.com": "gmail.com",
+  "yahoo.co": "yahoo.com",
+  "yaho.com": "yahoo.com",
+  "hotmial.com": "hotmail.com",
+  "outlok.com": "outlook.com",
+};
 
 export default function EditProfileScreen() {
-  const { user, updateProfile } = useAuth();
+  const {
+    user,
+    updateProfile,
+    requestEmailChangeOtp,
+    confirmEmailChange,
+  } = useAuth();
   const { lang } = useLanguage();
   const isKannada = lang === "kn";
 
@@ -17,6 +40,8 @@ export default function EditProfileScreen() {
 
   const [form, setForm] = useState({
     full_name: "",
+    email: "",
+    phone: "",
     district: "",
     block: "",
     village_code: "",
@@ -33,11 +58,21 @@ export default function EditProfileScreen() {
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
+  // Email OTP state
+  const [emailOtp, setEmailOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpBusy, setOtpBusy] = useState(false);
+  const [otpMsg, setOtpMsg] = useState("");
+  const [otpError, setOtpError] = useState("");
+  const [resendCooldown, setResendCooldown] = useState(0);
+
   // Load user data
   useEffect(() => {
     if (!user) return;
     setForm({
       full_name: user.full_name || "",
+      email: user.email || "",
+      phone: user.phone || "",
       district: user.district || "",
       block: user.block || "",
       village_code: user.village_code || "",
@@ -51,6 +86,15 @@ export default function EditProfileScreen() {
     });
   }, [user]);
 
+  // Countdown timer for Resend OTP
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendCooldown]);
+
   if (!user) {
     return (
       <section className="mt-8 text-sm text-center">
@@ -61,9 +105,101 @@ export default function EditProfileScreen() {
     );
   }
 
+  const cleanEmailInput = form.email.trim().toLowerCase();
+  const currentUserEmail = (user.email || "").trim().toLowerCase();
+  const emailChanged = cleanEmailInput !== currentUserEmail;
+
+  const districtOptions = getDistrictOptions(isKannada);
+  const talukOptions = getTalukOptions(form.district, isKannada);
+
+  const resetOtpState = () => {
+    setOtpSent(false);
+    setEmailOtp("");
+    setOtpMsg("");
+    setOtpError("");
+    setResendCooldown(0);
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
+    if (name === "email") {
+      resetOtpState();
+    }
+  };
+
+  const handleRevertEmail = () => {
+    setForm((f) => ({ ...f, email: user.email || "" }));
+    resetOtpState();
+  };
+
+  const handleSendEmailOtp = async () => {
+    setOtpError("");
+    setOtpMsg("");
+
+    if (!cleanEmailInput || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmailInput)) {
+      setOtpError(
+        isKannada
+          ? "ದಯವಿಟ್ಟು ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ."
+          : "Please enter a valid email address."
+      );
+      return;
+    }
+
+    const domain = cleanEmailInput.split("@")[1];
+    const suggestedDomain = TYPO_DOMAIN_SUGGESTIONS[domain];
+    if (suggestedDomain) {
+      setOtpError(
+        isKannada
+          ? `ನೀವು @${suggestedDomain} ಎಂದು ಬರೆಯಲು ಬಯಸಿದ್ದೀರಾ? ದಯವಿಟ್ಟು ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ.`
+          : `Did you mean @${suggestedDomain}? Please check the email spelling.`
+      );
+      return;
+    }
+
+    try {
+      setOtpBusy(true);
+      const data = await requestEmailChangeOtp(cleanEmailInput);
+      setOtpSent(true);
+      setResendCooldown(30);
+      setOtpMsg(
+        isKannada
+          ? `6-ಅಂಕಿಯ OTP ಅನ್ನು ${cleanEmailInput} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.`
+          : data.message || `Verification code sent to ${cleanEmailInput}.`
+      );
+    } catch (err) {
+      setOtpError(err.message || "Failed to send OTP");
+    } finally {
+      setOtpBusy(false);
+    }
+  };
+
+  const handleVerifyEmailOtp = async () => {
+    setOtpError("");
+    setOtpMsg("");
+    if (!/^\d{6}$/.test(emailOtp.trim())) {
+      setOtpError(
+        isKannada
+          ? "ದಯವಿಟ್ಟು 6-ಅಂಕಿಯ OTP ನಮೂದಿಸಿ."
+          : "Please enter the 6-digit OTP."
+      );
+      return;
+    }
+
+    try {
+      setOtpBusy(true);
+      await confirmEmailChange(cleanEmailInput, emailOtp.trim());
+      resetOtpState();
+      setOtpMsg(
+        isKannada
+          ? "ಇಮೇಲ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ!"
+          : "Email updated successfully!"
+      );
+    } catch (err) {
+      setOtpError(err.message || "Verification failed");
+    } finally {
+      setOtpBusy(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -71,11 +207,33 @@ export default function EditProfileScreen() {
     setError("");
     setSuccessMsg("");
 
+    const cleanPhone = form.phone.trim();
+
+    if (cleanPhone && !/^\d{10}$/.test(cleanPhone)) {
+      setError(
+        isKannada
+          ? "ದಯವಿಟ್ಟು ಸರಿಯಾದ 10-ಅಂಕಿಯ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ."
+          : "Phone number must be 10 digits."
+      );
+      return;
+    }
+
+    if (emailChanged) {
+      setError(
+        isKannada
+          ? "ದಯವಿಟ್ಟು ಮೊದಲು OTP ಮೂಲಕ ನಿಮ್ಮ ಹೊಸ ಇಮೇಲ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ."
+          : "Please verify your new email with an OTP before saving."
+      );
+      return;
+    }
+
     try {
       setSaving(true);
 
+      const { email: _ignoredEmail, ...rest } = form;
       const payload = {
-        ...form,
+        ...rest,
+        phone: cleanPhone || null,
         age: form.age ? Number(form.age) : null,
       };
 
@@ -106,7 +264,6 @@ export default function EditProfileScreen() {
     >
       <section className="flex justify-center px-4 w-full">
         <div className="w-full max-w-2xl bg-white dark:bg-[#2d2d2d] rounded-2xl shadow-soft border border-gray-200 dark:border-gray-700 p-8 md:p-10">
-          
           {/* Title */}
           <div className="text-center mb-8">
             <h2 className="text-3xl font-extrabold text-textMain dark:text-white">
@@ -142,32 +299,181 @@ export default function EditProfileScreen() {
             </label>
 
             {/* District */}
-            <label className="flex flex-col">
+            <div className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
                 {isKannada ? "ಜಿಲ್ಲೆ" : "District"}
               </p>
-              <input
-                name="district"
+              <SearchableSelect
+                options={districtOptions}
                 value={form.district}
+                lang={lang}
+                onChange={(selectedDistrict) =>
+                  setForm((f) => ({
+                    ...f,
+                    district: selectedDistrict,
+                    block: "",
+                  }))
+                }
+                placeholder={isKannada ? "ಜಿಲ್ಲೆ ಆಯ್ಕೆಮಾಡಿ" : "Select district"}
+                searchPlaceholder={isKannada ? "ಜಿಲ್ಲೆ ಹುಡುಕಿ..." : "Search district..."}
+                noResultsText={isKannada ? "ಯಾವುದೇ ಜಿಲ್ಲೆ ಸಿಗಲಿಲ್ಲ" : "No district found"}
+              />
+            </div>
+
+            {/* Email + OTP Verification */}
+            <div className="flex flex-col">
+              <label className="flex flex-col">
+                <p className="pb-2 text-sm font-medium dark:text-gray-200">
+                  {isKannada ? "ಇಮೇಲ್ (ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಲು)" : "Email (Password Reset)"}
+                </p>
+                <input
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder={isKannada ? "ಉದಾ: user@example.com" : "e.g. user@example.com"}
+                  className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
+                />
+              </label>
+
+              {emailChanged && (
+                <div className="mt-2 space-y-2">
+                  {!otpSent ? (
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={handleSendEmailOtp}
+                        disabled={otpBusy}
+                        className="h-9 px-4 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary/90 disabled:opacity-60"
+                      >
+                        {otpBusy
+                          ? isKannada
+                            ? "OTP ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ..."
+                            : "Sending OTP..."
+                          : isKannada
+                          ? "ಹೊಸ ಇಮೇಲ್‌ಗೆ OTP ಕಳುಹಿಸಿ"
+                          : "Send OTP to verify new email"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleRevertEmail}
+                        disabled={otpBusy}
+                        className="text-xs text-gray-500 dark:text-gray-300 underline hover:text-gray-700 dark:hover:text-white"
+                      >
+                        {isKannada ? "ರದ್ದುಮಾಡಿ" : "Cancel"}
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={6}
+                          value={emailOtp}
+                          onChange={(e) =>
+                            setEmailOtp(e.target.value.replace(/\D/g, ""))
+                          }
+                          placeholder={isKannada ? "6-ಅಂಕಿಯ OTP" : "Enter 6-digit OTP"}
+                          className="h-10 flex-1 min-w-0 px-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a] text-sm tracking-widest"
+                        />
+                        <button
+                          type="button"
+                          onClick={handleVerifyEmailOtp}
+                          disabled={otpBusy || emailOtp.trim().length !== 6}
+                          className="h-10 px-3 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary/90 disabled:opacity-60 whitespace-nowrap"
+                        >
+                          {otpBusy
+                            ? isKannada
+                              ? "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..."
+                              : "Verifying..."
+                            : isKannada
+                            ? "ದೃಢೀಕರಿಸಿ"
+                            : "Verify OTP"}
+                        </button>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs">
+                        <button
+                          type="button"
+                          onClick={handleSendEmailOtp}
+                          disabled={otpBusy || resendCooldown > 0}
+                          className="text-primary hover:underline disabled:opacity-50 disabled:no-underline"
+                        >
+                          {resendCooldown > 0
+                            ? isKannada
+                              ? `ಮತ್ತೆ ಕಳುಹಿಸಿ (${resendCooldown}s)`
+                              : `Resend OTP (${resendCooldown}s)`
+                            : isKannada
+                            ? "OTP ಮತ್ತೆ ಕಳುಹಿಸಿ"
+                            : "Resend OTP"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleRevertEmail}
+                          disabled={otpBusy}
+                          className="text-gray-500 dark:text-gray-300 underline hover:text-gray-700 dark:hover:text-white"
+                        >
+                          {isKannada ? "ಇಮೇಲ್ ಬದಲಾಯಿಸಿ" : "Change email"}
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {otpMsg && (
+                <p className="mt-2 text-xs text-green-600">{otpMsg}</p>
+              )}
+              {otpError && (
+                <p className="mt-2 text-xs text-red-500">{otpError}</p>
+              )}
+            </div>
+
+            {/* Phone Number */}
+            <label className="flex flex-col">
+              <p className="pb-2 text-sm font-medium dark:text-gray-200">
+                {isKannada ? "ಫೋನ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿಗಳು)" : "Phone Number (10 digits)"}
+              </p>
+              <input
+                type="tel"
+                name="phone"
+                value={form.phone}
                 onChange={handleChange}
-                placeholder={isKannada ? "ಜಿಲ್ಲೆಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter district"}
+                maxLength={10}
+                placeholder={
+                  isKannada ? "10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" : "Enter 10-digit mobile number"
+                }
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               />
             </label>
 
-            {/* Block */}
-            <label className="flex flex-col">
+            {/* Block / Taluk */}
+            <div className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
-                {isKannada ? "ತಾಲೂಕು" : "Block"}
+                {isKannada ? "ತಾಲೂಕು" : "Taluk / Block"}
               </p>
-              <input
-                name="block"
+              <SearchableSelect
+                options={talukOptions}
                 value={form.block}
-                onChange={handleChange}
-                placeholder={isKannada ? "ತಾಲೂಕಿನ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" : "Enter block"}
-                className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
+                lang={lang}
+                disabled={!form.district}
+                onChange={(selectedTaluk) =>
+                  setForm((f) => ({ ...f, block: selectedTaluk }))
+                }
+                placeholder={
+                  !form.district
+                    ? isKannada
+                      ? "ಮೊದಲು ಜಿಲ್ಲೆ ಆಯ್ಕೆಮಾಡಿ"
+                      : "Select district first"
+                    : isKannada
+                    ? "ತಾಲೂಕು ಆಯ್ಕೆಮಾಡಿ"
+                    : "Select taluk"
+                }
+                searchPlaceholder={isKannada ? "ತಾಲೂಕು ಹುಡುಕಿ..." : "Search taluk..."}
+                noResultsText={isKannada ? "ಯಾವುದೇ ತಾಲೂಕು ಸಿಗಲಿಲ್ಲ" : "No taluk found"}
               />
-            </label>
+            </div>
 
             {/* Village Code */}
             <label className="flex flex-col">
@@ -228,7 +534,8 @@ export default function EditProfileScreen() {
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
                 <option value="">
-                  {isKannada ? "ಇಲ್ಲ / ತಿಳಿಸಲು ಇಚ್ಛಿಸುವುದಿಲ್ಲ"
+                  {isKannada
+                    ? "ಇಲ್ಲ / ತಿಳಿಸಲು ಇಚ್ಛಿಸುವುದಿಲ್ಲ"
                     : "None / Prefer not to say"}
                 </option>
                 <option value="locomotor">
@@ -274,9 +581,6 @@ export default function EditProfileScreen() {
                 </option>
                 <option value="asha">
                   {isKannada ? "ಆಶಾ / ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತೆ" : "ASHA worker"}
-                </option>
-                <option value="shg_member">
-                  {isKannada ? "ಸ್ವಸಹಾಯ ಗುಂಪಿನ ಸದಸ್ಯರು" : "SHG member"}
                 </option>
                 <option value="labour">
                   {isKannada ? "ದಿನಗೂಲಿ ಕಾರ್ಮಿಕ" : "Daily wage labour"}

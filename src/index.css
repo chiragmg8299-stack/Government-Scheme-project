@@ -4,12 +4,12 @@
 
 /* Default (light mode) */
 :root {
-  --primary: #135D3B;
+  --primary: #135D3B ;
   --saffron: #E86A24;
   --navy: #1B406B;
 }
 
-/* Dark mode override */
+/* Dark mode override //*/
 .dark {
   --primary: #22C55E;
   --saffron: #F97316;
@@ -29,7 +29,7 @@
   }
 }
 
-/* Apply global theme background + font */
+/* Apply global theme  background + font */
 @layer base {
   html, body {
     @apply bg-background-light dark:bg-background-dark 

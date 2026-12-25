@@ -1,6 +1,6 @@
 // src/screens/ChatScreen.jsx
 import React, { useEffect, useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import AnswerCard from "../components/ui/AnswerCard.jsx";
 import { useAuth } from "../auth/useAuth.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -219,6 +219,8 @@ function SchemeDetailsModal({ scheme, onClose, lang }) {
 /* ========================= MAIN SCREEN ========================= */
 export default function ChatScreen() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const urlChatId = searchParams.get("id");
   const { user } = useAuth();
   const { lang } = useLanguage();
   const isKannada = lang === "kn";
@@ -342,8 +344,9 @@ export default function ChatScreen() {
         if (loaded.length > 0) {
           setChats(loaded);
           const lastChat = loaded[loaded.length - 1];
-          const validActive = loaded.some((c) => c.id === parsed.activeChatId)
-            ? parsed.activeChatId
+          const targetId = urlChatId || parsed.activeChatId;
+          const validActive = loaded.some((c) => c.id === targetId)
+            ? targetId
             : lastChat.id;
           setActiveChatId(validActive);
           return;
@@ -356,7 +359,7 @@ export default function ChatScreen() {
     const first = createNewChat();
     setChats([first]);
     setActiveChatId(first.id);
-  }, [storageKey, isLoggedIn]);
+  }, [storageKey, isLoggedIn, urlChatId]);
 
   /* --------------------- Persist chats --------------------- */
   useEffect(() => {
@@ -1191,7 +1194,7 @@ export default function ChatScreen() {
           {/* =============== RIGHT COLUMN (Global RightSidebar) =============== */}
           <aside className="flex flex-col border-l border-black/10 dark:border-white/10 bg-background-light dark:bg-background-dark overflow-y-auto px-3 py-4">
             <div className="max-w-xs mx-auto w-full">
-              <RightSidebar />
+              {null}
             </div>
           </aside>
         </main>
