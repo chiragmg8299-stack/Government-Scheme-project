@@ -59,7 +59,12 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
-# Free Email Configuration (Gmail App Password SMTP)
+# Free Email Configuration:
+# 1) Google Apps Script HTTPS Relay (Recommended for Render free tier - port 443)
+GAS_EMAIL_URL = os.getenv("GAS_EMAIL_URL", "").strip()
+GAS_EMAIL_SECRET = os.getenv("GAS_EMAIL_SECRET", "").strip()
+
+# 2) Gmail App Password SMTP (Fallback for local dev)
 SMTP_EMAIL = os.getenv("SMTP_EMAIL", "")
 SMTP_APP_PASSWORD = os.getenv("SMTP_APP_PASSWORD", "")
 
@@ -148,23 +153,52 @@ def init_db():
 # ================== EMAIL HELPER ==================
 
 def send_reset_email(to_email: str, token: str, subject: str = "Namma Yojana - Password Reset Code") -> bool:
-    """Send 6-digit verification/reset code via Gmail SMTP. Returns True if sent, False if SMTP is unconfigured."""
-    if not SMTP_EMAIL or not SMTP_APP_PASSWORD:
-        return False
-
-    msg = EmailMessage()
-    msg["Subject"] = subject
-    msg["From"] = SMTP_EMAIL
-    msg["To"] = to_email
-    msg.set_content(
+    """
+    Send 6-digit verification/reset code.
+    Uses Google Apps Script HTTPS relay first (works on Render free tier),
+    falling back to Gmail SMTP if GAS_EMAIL_URL is not configured.
+    Returns True if sent, False if no email method is configured.
+    """
+    body_text = (
         f"Your Namma Yojana verification code is: {token}\n\n"
         "This code will expire in 10 minutes. If you did not request this, you can ignore this email."
     )
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
-        smtp.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
-        smtp.send_message(msg)
-    return True
+    # 1. Google Apps Script HTTPS Relay (Port 443 - works on Render free tier)
+    if GAS_EMAIL_URL and GAS_EMAIL_SECRET:
+        payload = {
+            "secret": GAS_EMAIL_SECRET,
+            "to": to_email,
+            "subject": subject,
+            "body": body_text,
+        }
+        req = urllib.request.Request(
+            GAS_EMAIL_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = resp.read().decode("utf-8")
+            result = json.loads(raw)
+            if not result.get("ok"):
+                raise RuntimeError(f"Google Apps Script error: {result.get('error', raw)}")
+        return True
+
+    # 2. Gmail SMTP Fallback (Local dev)
+    if SMTP_EMAIL and SMTP_APP_PASSWORD:
+        msg = EmailMessage()
+        msg["Subject"] = subject
+        msg["From"] = SMTP_EMAIL
+        msg["To"] = to_email
+        msg.set_content(body_text)
+
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+            smtp.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
+            smtp.send_message(msg)
+        return True
+
+    return False
 
 
 # ================== AUTH HELPERS ==================
@@ -413,7 +447,7 @@ def health():
         "state": "Karnataka",
         "loaded_schemes_count": len(schemes),
         "ai_configured": bool(GEMINI_API_KEY or OPENAI_API_KEY),
-        "email_configured": bool(SMTP_EMAIL and SMTP_APP_PASSWORD),
+        "email_configured": bool((GAS_EMAIL_URL and GAS_EMAIL_SECRET) or (SMTP_EMAIL and SMTP_APP_PASSWORD)),
     }
 
 
@@ -565,7 +599,7 @@ def forgot_password(payload: ForgotPasswordRequest, conn=Depends(get_db)):
     if not email_sent:
         raise HTTPException(
             status_code=500,
-            detail="Email service is not configured. Set SMTP_EMAIL and SMTP_APP_PASSWORD in .env.",
+            detail="Email service is not configured. Set GAS_EMAIL_URL and GAS_EMAIL_SECRET (or SMTP_EMAIL and SMTP_APP_PASSWORD).",
         )
 
     return {
@@ -711,7 +745,7 @@ def request_email_change_otp(
     if not email_sent:
         raise HTTPException(
             status_code=500,
-            detail="Email service is not configured. Set SMTP_EMAIL and SMTP_APP_PASSWORD in .env.",
+            detail="Email service is not configured. Set GAS_EMAIL_URL and GAS_EMAIL_SECRET (or SMTP_EMAIL and SMTP_APP_PASSWORD).",
         )
 
     return {"message": f"Verification code sent to {new_email}"}
