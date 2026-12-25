@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
@@ -7,11 +8,44 @@ export default function FloatingChatButton() {
   const { lang, isKannada } = useLanguage();
   const kn = isKannada ?? lang === "kn";
 
+  const [bottomOffset, setBottomOffset] = useState(24); // default: 24px (bottom-6)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const footer = document.querySelector("footer");
+      if (!footer) return;
+
+      const footerRect = footer.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      // If the top of the footer is visible in the viewport,
+      // push the button up so it sits 16px above the footer top
+      if (footerRect.top < windowHeight) {
+        const overlap = windowHeight - footerRect.top;
+        setBottomOffset(Math.max(24, overlap + 16));
+      } else {
+        setBottomOffset(24);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    handleScroll(); // check on initial mount / route change
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [pathname]);
+
   // Hide the floating button when already on the chat page
   if (pathname === "/chat") return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+    <div
+      className="fixed right-6 z-50 flex items-center gap-3 transition-[bottom] duration-75"
+      style={{ bottom: `${bottomOffset}px` }}
+    >
       {/* Speech bubble prompt */}
       <button
         onClick={() => navigate("/chat")}

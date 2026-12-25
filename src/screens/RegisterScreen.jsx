@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/useAuth.jsx";
@@ -19,6 +18,8 @@ export default function RegisterScreen() {
     username: "",
     password: "",
     full_name: "",
+    email: "",
+    phone: "",
     district: "",
     block: "",
     village_code: "",
@@ -45,7 +46,7 @@ export default function RegisterScreen() {
     setError("");
     setSuccessMsg("");
 
-    if (!form.username || !form.password) {
+    if (!form.username.trim() || !form.password) {
       setError(
         isKannada
           ? "ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ."
@@ -54,9 +55,25 @@ export default function RegisterScreen() {
       return;
     }
 
+    const cleanPhone = form.phone.trim();
+    if (cleanPhone && (!/^\d{10}$/.test(cleanPhone))) {
+      setError(
+        isKannada
+          ? "ದಯವಿಟ್ಟು ಸರಿಯಾದ 10-ಅಂಕಿಯ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ."
+          : "Phone number must be 10 digits."
+      );
+      return;
+    }
+
     try {
       setSubmitting(true);
-      const payload = { ...form, age: form.age ? Number(form.age) : null };
+      const payload = {
+        ...form,
+        username: form.username.trim(),
+        email: form.email.trim(),
+        phone: cleanPhone,
+        age: form.age ? Number(form.age) : null,
+      };
       await register(payload);
 
       setSuccessMsg(
@@ -191,6 +208,41 @@ export default function RegisterScreen() {
               />
             </label>
 
+            {/* EMAIL */}
+            <label className="flex flex-col">
+              <p className="pb-2 text-sm font-medium dark:text-gray-200">
+                {isKannada ? "ಇಮೇಲ್ (ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಲು)" : "Email (for password reset)"}
+              </p>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder={
+                  isKannada ? "ಉದಾ: user@example.com" : "e.g. user@example.com"
+                }
+                className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
+              />
+            </label>
+
+            {/* PHONE NUMBER */}
+            <label className="flex flex-col">
+              <p className="pb-2 text-sm font-medium dark:text-gray-200">
+                {isKannada ? "ಫೋನ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿಗಳು)" : "Phone Number (10 digits)"}
+              </p>
+              <input
+                type="tel"
+                name="phone"
+                value={form.phone}
+                onChange={handleChange}
+                maxLength={10}
+                placeholder={
+                  isKannada ? "10-ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" : "Enter 10-digit mobile number"
+                }
+                className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
+              />
+            </label>
+
             {/* AGE */}
             <label className="flex flex-col">
               <p className="pb-2 text-sm font-medium dark:text-gray-200">
@@ -236,11 +288,14 @@ export default function RegisterScreen() {
                 className="h-12 px-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-[#FEF6EF] dark:bg-[#1a1a1a]"
               >
                 <option value="">
-                  {isKannada ? "ಇಲ್ಲ / ತಿಳಿಸಲು ಇಚ್ಛಿಸುವುದಿಲ್ಲ"
+                  {isKannada
+                    ? "ಇಲ್ಲ / ತಿಳಿಸಲು ಇಚ್ಛಿಸುವುದಿಲ್ಲ"
                     : "None / Prefer not to say"}
                 </option>
                 <option value="locomotor">
-                  {isKannada ? "ಚಲನೆಗೆ ಸಂಬಂಧಿಸಿದ ಅಂಗವೈಕಲ್ಯ (Locomotor)" : "Locomotor disability"}
+                  {isKannada
+                    ? "ಚಲನೆಗೆ ಸಂಬಂಧಿಸಿದ ಅಂಗವೈಕಲ್ಯ (Locomotor)"
+                    : "Locomotor disability"}
                 </option>
                 <option value="visual">
                   {isKannada ? "ದೃಷ್ಟಿ ದೋಷ (Visual)" : "Visual impairment"}
@@ -252,7 +307,9 @@ export default function RegisterScreen() {
                   {isKannada ? "ಬೌದ್ಧಿಕ ಅಂಗವೈಕಲ್ಯ" : "Intellectual disability"}
                 </option>
                 <option value="multiple">
-                  {isKannada ? "ಬಹು ಅಂಗವೈಕಲ್ಯ (Multiple)" : "Multiple disabilities"}
+                  {isKannada
+                    ? "ಬಹು ಅಂಗವೈಕಲ್ಯ (Multiple)"
+                    : "Multiple disabilities"}
                 </option>
               </select>
             </label>

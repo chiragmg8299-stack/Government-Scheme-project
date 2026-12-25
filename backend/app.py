@@ -1,11 +1,15 @@
-# Panchayat-Sahayika Backend (Karnataka Edition with AI Chatbot + SQLite3)
+# Namma Yojana Backend (Karnataka Edition with AI Chatbot + SQLite3)
 
 import os
 import re
 import uuid
 import json
+import time
+import secrets
 import sqlite3
+import smtplib
 import urllib.request
+from email.message import EmailMessage
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 from contextlib import asynccontextmanager
@@ -27,6 +31,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ================== CONFIG ==================
 
@@ -40,11 +47,8 @@ DATABASE_PATH = BASE_DIR / "namma_yojana.db"
 TTS_OUTPUT_DIR = BASE_DIR / "tts_output"
 TTS_OUTPUT_DIR.mkdir(exist_ok=True)
 
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "panchayat-sahayika-karnataka-secret-key")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY", "namma-yojana-karnataka-secret-key")
 ALGORITHM = "HS256"
-
-from dotenv import load_dotenv
-load_dotenv()
 
 # AI Chatbot Configuration (Set via environment variables or .env)
 AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini")  # "gemini" or "openai_compatible"
@@ -54,6 +58,10 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+
+# Free Email Configuration (Gmail App Password SMTP)
+SMTP_EMAIL = os.getenv("SMTP_EMAIL", "")
+SMTP_APP_PASSWORD = os.getenv("SMTP_APP_PASSWORD", "")
 
 
 # ================== DATABASE HELPERS ==================
@@ -69,7 +77,7 @@ def get_db():
 
 
 def init_db():
-    """Initialize the database tables using built-in sqlite3."""
+    """Initialize the database tables, auto-migrate missing columns, and trim existing usernames/emails."""
     conn = sqlite3.connect(str(DATABASE_PATH))
     cursor = conn.cursor()
 
@@ -78,6 +86,8 @@ def init_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT UNIQUE NOT NULL,
             full_name TEXT NOT NULL,
+            email TEXT UNIQUE,
+            phone TEXT,
             hashed_password TEXT NOT NULL,
             district TEXT,
             block TEXT,
@@ -92,6 +102,17 @@ def init_db():
         )
     """)
 
+    # Auto-migrate existing DBs created before email & phone were added
+    existing_cols = {row[1] for row in cursor.execute("PRAGMA table_info(users)").fetchall()}
+    if "email" not in existing_cols:
+        cursor.execute("ALTER TABLE users ADD COLUMN email TEXT")
+    if "phone" not in existing_cols:
+        cursor.execute("ALTER TABLE users ADD COLUMN phone TEXT")
+
+    # Trim leading/trailing spaces on usernames (preserving case) and normalize emails
+    cursor.execute("UPDATE users SET username = TRIM(username) WHERE username IS NOT NULL")
+    cursor.execute("UPDATE users SET email = LOWER(TRIM(email)) WHERE email IS NOT NULL")
+
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS active_tokens (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -101,8 +122,49 @@ def init_db():
         )
     """)
 
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS password_resets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL,
+            token TEXT NOT NULL,
+            expires_at REAL NOT NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS email_verifications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL,
+            new_email TEXT NOT NULL,
+            token TEXT NOT NULL,
+            expires_at REAL NOT NULL
+        )
+    """)
+
     conn.commit()
     conn.close()
+
+
+# ================== EMAIL HELPER ==================
+
+def send_reset_email(to_email: str, token: str, subject: str = "Namma Yojana - Password Reset Code") -> bool:
+    """Send 6-digit verification/reset code via Gmail SMTP. Returns True if sent, False if SMTP is unconfigured."""
+    if not SMTP_EMAIL or not SMTP_APP_PASSWORD:
+        return False
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = SMTP_EMAIL
+    msg["To"] = to_email
+    msg.set_content(
+        f"Your Namma Yojana verification code is: {token}\n\n"
+        "This code will expire in 10 minutes. If you did not request this, you can ignore this email."
+    )
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+        smtp.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
+        smtp.send_message(msg)
+    return True
 
 
 # ================== AUTH HELPERS ==================
@@ -125,11 +187,21 @@ def create_access_token(data: dict) -> str:
 
 
 def get_user_by_username(username: str, conn) -> Optional[Dict[str, Any]]:
-    cursor = conn.execute("SELECT * FROM users WHERE username = ?", (username,))
+    cursor = conn.execute(
+        "SELECT * FROM users WHERE TRIM(username) = ?",
+        (username.strip(),),
+    )
     row = cursor.fetchone()
-    if row:
-        return dict(row)
-    return None
+    return dict(row) if row else None
+
+
+def get_user_by_email(email: str, conn) -> Optional[Dict[str, Any]]:
+    cursor = conn.execute(
+        "SELECT * FROM users WHERE LOWER(TRIM(email)) = ?",
+        (email.strip().lower(),),
+    )
+    row = cursor.fetchone()
+    return dict(row) if row else None
 
 
 def get_current_user(token: str = Depends(oauth2_scheme), conn=Depends(get_db)) -> Dict[str, Any]:
@@ -234,7 +306,7 @@ def generate_ai_reply(
         f"Relevant Karnataka Scheme Records:\n{context_json}"
     )
 
-    # 1. Google Gemini REST API (Zero extra SDK dependencies required)
+    # 1. Google Gemini REST API
     if AI_PROVIDER == "gemini" and GEMINI_API_KEY:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
         contents = []
@@ -341,6 +413,7 @@ def health():
         "state": "Karnataka",
         "loaded_schemes_count": len(schemes),
         "ai_configured": bool(GEMINI_API_KEY or OPENAI_API_KEY),
+        "email_configured": bool(SMTP_EMAIL and SMTP_APP_PASSWORD),
     }
 
 
@@ -356,20 +429,35 @@ def list_schemes(q: Optional[str] = None):
 
 @app.post("/auth/register", response_model=dict)
 def register(user_in: dict, conn=Depends(get_db)):
-    """Register a new user."""
-    if not user_in.get("username") or not user_in.get("password"):
-        raise HTTPException(status_code=400, detail="Username and password are required")
+    """Register a new user with mandatory email and optional 10-digit phone number."""
+    username = (user_in.get("username") or "").strip()
+    password = user_in.get("password") or ""
+    email = (user_in.get("email") or "").strip().lower()
+    phone = (user_in.get("phone") or "").strip() or None
 
-    existing = get_user_by_username(user_in["username"], conn)
-    if existing:
+    if not username or not password or not email:
+        raise HTTPException(status_code=400, detail="Username, email, and password are required")
+
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+        raise HTTPException(status_code=400, detail="Please enter a valid email address")
+
+    if phone and (not phone.isdigit() or len(phone) != 10):
+        raise HTTPException(status_code=400, detail="Phone number must be 10 digits")
+
+    if get_user_by_username(username, conn):
         raise HTTPException(status_code=400, detail="Username already registered")
 
+    if get_user_by_email(email, conn):
+        raise HTTPException(status_code=400, detail="Email already registered")
+
     user = {
-        "username": user_in["username"],
-        "full_name": user_in.get("full_name", user_in["username"]),
-        "hashed_password": get_password_hash(user_in["password"]),
+        "username": username,
+        "full_name": (user_in.get("full_name") or username).strip(),
+        "email": email,
+        "phone": phone,
+        "hashed_password": get_password_hash(password),
         "district": user_in.get("district"),
-        "block": user_in.get("block"),  # Taluk
+        "block": user_in.get("block"),
         "village_code": user_in.get("village_code"),
         "age": user_in.get("age"),
         "gender": user_in.get("gender"),
@@ -382,12 +470,18 @@ def register(user_in: dict, conn=Depends(get_db)):
 
     cursor = conn.execute(
         """
-        INSERT INTO users (username, full_name, hashed_password, district, block, village_code, age, gender, interest_tag, disability, occupation, income_bracket, social_category)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO users (
+            username, full_name, email, phone, hashed_password,
+            district, block, village_code, age, gender,
+            interest_tag, disability, occupation, income_bracket, social_category
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             user["username"],
             user["full_name"],
+            user["email"],
+            user["phone"],
             user["hashed_password"],
             user["district"],
             user["block"],
@@ -414,12 +508,111 @@ def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     conn=Depends(get_db),
 ):
-    user = get_user_by_username(form_data.username, conn)
+    ident = form_data.username.strip()
+    user = get_user_by_username(ident, conn) or get_user_by_email(ident.lower(), conn)
     if not user or not verify_password(form_data.password, user["hashed_password"]):
         raise HTTPException(status_code=400, detail="Incorrect username or password")
 
     token = create_access_token({"sub": user["username"]})
     return {"access_token": token, "token_type": "bearer"}
+
+
+# ================== FORGOT / RESET PASSWORD ROUTES ==================
+
+class ForgotPasswordRequest(BaseModel):
+    identifier: str  # username or email
+
+
+class ResetPasswordRequest(BaseModel):
+    identifier: str  # username or email
+    token: str
+    new_password: str
+
+
+@app.post("/auth/forgot-password", response_model=dict)
+def forgot_password(payload: ForgotPasswordRequest, conn=Depends(get_db)):
+    ident = payload.identifier.strip()
+    if not ident:
+        raise HTTPException(status_code=400, detail="Username or email is required")
+
+    user = get_user_by_email(ident.lower(), conn) or get_user_by_username(ident, conn)
+    if not user:
+        raise HTTPException(status_code=404, detail="No account found with that username or email")
+
+    target_email = user.get("email")
+    if not target_email:
+        raise HTTPException(
+            status_code=400,
+            detail="No email is linked to this account. Please add an email in Edit Profile first.",
+        )
+
+    token = f"{secrets.randbelow(1000000):06d}"
+    expires_at = time.time() + 600  # 10 minutes
+
+    conn.execute("DELETE FROM password_resets WHERE username = ?", (user["username"],))
+    conn.execute(
+        "INSERT INTO password_resets (username, token, expires_at) VALUES (?, ?, ?)",
+        (user["username"], token, expires_at),
+    )
+    conn.commit()
+
+    try:
+        email_sent = send_reset_email(target_email, token)
+    except Exception as e:
+        print("Email send error:", e)
+        raise HTTPException(status_code=500, detail="Failed to send reset email")
+
+    if not email_sent:
+        raise HTTPException(
+            status_code=500,
+            detail="Email service is not configured. Set SMTP_EMAIL and SMTP_APP_PASSWORD in .env.",
+        )
+
+    return {
+        "message": "Reset code sent to your email.",
+        "email_sent": True,
+    }
+
+
+@app.post("/auth/reset-password", response_model=dict)
+def reset_password(payload: ResetPasswordRequest, conn=Depends(get_db)):
+    ident = payload.identifier.strip()
+    user = get_user_by_email(ident.lower(), conn) or get_user_by_username(ident, conn)
+    if not user:
+        raise HTTPException(status_code=404, detail="Account not found")
+
+    row = conn.execute(
+        "SELECT token, expires_at FROM password_resets WHERE username = ?",
+        (user["username"],),
+    ).fetchone()
+
+    if not row or row["token"] != payload.token.strip():
+        raise HTTPException(status_code=400, detail="Invalid reset code")
+
+    if time.time() > row["expires_at"]:
+        conn.execute("DELETE FROM password_resets WHERE username = ?", (user["username"],))
+        conn.commit()
+        raise HTTPException(status_code=400, detail="Reset code has expired")
+
+    new_hash = get_password_hash(payload.new_password)
+    conn.execute(
+        "UPDATE users SET hashed_password = ? WHERE username = ?",
+        (new_hash, user["username"]),
+    )
+    conn.execute("DELETE FROM password_resets WHERE username = ?", (user["username"],))
+    conn.commit()
+    return {"message": "Password updated successfully"}
+
+
+# ================== PROFILE & EMAIL OTP ROUTES ==================
+
+class EmailChangeRequest(BaseModel):
+    new_email: str
+
+
+class EmailChangeConfirm(BaseModel):
+    new_email: str
+    token: str
 
 
 @app.get("/me", response_model=dict)
@@ -433,17 +626,38 @@ def update_me(
     current_user: dict = Depends(get_current_user),
     conn=Depends(get_db),
 ):
+    if "email" in user_update:
+        raw_email = (user_update.get("email") or "").strip().lower()
+        current_email = (current_user.get("email") or "").strip().lower()
+        if raw_email != current_email:
+            raise HTTPException(
+                status_code=400,
+                detail="Please verify your new email with an OTP before changing it.",
+            )
+
+    if "phone" in user_update:
+        raw_phone = str(user_update.get("phone") or "").strip()
+        if raw_phone:
+            if not raw_phone.isdigit() or len(raw_phone) != 10:
+                raise HTTPException(status_code=400, detail="Phone number must be 10 digits")
+            current_user["phone"] = raw_phone
+        else:
+            current_user["phone"] = None
+
     for field, value in user_update.items():
-        if value is not None and field != "hashed_password":
+        if value is not None and field not in ("hashed_password", "username", "id", "email", "phone"):
             current_user[field] = value
 
     conn.execute(
         """
-        UPDATE users SET district = ?, block = ?, village_code = ?, age = ?, gender = ?,
-            interest_tag = ?, disability = ?, occupation = ?, income_bracket = ?, social_category = ?
+        UPDATE users SET full_name = ?, email = ?, phone = ?, district = ?, block = ?, village_code = ?,
+            age = ?, gender = ?, interest_tag = ?, disability = ?, occupation = ?, income_bracket = ?, social_category = ?
         WHERE username = ?
         """,
         (
+            current_user.get("full_name"),
+            current_user.get("email"),
+            current_user.get("phone"),
             current_user.get("district"),
             current_user.get("block"),
             current_user.get("village_code"),
@@ -459,6 +673,79 @@ def update_me(
     )
     conn.commit()
     return current_user
+
+
+@app.post("/me/email/request-otp", response_model=dict)
+def request_email_change_otp(
+    payload: EmailChangeRequest,
+    current_user: dict = Depends(get_current_user),
+    conn=Depends(get_db),
+):
+    new_email = payload.new_email.strip().lower()
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", new_email):
+        raise HTTPException(status_code=400, detail="Please enter a valid email address")
+
+    if new_email == (current_user.get("email") or "").strip().lower():
+        raise HTTPException(status_code=400, detail="This is already your current email")
+
+    existing = get_user_by_email(new_email, conn)
+    if existing and existing["username"] != current_user["username"]:
+        raise HTTPException(status_code=400, detail="Email is already in use by another account")
+
+    token = f"{secrets.randbelow(1000000):06d}"
+    expires_at = time.time() + 600  # 10 minutes
+
+    conn.execute("DELETE FROM email_verifications WHERE username = ?", (current_user["username"],))
+    conn.execute(
+        "INSERT INTO email_verifications (username, new_email, token, expires_at) VALUES (?, ?, ?, ?)",
+        (current_user["username"], new_email, token, expires_at),
+    )
+    conn.commit()
+
+    try:
+        email_sent = send_reset_email(new_email, token, subject="Namma Yojana - Email Verification Code")
+    except Exception as e:
+        print("Email OTP send error:", e)
+        raise HTTPException(status_code=500, detail="Failed to send verification code")
+
+    if not email_sent:
+        raise HTTPException(
+            status_code=500,
+            detail="Email service is not configured. Set SMTP_EMAIL and SMTP_APP_PASSWORD in .env.",
+        )
+
+    return {"message": f"Verification code sent to {new_email}"}
+
+
+@app.post("/me/email/confirm", response_model=dict)
+def confirm_email_change(
+    payload: EmailChangeConfirm,
+    current_user: dict = Depends(get_current_user),
+    conn=Depends(get_db),
+):
+    new_email = payload.new_email.strip().lower()
+    row = conn.execute(
+        "SELECT new_email, token, expires_at FROM email_verifications WHERE username = ?",
+        (current_user["username"],),
+    ).fetchone()
+
+    if not row or row["new_email"] != new_email or row["token"] != payload.token.strip():
+        raise HTTPException(status_code=400, detail="Invalid verification code")
+
+    if time.time() > row["expires_at"]:
+        conn.execute("DELETE FROM email_verifications WHERE username = ?", (current_user["username"],))
+        conn.commit()
+        raise HTTPException(status_code=400, detail="Verification code has expired")
+
+    conn.execute(
+        "UPDATE users SET email = ? WHERE username = ?",
+        (new_email, current_user["username"]),
+    )
+    conn.execute("DELETE FROM email_verifications WHERE username = ?", (current_user["username"],))
+    conn.commit()
+
+    current_user["email"] = new_email
+    return {"message": "Email updated successfully", "user": current_user}
 
 
 # ================== CHATBOT / ASK MODELS & ROUTES ==================
